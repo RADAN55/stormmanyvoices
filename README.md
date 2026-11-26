@@ -1,5 +1,7 @@
 # Many Voices Academy · Home of the Storm
 
+**Created by Richard A. Daniel, M.Ed. · EL Publishing**
+
 *Every teacher is a language teacher.*
 
 An interactive 3D school campus from **EL Publishing**. Each building holds a set of free resources for English learners and the teachers who serve them. There are 20 rooms and more than 200 resources in all. The Library holds the PD Library, the ELPT Practice Center holds the ELPA21 sets, the Faculty Lounge holds Monday Moves, and so on.
@@ -17,4 +19,12 @@ Every resource opens on the [everyteacher hub](https://radan55.github.io/everyte
 ## Technical notes
 The whole site is one file, `index.html`. It uses Three.js r128 from cdnjs and needs no build step or account.
 
-© EL Publishing · Many Voices · One Storm
+## Ownership
+
+© 2026 Richard A. Daniel, M.Ed. · EL Publishing. **All rights reserved.**
+
+The concept, design, content and code are the work of Richard A. Daniel. You're welcome to visit and use the site. Copying, republishing, modifying or redistributing any part of it without written permission is not allowed. See [LICENSE](LICENSE).
+
+Permission requests: richard.spanishteacher@gmail.com
+
+*Many Voices · One Storm*

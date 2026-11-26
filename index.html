@@ -1,8 +1,17 @@
 <!DOCTYPE html>
+<!--
+  Many Voices Academy · Home of the Storm
+  © 2026 Richard A. Daniel, M.Ed. · EL Publishing. All rights reserved.
+  Concept, design, content and code by Richard A. Daniel. No part of this site may be copied,
+  republished or redistributed without written permission from the author.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Richard A. Daniel, M.Ed.">
+<meta name="copyright" content="© 2026 Richard A. Daniel, M.Ed. · EL Publishing. All rights reserved.">
+<meta name="description" content="Many Voices Academy, a 3D EL campus created by Richard A. Daniel, M.Ed., EL Publishing.">
 <title>Many Voices Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,7 +34,7 @@ header>*{pointer-events:auto}
 .crest{display:flex;gap:12px;align-items:center}
 .crest svg{flex:none}
 h1{font:800 clamp(24px,4vw,38px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
-.motto{margin:2px 0 0;font-size:14px;color:#e9dcae}
+.motto{margin:2px 0 0;font-size:14px;color:#e9dcae}.motto.by{font-weight:700;color:#fff}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 button,.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--gold);background:var(--navy);color:var(--ivory);cursor:pointer}
 button.gold{background:var(--gold);color:var(--navy)}
@@ -62,6 +71,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tile .hit{margin-top:6px;font-size:14px}
 .tile mark{background:#f3e3a6;color:#1E2761;padding:0 2px;border-radius:3px}
 .empty{grid-column:1/-1;color:var(--soft)}
+.credit{position:fixed;right:max(12px,2vw);bottom:12px;font-size:12.5px;color:#fff;background:rgba(30,39,97,.82);padding:5px 12px;border-radius:14px;z-index:2;pointer-events:none}
+@media(max-width:600px){.credit{left:50%;right:auto;transform:translateX(-50%);bottom:62px;font-size:11.5px;white-space:nowrap}}
 .legend{position:fixed;right:max(16px,3vw);bottom:18px;font-size:13px;color:var(--soft);display:none}
 @media(min-width:900px){#hint{left:max(16px,3vw);transform:none}}
 @media(max-width:600px){.motto{font-size:13px}header{padding-bottom:20px}.crest svg{width:40px;height:40px}}
@@ -77,6 +88,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <div>
       <h1>Many Voices Academy</h1>
       <p class="motto">Home of the Storm · Every teacher is a language teacher</p>
+      <p class="motto by">Created by Richard A. Daniel, M.Ed. · EL Publishing</p>
     </div>
   </div>
   <div class="tools">
@@ -85,6 +97,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   </div>
 </header>
 
+<div class="credit">© 2026 Richard A. Daniel, M.Ed. · EL Publishing · All rights reserved</div>
 <div id="hint">Drag to spin · pinch or scroll to zoom · tap any building</div>
 
 <section id="sheet" aria-live="polite">
