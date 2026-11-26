@@ -40,7 +40,7 @@ button,.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 1
 button.gold{background:var(--gold);color:var(--navy)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(30,39,97,.88);color:var(--ivory);padding:8px 16px;border-radius:20px;font-size:14px;white-space:nowrap;transition:opacity .4s}
-#sheet{position:fixed;left:0;right:0;bottom:0;max-height:62vh;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .35s ease;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:62vh;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .35s ease;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
 #sheet.open{transform:none}
 .sh-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .sh-head .num{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 17px Fraunces,serif;color:#fff}
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sh-body a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
 .navrow{display:flex;gap:8px;padding:10px 18px 16px;border-top:1px solid var(--line)}
 .navrow button{flex:1}
-#dir{position:fixed;inset:0;background:var(--bg);color:var(--ink);display:none;flex-direction:column}
+#dir{position:fixed;inset:0;z-index:10;background:var(--bg);color:var(--ink);display:none;flex-direction:column}
 #dir.open{display:flex}
 .dir-top{padding:16px max(16px,3vw);background:var(--navy);color:var(--ivory);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dir-top h2{font:800 24px Fraunces,serif;margin:0;flex:1 1 200px}
@@ -76,18 +76,57 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .legend{position:fixed;right:max(16px,3vw);bottom:18px;font-size:13px;color:var(--soft);display:none}
 @media(min-width:900px){#hint{left:max(16px,3vw);transform:none}}
 @media(max-width:600px){.motto{font-size:13px}header{padding-bottom:20px}.crest svg{width:40px;height:40px}}
-@media(prefers-reduced-motion:reduce){#sheet{transition:none}}
+
+#dock{position:fixed;right:max(12px,2vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:3}
+#dock button{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:0 14px 0 10px;min-width:44px;background:rgba(30,39,97,.92);backdrop-filter:blur(4px)}
+#dock svg{width:22px;height:22px;flex:none;fill:none;stroke:#C9A227;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dock .cnt{background:#C9A227;color:#1E2761;border-radius:10px;padding:0 7px;font-size:13px;font-weight:800}
+@media(max-width:600px){#dock{top:auto;bottom:108px;transform:none}#dock .lbl{display:none}#dock button{padding:0 10px}}
+body.sheet-open #dock{opacity:0;pointer-events:none}
+.ov{position:fixed;inset:0;background:rgba(10,14,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.open{display:flex}
+.box{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.box .bh{padding:18px 20px 8px;display:flex;gap:12px;align-items:flex-start}
+.box h2{font:800 24px/1.1 Fraunces,Georgia,serif;margin:0}
+.box .bp{margin:6px 0 0;color:var(--soft);font-size:15px}
+.box .bb{padding:6px 20px 20px}
+.box .close{margin-left:auto}
+.pathbtn{display:block;width:100%;text-align:left;margin:8px 0;min-height:52px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 14px}
+.pathbtn small{display:block;color:var(--soft);font-weight:400;font-size:13.5px}
+.clues{list-style:none;margin:10px 0 0;padding:0}
+.clues li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.clues .st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line);color:var(--soft)}
+.clues .st.got{background:#C9A227;color:#1E2761}
+.clues a{color:inherit;font-weight:700;text-decoration-color:#C9A227}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:#C9A227;transition:width .4s}
+.cardbig{font:800 22px/1.2 Fraunces,Georgia,serif;margin:4px 0 6px}
+.golink{display:inline-flex;align-items:center;margin-top:14px;min-height:44px;padding:0 20px;border-radius:22px;background:#C9A227;color:#1E2761;font-weight:700;text-decoration:none}
+#cert .box{max-width:640px;background:#fbf7ec;color:#1E2761;border:10px solid #1E2761;outline:3px solid #C9A227;outline-offset:-18px;text-align:center}
+#cert h2{font:800 clamp(30px,6vw,46px) Fraunces,Georgia,serif;margin:8px 0}
+#cert .who{font:800 28px Fraunces,Georgia,serif;border-bottom:2px solid #C9A227;display:inline-block;min-width:60%;padding:4px 10px;margin:10px 0}
+#cert input{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #C9A227;width:min(100%,320px)}
+#cert .sig{font-size:13px;color:#5b6283;margin-top:14px}
+#pathbar{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:#C9A227;color:#1E2761;border-radius:22px;padding:6px 8px 6px 16px;display:none;gap:10px;align-items:center;font-weight:700;z-index:4;white-space:nowrap;max-width:94vw}
+#pathbar.open{display:flex}#pathbar button{min-height:34px;padding:0 12px;font-size:14px}
+@media(max-width:600px){#pathbar{top:132px;font-size:14px}}
+#sheet .inbtn{flex:1.2;background:#C9A227;color:#1E2761}
+body.inside #sheet{max-height:40vh}
+body.inside #sheet.mini .sh-body{display:none}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:#1E2761;color:#fff;border:2px solid #C9A227;border-radius:18px;padding:16px 22px;text-align:center;opacity:0;transition:.35s;pointer-events:none;z-index:25;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#toast b{display:block;font:800 22px Fraunces,serif;color:#C9A227}
+@media print{body>*:not(#cert){display:none!important}#cert{position:static;display:flex!important;background:none}#cert .noprint{display:none}}
+@media(prefers-reduced-motion:reduce){#sheet{transition:none}#toast{transition:none}}
 </style>
 </head>
 <body>
-<canvas id="stage" aria-label="3D model of Many Voices Academy. Use the Directory button for a list of every room."></canvas>
+<canvas id="stage" aria-label="3D model of Many Voices Academy by Richard A. Daniel. Use the Directory button for a list of every room."></canvas>
 
 <header>
   <div class="crest">
     <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#C9A227"/><circle cx="24" cy="24" r="18" fill="#1E2761"/><path d="M14 27c0-5 3-8 7-9l1 2c-2 1-3 2-3 4h3v6h-8zm12 0c0-5 3-8 7-9l1 2c-2 1-3 2-3 4h3v6h-8z" fill="#C9A227"/></svg>
     <div>
       <h1>Many Voices Academy</h1>
-      <p class="motto">Home of the Storm · Every teacher is a language teacher</p>
+      <p class="motto" id="motto">Home of the Storm · Every teacher is a language teacher</p>
       <p class="motto by">Created by Richard A. Daniel, M.Ed. · EL Publishing</p>
     </div>
   </div>
@@ -97,8 +136,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   </div>
 </header>
 
+<nav id="dock" aria-label="Campus controls">
+  <button id="pathsBtn"><svg viewBox="0 0 24 24"><path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="7" r="2"/></svg><span class="lbl" id="lPaths">Guided paths</span></button>
+  <button id="huntBtn"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span class="lbl" id="lHunt">Scavenger hunt</span><span class="cnt" id="huntCnt">0/10</span></button>
+  <button id="dnBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl" id="lDn">Auto</span></button>
+  <button id="wxBtn"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg><span class="lbl" id="lWx">Auto</span></button>
+  <button id="langBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span class="lbl" id="lLang">Español</span></button>
+</nav>
+
 <div class="credit">© 2026 Richard A. Daniel, M.Ed. · EL Publishing · All rights reserved</div>
 <div id="hint">Drag to spin · pinch or scroll to zoom · tap any building</div>
+<div id="pathbar" aria-live="polite"><span id="pathTxt"></span><button id="pathEnd">End path</button></div>
+<div id="toast" aria-live="polite"></div>
 
 <section id="sheet" aria-live="polite">
   <div class="sh-head">
@@ -107,20 +156,30 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <button class="close" id="shClose" aria-label="Close room">✕</button>
   </div>
   <div class="sh-body" id="shBody"></div>
-  <div class="navrow"><button id="prevBtn">← Previous room</button><button id="nextBtn">Next room →</button></div>
+  <div class="navrow"><button id="prevBtn" aria-label="Previous room">←</button><button class="inbtn" id="inBtn">Go inside</button><button id="nextBtn" aria-label="Next room">→</button></div>
 </section>
 
 <section id="dir" aria-label="Room directory">
   <div class="dir-top">
-    <h2>Campus directory</h2>
+    <h2 id="dirH">Campus directory</h2>
     <input id="q" type="search" placeholder="Find any resource… (try “ELPA21”)" aria-label="Search every room">
     <button class="gold" id="dirClose">Back to campus</button>
   </div>
   <div class="grid" id="grid"></div>
 </section>
 
+<div class="ov" id="panel" role="dialog" aria-modal="true"><div class="box"><div class="bh"><div><h2 id="pnH"></h2><p class="bp" id="pnP"></p></div><button class="close" id="pnClose" aria-label="Close">✕</button></div><div class="bb" id="pnB"></div></div></div>
+<div class="ov" id="card" role="dialog" aria-modal="true"><div class="box"><div class="bh"><div><p class="bp" id="cdK"></p><div class="cardbig" id="cdH"></div><p class="bp" id="cdP"></p></div><button class="close" id="cdClose" aria-label="Close">✕</button></div><div class="bb"><a class="golink" id="cdA" href="#" target="_blank" rel="noopener">Open it</a></div></div></div>
+<div class="ov" id="cert" role="dialog" aria-modal="true"><div class="box"><div class="bb">
+  <svg width="90" height="90" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#C9A227"/><circle cx="24" cy="24" r="18" fill="#1E2761"/><path d="M24 10l3.6 7.6 8.2.9-6.1 5.6 1.7 8.1L24 28.2l-7.4 4 1.7-8.1-6.1-5.6 8.2-.9z" fill="#C9A227"/></svg>
+  <h2 id="ctH">Storm Explorer</h2><div class="who" id="ctWho">&nbsp;</div><p id="ctP">found all ten Storm Stars at Many Voices Academy</p><p id="ctD"></p>
+  <div class="noprint"><input id="ctName" placeholder="Your name" aria-label="Your name" maxlength="40"> <p><button class="gold" id="ctPrint">Print certificate</button> <button id="ctClose">Close</button></p><p class="bp" id="ctNote"></p></div>
+  <p class="sig">Many Voices Academy · created by Richard A. Daniel, M.Ed. · EL Publishing</p>
+</div></div></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* © 2026 Richard A. Daniel, M.Ed. · EL Publishing · All rights reserved */
 {
 const H='https://radan55.github.io/everyteacher/',S='https://radan55.github.io/';
 /* [name, sub, link, kind]  kind: '' = its own page · 'r' = goes to the closest related page ·  */
@@ -353,6 +412,55 @@ const ROOMS=[
 ['Scheduled helpers · site health check','Run behind the scenes — results land on What’s New',H+'whats-new.html','r']]}
 ];
 
+
+/* release dates from the hub catalog (new for 21 days) */
+const NEWD={"el-pd-bookshelf.html": "2026-11-26", "play-it-forward.html": "2026-11-25", "every-door-open.html": "2026-11-25", "lm-posters-2026-11.html": "2026-11-24", "watch.html": "2026-11-24", "el-special-2026-12-world.html": "2026-11-24", "el-special-2026-12-world-interactive.html": "2026-11-24", "storm-reading-sets.html": "2026-11-23", "storm-writing-sets.html": "2026-11-23", "storm-listening-sets.html": "2026-11-23", "storm-speaking-sets.html": "2026-11-23", "math-language.html": "2026-11-23", "science-language.html": "2026-11-23", "request-a-resource.html": "2026-11-23", "dual-identified.html": "2026-11-23", "slife-kit.html": "2026-11-23", "exit-monitoring.html": "2026-11-23", "el-lesson-planner.html": "2026-11-21", "el-magazine-2026-12.html": "2026-11-20", "today-in-el.html": "2026-11-19", "front-office-kit.html": "2026-11-18", "counselor-desk.html": "2026-11-18", "ltel-clinic.html": "2026-11-18", "family-conference-kit.html": "2026-11-18", "grade-it-fair.html": "2026-11-18", "straight-answers.html": "2026-11-18", "read-your-roster.html": "2026-11-17", "https://radan55.github.io/stormphonicslab/": "2026-11-15", "https://radan55.github.io/stormelresourcelist-/": "2026-11-15", "https://radan55.github.io/Stormsentencelab/": "2026-11-15", "literacy-lab/": "2026-11-14", "adolescent-literacy-brochure.html": "2026-11-08", "monday-moves.html": "2026-11-08", "teaching-the-elpt.html": "2026-11-07", "elpa21-listening-2/": "2026-11-04", "elpa21-listening/": "2026-11-04", "el-magazine-2026-11.html": "2026-10-31", "https://radan55.github.io/Stormattention/": "2026-10-27", "spanish-course/": "2026-10-25", "spanish-for-teachers.html": "2026-10-25", "using-spanish-handouts.html": "2026-10-25", "using-spanish-content-classroom.html": "2026-10-25", "read-the-question-first.html": "2026-10-25", "elpa-question-types-guide.html": "2026-10-14", "write-about-it.html": "2026-10-14", "picture-dictionary-3.html": "2026-10-13", "book-study-50-strategies.html": "2026-10-13", "picture-dictionary-2.html": "2026-10-13", "picture-dictionary.html": "2026-10-13", "grammar-map.html": "2026-10-13", "writing-studio.html": "2026-10-12", "listening-speaking-studio.html": "2026-10-12", "grammar-calisthenics/": "2026-10-12", "six-pies-elpa21.html": "2026-10-11", "session.html": "2026-10-11", "pd-library.html": "2026-10-11", "podcast.html": "2026-10-11", "cognate-hunt.html": "2026-10-10", "by-subject.html": "2026-10-10", "sheltered.html": "2026-10-09", "el-evaluate.html": "2026-10-09"};
+const TODAY_FALLBACK={"title": "Valley English learners made academic gains this year. How a new law will help them continue succeeding", "source": "KVPR / Central Valley Journalism Collaborative", "url": "https://www.kvpr.org/education/2026-11-23/valley-english-learners-made-academic-gains-this-year-how-a-new-law-will-help-them-continue-succeeding"};
+
+var MOVES=[{"n": 1, "en": "Post and Say the Language Goal", "es": "Publica y di el objetivo de lenguaje", "tag": "Students hit targets they can see."}, {"n": 2, "en": "Preview Three Words", "es": "Anticipa tres palabras", "tag": "Thirty seconds that save ten minutes."}, {"n": 3, "en": "Hand Over a Sentence Frame", "es": "Entrega un marco de oración", "tag": "A frame is a ramp, not a crutch."}, {"n": 4, "en": "Talk Before Writing", "es": "Hablar antes de escribir", "tag": "If they can say it, they can write it."}, {"n": 5, "en": "Check Without Asking “Do You Understand?”", "es": "Comprueba sin preguntar «¿Entienden?»", "tag": "Everyone says yes. Ask them to show you."}, {"n": 6, "en": "Make the Text Reachable", "es": "Haz alcanzable el texto", "tag": "Keep the text. Change the path to it."}, {"n": 7, "en": "Grade the Content, Grow the English", "es": "Califica el contenido, haz crecer el inglés", "tag": "Two different questions. Two different marks."}, {"n": 8, "en": "Test-Ready All Year", "es": "Listos para el examen todo el año", "tag": "A support met on test day is not a support."}, {"n": 9, "en": "Families and Wins", "es": "Familias y logros", "tag": "The first call home should be good news."}, {"n": 10, "en": "Go on a Cognate Hunt", "es": "Sal a cazar cognados", "tag": "Thousands of words your students already know."}, {"n": 11, "en": "Word Walls That Work", "es": "Muros de palabras que funcionan", "tag": "If nobody points at it, it is wallpaper."}, {"n": 12, "en": "Teach the Word Parts", "es": "Enseña las partes de las palabras", "tag": "One root unlocks twenty words."}, {"n": 13, "en": "Read the Question First", "es": "Lee primero la pregunta", "tag": "Reading with a purpose is a different activity."}, {"n": 14, "en": "Annotate with a Purpose", "es": "Anota con un propósito", "tag": "Three marks, not a rainbow."}, {"n": 15, "en": "Match the Organizer to the Thinking", "es": "Ajusta el organizador al pensamiento", "tag": "The shape of the chart is the shape of the idea."}, {"n": 16, "en": "Read Aloud, Think Aloud", "es": "Lee en voz alta, piensa en voz alta", "tag": "Let them hear what a reader’s mind does."}, {"n": 17, "en": "Build Background in Two Minutes", "es": "Construye contexto en dos minutos", "tag": "You cannot comprehend what you cannot picture."}, {"n": 18, "en": "Look at the Work Together", "es": "Miren juntos el trabajo", "tag": "Mid-year: who has moved, and who is stuck?"}, {"n": 19, "en": "Structure the Partner Talk", "es": "Estructura la conversación en parejas", "tag": "“Turn and talk” works when everyone knows their job."}, {"n": 20, "en": "Teach the Conversation Moves", "es": "Enseña los movimientos de la conversación", "tag": "Academic talk has a script. Hand it out."}, {"n": 21, "en": "Share the Air", "es": "Reparte la palabra", "tag": "Who talked today? Who never does?"}, {"n": 22, "en": "From Sentence to Paragraph", "es": "De la oración al párrafo", "tag": "Claim, evidence, explain. Every subject."}, {"n": 23, "en": "Grow the Sentence", "es": "Haz crecer la oración", "tag": "Short, correct sentences are a stage, not a goal."}, {"n": 24, "en": "Feedback That Sticks", "es": "Retroalimentación que se queda", "tag": "Mark less. Teach more."}, {"n": 25, "en": "ELPA21 Season: What It Measures", "es": "Temporada de ELPA21: qué mide", "tag": "Four domains, and every class teaches them."}, {"n": 26, "en": "The Language of Test Questions", "es": "El lenguaje de las preguntas de examen", "tag": "They often know the content. The question trips them."}, {"n": 27, "en": "Stamina and Calm", "es": "Resistencia y calma", "tag": "Long tests are a physical event."}, {"n": 28, "en": "Review with Games", "es": "Repasa con juegos", "tag": "Repetition without boredom."}, {"n": 29, "en": "Use the Home Language as a Tool", "es": "Usa el idioma del hogar como herramienta", "tag": "Two languages are an advantage. Treat them like one."}, {"n": 30, "en": "Technology That Helps", "es": "Tecnología que ayuda", "tag": "The Chromebook can be a scaffold or a shortcut."}, {"n": 31, "en": "When a Newcomer Arrives in Spring", "es": "Cuando llega un estudiante nuevo en primavera", "tag": "The first week decides how the year ends."}, {"n": 32, "en": "Culture as Content", "es": "La cultura como contenido", "tag": "Students learn from people who know who they are."}, {"n": 33, "en": "State Test Week", "es": "La semana del examen estatal", "tag": "Nothing new. Everything familiar."}, {"n": 34, "en": "Projects and Presentations", "es": "Proyectos y presentaciones", "tag": "Speaking in front of the class is the hardest task we assign."}, {"n": 35, "en": "Celebrate the Growth", "es": "Celebra el crecimiento", "tag": "Show them how far they have come."}, {"n": 36, "en": "Hand Off and Reflect", "es": "Entrega y reflexiona", "tag": "What next year’s teacher needs to know."}];
+/* Spanish: room names, taglines and every item description, in item order */
+const ES={
+office:{n:'Centro de Bienvenida',tag:'Oficina principal · la primera puerta de cada familia',s:['Kit para el mostrador con el tablero “Yo hablo…” en 14 idiomas','La primera conversación, paso a paso','Guía para recién llegados — cinco idiomas, funciona sin internet','Los primeros cinco días, planificados','Toca para escuchar, imprime como tarjetas','Todo para recién llegados en un solo estante','Ayudante sin cuenta, con botones por rol, en inglés y español','Bienvenida multilingüe, selector de rol y cuenta regresiva del ELPT','Todos los recursos en un solo catálogo','Cada nuevo lanzamiento, publicado en la puerta','El buzón de ideas — los maestros piden, EL Publishing lo crea']},
+counsel:{n:'Consejería',tag:'Ubicación, créditos y el camino al diploma',s:['Expedientes, créditos, ubicación, diplomas y el plan para el estudiante de 17 años en Nivel 1','Créditos, exámenes estatales y un plan de cuatro años','Una página que le dice a cada maestro quién es el estudiante','Plan de 12 semanas con seguimiento','Reclasificación y cuatro años de monitoreo','Para estudiantes EL que también tienen un IEP','Para estudiantes con escolaridad formal interrumpida']},
+family:{n:'Centro para Familias',tag:'El hogar bilingüe para padres',s:['Guiones y formularios para conferencias en inglés y español','En español, vietnamita, árabe, chino y criollo haitiano','Qué mide el ELPT y cómo sale un estudiante del programa','Mensajes semanales para reenviar — de EL Assistants','Mensaje bilingüe a las familias — en la página Watch','Contacto rápido con familias — con el Kit de Conferencias','Para familias con hermanos menores']},
+fame:{n:'Salón de la Fama',tag:'La vitrina de trofeos del pasillo principal',s:['El muro de reconocimientos del sitio','Starkville High School','Bettye Mae Jack Middle, 2025–26: 18.8 % frente a 16.6 % estatal','Distrito Escolar de West Jasper','Primer año en Bettye Mae Jack; los tres años en Starkville High','Mississippi, Alabama y Georgia','Candidato ENL — Componente 1 aprobado; 2, 3 y 4 en curso','Pathways to Proficient Reading: Secundaria — completado','El sitio de portafolio']},
+district:{n:'Sala de Juntas del Distrito',tag:'Cumplimiento, datos y liderazgo',s:['Donde empiezan directores y superintendentes','Título III, EEOA y Castañeda en una sola lista','Curso de seis sesiones para equipos del distrito','El progreso EL del §15 de un vistazo','Tus números en una pantalla','Presupuesto y plan en un solo lugar','Cinco minutos para informar a la junta escolar','Casos reales de programas EL','Alianzas gratuitas para crear recursos','Mensual — alimentado por la vigilancia semanal de políticas','Cada fecha límite EL, mes por mes','Planes de Servicio Lingüístico sin dolores de cabeza','MTAM, febrero de 2026','Las 40 preguntas que todos hacen','Cada dato de Mississippi, con su fuente','El libro de cumplimiento','Expedientes, enmiendas LSP, revisiones trimestrales, paquetes SET — con la Autoauditoría','Datos ELPA21 de 78 estudiantes — con el Tablero de Resultados']},
+lounge:{n:'Sala de Maestros',tag:'Donde cada maestro se vuelve maestro de lenguaje',s:['Una estrategia, cada salón, cinco minutos — 37 estrategias','La simulación que cambia mentalidades','Módulo de desarrollo profesional','Enseñas biología, no inglés — esto basta','Cuatro ayudantes para copiar y pegar','Andamiaje por carril, texto nivelado, evaluación justa, mensajes a familias','La sesión en vivo','Con el cuaderno de trabajo','La guía de 40 páginas','Listo para imprimir','Toda la serie en un estante','Frases de clase en ambos idiomas','Para que cada adulto del salón ayude','100 juegos para estudiantes EL en cualquier materia','Para escuchar camino a la escuela']},
+studio:{n:'Salón 101 · Storm Studio',tag:'El bloque EL de 90 minutos — cuatro carriles, una tormenta',s:['El modelo Storm Studio en un estante','Emergente + En progreso','Una función del lenguaje cada semana','La lección modelo — cinco maneras de demostrarlo','Un bloque completo, enseñado por Elena','Mantiene el ritmo del bloque','Tablero de agenda de Gary Soto','Brócoli a juicio y bandas K–12','Módulo interactivo K–12','Sitio de la lección','Lección de lectura en voz alta Storm Attention','Códigos de clase STORM / STORM-T','Estaciones de rotación para el bloque','Páginas del maestro, cuaderno y tablero — en el estante Storm','Programas impresos — en el estante Storm','Actividades adaptadas de la novela — en el estante Storm']},
+reading:{n:'Sala de Lectura',tag:'Ciencia de la lectura, transferencia del español al inglés',s:['“El centro de lectura” con una pestaña de refuerzo','Storm Readers + Phonics Coach, 187 + 120 lecciones','Pega una lectura → un botón dorado','En lenguaje sencillo','Lectura interactiva','Lecturas niveladas y la Serie de Biblioteca','Programa de 36 semanas y lecturas No. 1–2 — en el estante Storm','Con Storm Phonics Lab','Lectura ELPA21 — con los Storm Reading Sets']},
+writing:{n:'Laboratorio de Escritura y Gramática',tag:'Oraciones que se sostienen solas',s:['Con el Sr. Castillo','Práctica de escritura por temas','Con la Sra. Reyes','La entrenadora Marisol, 180 rutinas','Gramática en escenas escolares reales','Encuentra la costura, arregla la oración corrida','Un marco para cada función','Álbumes de gramática grabados','Todo el estante','Plan de ELA de Mississippi K–12, bilingüe','Con la serie de Gramática y Escritura']},
+lang:{n:'Laboratorio de Idiomas',tag:'Escuchar, hablar, ver, decir',s:['Práctica ELPA21 con voces identificadas','Sitio de práctica oral','Apunta la cámara, aprende la palabra','','','','Todo el estante','Motor del currículo de vocabulario','Palabras parecidas en español e inglés','Rutina diaria en la puerta','La voz del estudiante, en inglés y español','Con los Storm Speaking Sets','Noticias semanales — con Today in EL']},
+test:{n:'Centro de Práctica ELPT',tag:'El centro de exámenes — los cuatro dominios de ELPA21',s:['Cinco series de preguntas de secundaria','Cinco tipos de tareas de escritura ELPA21','Siete tipos de tareas auditivas','Cuatro tareas orales con grabación','51 preguntas','51 preguntas más','Práctica ELPA21 que el estudiante hace solo','PDF','PDF','Guía de preparación para el examen','Una serie de tareas ELPA21','Toda la práctica en un estante','Edición especial de 24 páginas','Para el maestro','Decodificador de niveles ELPA21','Póster para el salón','Entrenadores Okonjo, Delgado, Tran y Bell','Sitio de preparación Storm','Con la serie de práctica','Asientos, listas y formularios — con el calendario de cumplimiento']},
+work:{n:'Taller de Maestros',tag:'Planifícalo, dale andamiaje, califícalo con justicia',s:['Paso a paso, todo con clics, imprime el plan','Cualquier estándar → cuatro carriles','Dos maestros, un plan','Divide rúbricas y exámenes','Aplicación instalable','Referencia rápida','Con la Guía de Campo EL','Estándares y objetivos publicados — con el Planificador']},
+library:{n:'Biblioteca y Biblioteca Profesional',tag:'La biblioteca profesional dentro de la biblioteca escolar',s:['142 recursos, K–12, con un estante gratuito','Todos los recursos de desarrollo profesional','Todo el estante','Guía de campo para inglés, matemáticas, ciencias y estudios sociales','Estudio de libro para la facultad','Cinco pósteres para el salón','Lo nuevo en la enseñanza de estudiantes de inglés','229 recursos por idioma del hogar','Cada edición en su estante','Otoño 2026','Octubre 2026','Noviembre 2026','Diciembre 2026','Septiembre 2026','La revista de los estudiantes','La primera revista','Artículos EL nuevos cada mañana','Nuevas herramientas tecnológicas para estudiantes de inglés']},
+aud:{n:'Auditorio y Estudio de Transmisión',tag:'Luces, cámara, congreso',s:['La página de videos del sitio','Anuncio de EL Publishing','El escenario del trabajo de maestros','94 segundos — dentro de Read Your Roster','La historia y la marca','Charla AMTESOL 2027 — lecciones en Herencia Hispana: 30 personas','Póster AMTESOL 2027 — los sitios Storm muestran cómo','Basada en la lección de tamales','Sesión — ver EL Assistants']},
+gym:{n:'Storm Arena',tag:'Gimnasio y sala de juegos',s:['Partido en vivo en la cancha de atrás — toca la cancha cuando quieras','Tanda de penales · Semana 15','Reto de lectura ELPA21','Fútbol los miércoles · arcade de 30 minutos','100 juegos, ordenados por tipo','Un juego por dominio — en el Listening & Speaking Studio']},
+cafe:{n:'Café Storm Kitchen',tag:'La cafetería — cultura en cada plato',s:['Lectura sobre los tamales del Delta','Serie de tareas ELPA21','El depósito de soldadura de Lena — en los Storm Reading Sets','Unidad de recetario y Semana 5 — en el estante Storm','La palabra que cruzó el Golfo — Herencia Hispana']},
+sci:{n:'Ala de Matemáticas y Ciencias',tag:'Paquetes de lenguaje por materia',s:['','','La serie','Encuentra tu materia','Serie de investigación científica','Serie de análisis de datos','Serie de argumentación sobre el derecho a reparar','Matemáticas, ciencias e historia de EE. UU. — en la edición especial de diciembre']},
+elem:{n:'Ala Little Storm',tag:'La edición de primaria',s:['','Páginas para K–2, 3–5 y 6–8','En la edición especial de diciembre','K–2, 3–5, 6–8 y 9–12','Grados 4–6, 187 días — en el estante Storm']},
+yard:{n:'Patio Many Voices',tag:'Banderas, fuente y herencia',s:['Biografías','Recorrido por costumbres del mundo, 36 páginas','','Tradiciones de muchos hogares','El lema de la fuente']},
+tech:{n:'Centro Tecnológico',tag:'La sala de máquinas que lo mantiene todo funcionando',s:['La aplicación instalable “EL Hub”','Búsqueda diaria de artículos a las 4:40 a. m.','Se agrega cada martes','Los sábados, en la página Watch','Portafolio y barra de Hoy','Funcionan tras bastidores — los resultados llegan a Lo Nuevo']}
+};
+const UI={
+en:{motto:'Home of the Storm · Every teacher is a language teacher',tour:'Take the tour',stop:'Stop tour',dir:'Directory & search',paths:'Guided paths',hunt:'Scavenger hunt',hint:'Drag to spin · pinch or scroll to zoom · tap any building',room:'Room',res:'resources',prev:'← Previous room',next:'Next room →',inside:'Go inside',outside:'Back outside',campus:'Campus directory',back:'Back to campus',find:'Find any resource… (try “ELPA21”)',none:'Nothing on campus matches that yet.',related:'related page',isnew:'new',open:'Open it',day:'Day',night:'Night',auto:'Auto',weather:'Weather',leaves:'Leaves',snow:'Snow',petals:'Petals',clear:'Clear',lang:'Español',
+ pathsH:'Pick your path',pathsP:'A guided walk through only the rooms you need.',step:'Stop',of:'of',endPath:'End path',
+ huntH:'The Storm Star Hunt',huntP:'Ten gold Storm Stars are hidden around campus. Spin, zoom and tap to find them all. Each one unlocks a resource.',found:'found',clue:'Clue',reset:'Start over',
+ certH:'Storm Explorer',certP:'found all ten Storm Stars at Many Voices Academy',name:'Your name',print:'Print certificate',close:'Close',youFound:'You found Storm Star',
+ boardMove:'Monday Move',boardToday:'Today in EL',boardElpt:'ELPT countdown',days:'days',opens:'until the ELPT window opens',week:'Week',tapIn:'Tap a poster to open it'},
+es:{motto:'Hogar de la Tormenta · Cada maestro es maestro de lenguaje',tour:'Hacer el recorrido',stop:'Detener recorrido',dir:'Directorio y búsqueda',paths:'Rutas guiadas',hunt:'Búsqueda del tesoro',hint:'Arrastra para girar · pellizca para acercar · toca cualquier edificio',room:'Salón',res:'recursos',prev:'← Salón anterior',next:'Salón siguiente →',inside:'Entrar',outside:'Salir',campus:'Directorio del campus',back:'Volver al campus',find:'Busca cualquier recurso… (prueba “ELPA21”)',none:'Nada en el campus coincide todavía.',related:'página relacionada',isnew:'nuevo',open:'Abrir',day:'Día',night:'Noche',auto:'Auto',weather:'Clima',leaves:'Hojas',snow:'Nieve',petals:'Pétalos',clear:'Despejado',lang:'English',
+ pathsH:'Elige tu ruta',pathsP:'Un recorrido guiado solo por los salones que necesitas.',step:'Parada',of:'de',endPath:'Terminar ruta',
+ huntH:'La Búsqueda de Estrellas Storm',huntP:'Hay diez Estrellas Storm doradas escondidas en el campus. Gira, acerca y toca para encontrarlas todas. Cada una abre un recurso.',found:'encontradas',clue:'Pista',reset:'Empezar de nuevo',
+ certH:'Explorador Storm',certP:'encontró las diez Estrellas Storm en Many Voices Academy',name:'Tu nombre',print:'Imprimir certificado',close:'Cerrar',youFound:'Encontraste la Estrella Storm',
+ boardMove:'Estrategia del lunes',boardToday:'Hoy en EL',boardElpt:'Cuenta regresiva ELPT',days:'días',opens:'para que abra la ventana del ELPT',week:'Semana',tapIn:'Toca un póster para abrirlo'}
+};
+const PATHS=[
+ {id:'newel',en:'New EL teacher',es:'Maestro EL nuevo',rooms:['office','studio','counsel','test','reading','work']},
+ {id:'content',en:'Content teacher with ELs',es:'Maestro de materia con estudiantes EL',rooms:['lounge','work','sci','writing','library']},
+ {id:'counselor',en:'Counselor',es:'Consejero',rooms:['counsel','office','family','test']},
+ {id:'leader',en:'Principal or district leader',es:'Director o líder del distrito',rooms:['district','fame','test','library','tech']},
+ {id:'family',en:'Family or student',es:'Familia o estudiante',rooms:['office','family','lang','test','cafe','yard']}
+];
+
 const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({canvas:stage,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -364,12 +472,13 @@ const lin=c=>new THREE.Color(c).convertSRGBToLinear();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function canvasTex(w,h,draw){const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t}
 /* sky + reflections */
-scene.background=canvasTex(2,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6fa3d6');g.addColorStop(.55,'#bcd5ea');g.addColorStop(1,'#e9eee6');x.fillStyle=g;x.fillRect(0,0,w,h)});
+let ENV=null;
+const SKY_DAY=canvasTex(2,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6fa3d6');g.addColorStop(.55,'#bcd5ea');g.addColorStop(1,'#e9eee6');x.fillStyle=g;x.fillRect(0,0,w,h)});scene.background=SKY_DAY;
 {const e=canvasTex(64,32,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8fb8e0');g.addColorStop(.48,'#e8eef2');g.addColorStop(.52,'#8a8f7a');g.addColorStop(1,'#5d6650');x.fillStyle=g;x.fillRect(0,0,w,h)});
- e.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(e).texture;}
+ e.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);ENV=pm.fromEquirectangular(e).texture;scene.environment=ENV;}
 scene.fog=new THREE.Fog(lin('#dde6ec'),85,175);
 const cam=new THREE.PerspectiveCamera(45,1,.1,320);
-scene.add(new THREE.HemisphereLight(lin('#e3eeff'),lin('#6f7d52'),.35));
+const HEMI=new THREE.HemisphereLight(lin('#e3eeff'),lin('#6f7d52'),.35);scene.add(HEMI);
 const sun=new THREE.DirectionalLight(lin('#fff0d4'),2.1);
 sun.position.set(-32,48,26);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
@@ -421,9 +530,9 @@ function win(X,y,Z,ry,ww,wh,mull=true){const nx=Math.sin(ry),nz=Math.cos(ry),o=k
   if(mull){[a,b]=o(.07);put(WIN.frame,a,y,b,.05,wh,.03,ry);put(WIN.frame,a,y+wh*.2,b,ww,.05,.03,ry)}
   [a,b]=o(.09);put(WIN.sill,a,y-wh/2-.09,b,ww+.3,.08,.2,ry)}
 for(let i=-17;i<=17;i+=2.3){win(i,1.55,2.02,0,1.2,1.1);win(i,1.55,-2.02,Math.PI,1.2,1.1)}
-{const T=new THREE.Group();T.position.set(0,0,2.6);scene.add(T);
+const TOWER=new THREE.Group();{const T=TOWER;T.position.set(0,0,2.6);scene.add(T);
  box(2.6,9,2.6,wallMats('brick',2.6,9,2.6),0,4.5,0,T);box(2.9,.3,2.9,'#d8cfbd',0,6.4,0,T);box(2.9,.3,2.9,'#d8cfbd',0,9.1,0,T);
- const clock=canvasTex(256,256,(x)=>{x.fillStyle='#f6f1e3';x.beginPath();x.arc(128,128,120,0,7);x.fill();x.lineWidth=10;x.strokeStyle='#1E2761';x.stroke();x.fillStyle='#1E2761';for(let k=0;k<12;k++){const a=k*Math.PI/6;x.fillRect(128+Math.sin(a)*98-4,128-Math.cos(a)*98-10,8,20)}x.lineCap='round';x.lineWidth=12;x.beginPath();x.moveTo(128,128);x.lineTo(128+60,128-30);x.stroke();x.lineWidth=8;x.beginPath();x.moveTo(128,128);x.lineTo(128-20,128-92);x.stroke();x.fillStyle='#C9A227';x.beginPath();x.arc(128,128,12,0,7);x.fill()});
+ const clock=canvasTex(256,256,(x)=>{x.fillStyle='#f6f1e3';x.beginPath();x.arc(128,128,120,0,7);x.fill();x.lineWidth=10;x.strokeStyle='#1E2761';x.stroke();x.fillStyle='#1E2761';for(let k=0;k<12;k++){const a=k*Math.PI/6;x.fillRect(128+Math.sin(a)*98-4,128-Math.cos(a)*98-10,8,20)}x.fillStyle='#C9A227';x.beginPath();x.arc(128,128,12,0,7);x.fill()});
  [[0,1.32,0],[0,-1.32,Math.PI],[1.32,0,Math.PI/2],[-1.32,0,-Math.PI/2]].forEach(([x,z,r])=>{const c=new THREE.Mesh(new THREE.CircleGeometry(.95,32),new THREE.MeshStandardMaterial({map:clock,roughness:.6}));c.position.set(x,7.7,z);c.rotation.y=r;T.add(c);
    win(x,4.4,2.6+z,r,.55,2,false)});
  const roof=new THREE.Mesh(new THREE.ConeGeometry(2.2,2.6,4),M('#5f8f7c',{roughness:.6,metalness:.3}));roof.position.y=10.55;roof.rotation.y=Math.PI/4;roof.castShadow=true;T.add(roof);
@@ -438,7 +547,8 @@ const pine=(x,z,s=1)=>{cyl(.12*s,.18*s,1*s,bark,x,.5*s,z);[[1.4,1.6,1.4],[1.1,1.
 const SH=[];[[10.6,-18.5,18.5],[-10.6,-18.5,18.5]].forEach(([z,a,b])=>{for(let x=a;x<=b;x+=.85){if(Math.abs(x+3)<1.6&&z>0)continue;if(Math.abs(x+9)<1.4||Math.abs(x-9)<1.4||Math.abs(x+15)<1.4||Math.abs(x-15)<1.4||Math.abs(x-3)<1.8)continue;put(SH,x,.35,z,rnd(.5,.7),rnd(.45,.6),rnd(.5,.7),0)}});
 {const im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),M('#3f6b32'),SH.length);SH.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=im.receiveShadow=true;scene.add(im)}
 /* lamp posts */
-for(let x=-28;x<=28;x+=8){[13.6,-13.6].forEach(z=>{cyl(.06,.08,3.2,'#2b2f3a',x,1.6,z);box(.5,.12,.22,'#2b2f3a',x+.18,3.2,z);box(.3,.04,.16,M('#fff6d8',{emissive:lin('#fff2c4'),emissiveIntensity:.8}),x+.28,3.13,z)})}
+const LAMPS=[],BULB=M('#fff6d8',{emissive:lin('#fff2c4'),emissiveIntensity:.3});
+for(let x=-28;x<=28;x+=8){[13.6,-13.6].forEach(z=>{cyl(.06,.08,3.2,'#2b2f3a',x,1.6,z);box(.5,.12,.22,'#2b2f3a',x+.18,3.2,z);LAMPS.push({b:box(.3,.04,.16,BULB,x+.28,3.13,z),x:x+.28,z})})}
 
 /* vehicles */
 function car(x,z,ry,c){const G=new THREE.Group();G.position.set(x,0,z);G.rotation.y=ry;scene.add(G);const paint=M(c,{roughness:.35,metalness:.4});
@@ -603,70 +713,351 @@ ROOMS.forEach((r,i)=>{
 });
 {const gi=ROOMS.findIndex(o=>o.id==='gym');FIELD.forEach(m=>{m.userData.room=gi;pickables.push(m)})}
 /* window instances */
+const GLASS=M('#5f7d96',{roughness:.06,metalness:.85,envMapIntensity:1.2,emissive:lin('#ffcf7a'),emissiveIntensity:0});
 {const geo=new THREE.BoxGeometry(1,1,1);const mk=(L,mat,sh)=>{const im=new THREE.InstancedMesh(geo,mat,L.length);L.forEach((m,k)=>im.setMatrixAt(k,m));im.castShadow=sh;im.receiveShadow=true;scene.add(im)};
- mk(WIN.frame,M('#33363d',{roughness:.5,metalness:.6}),false);mk(WIN.glass,M('#5f7d96',{roughness:.06,metalness:.85,envMapIntensity:1.2}),false);mk(WIN.sill,copeM,false)}
+ mk(WIN.frame,M('#33363d',{roughness:.5,metalness:.6}),false);mk(WIN.glass,GLASS,false);mk(WIN.sill,copeM,false)}
 /* school sign at entrance */
 const sign=label('Many Voices Academy','Home of the Storm','#C9A227');sign.scale.set(8,2.1,1);sign.position.set(0,6.6,12.5);scene.add(sign);
 box(7,1.1,.45,texMat(stoneTex,3,.6),0,.55,13.8);box(6.2,.6,.06,'#1E2761',0,.62,14.04);box(7.3,.14,.6,copeM,0,1.17,13.8);
 
-/* camera orbit */
+
+/* ===================== CAMPUS LIFE ===================== */
+const HOOKS=[];
+const LANG={v:'en'};try{const l=localStorage.getItem('mva-lang');if(l==='es')LANG.v='es'}catch(e){}
+const T=k=>UI[LANG.v][k];
+const RN=r=>LANG.v==='es'?ES[r.id].n:r.n, RT=r=>LANG.v==='es'?ES[r.id].tag:r.tag;
+const RS=(r,k)=>(LANG.v==='es'&&ES[r.id].s[k])?ES[r.id].s[k]:r.items[k][1];
+
+/* ---- new this week: hub release dates within 21 days ---- */
+const NOW=new Date();
+const isNew=href=>{if(!href)return false;const k=href.replace(H,'').replace(/#.*/,'');const d=NEWD[k]||NEWD[href];if(!d)return false;const age=(NOW-new Date(d+'T12:00:00'))/864e5;return age>=-1&&age<=7};
+ROOMS.forEach(r=>{r.newCount=r.items.filter(i=>isNew(i[2])).length});
+const BEAMS=[];
+ROOMS.forEach(r=>{if(!r.newCount||r.id==='yard')return;const top=r.id==='aud'?r.h+3:r.h;
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.25,.9,9,24,1,true),new THREE.MeshBasicMaterial({color:'#ffd860',transparent:true,opacity:.08,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  beam.position.set(r.x,top+5.4,r.z);scene.add(beam);BEAMS.push(beam)});
+HOOKS.push((dt,t)=>BEAMS.forEach((b,i)=>{b.material.opacity=(.06+.04*Math.sin(t*2+i))*(1+DN.f*.6);b.rotation.y=t*.3}));
+
+/* ---- relabel signs (language + new) ---- */
+function relabel(){ROOMS.forEach(r=>{const G=r.label.parent,p=r.label.position.clone();G.remove(r.label);
+  const sub=T('room')+' '+r.num+(r.newCount?(' · ★ '+r.newCount+' '+T('isnew')):'');r.label=label(RN(r),sub,r.newCount?'#ffd860':r.c);r.label.position.copy(p);G.add(r.label)});}
+
+/* ---- clock tower hands, real time ---- */
+const HANDS=[];
+[[0,1.34,0],[0,-1.34,Math.PI],[1.34,0,Math.PI/2],[-1.34,0,-Math.PI/2]].forEach(([x,z,r])=>{const g=new THREE.Group();g.position.set(x,7.7,z);g.rotation.y=r;TOWER.add(g);
+  const hm=M('#1E2761',{roughness:.4});const hr=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.02),hm);hr.geometry.translate(0,.22,0);hr.position.z=.02;
+  const mn=new THREE.Mesh(new THREE.BoxGeometry(.05,.78,.02),hm);mn.geometry.translate(0,.36,0);mn.position.z=.04;g.add(hr,mn);HANDS.push([hr,mn])});
+HOOKS.push(()=>{const d=new Date(),h=d.getHours()%12+d.getMinutes()/60,m=d.getMinutes()+d.getSeconds()/60;HANDS.forEach(([a,b])=>{a.rotation.z=-h/12*Math.PI*2;b.rotation.z=-m/60*Math.PI*2})});HOOKS[HOOKS.length-1].ess=true;
+
+/* ---- day and night ---- */
+const SKY_NIGHT=canvasTex(2,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#060a1f');g.addColorStop(.6,'#16224a');g.addColorStop(1,'#2a3560');x.fillStyle=g;x.fillRect(0,0,w,h)});
+const STARS=(()=>{const n=900,p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,e=rnd(.12,1.4),R=200;p[i*3]=Math.cos(a)*Math.cos(e)*R;p[i*3+1]=Math.sin(e)*R;p[i*3+2]=Math.sin(a)*Math.cos(e)*R}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));const s=new THREE.Points(g,new THREE.PointsMaterial({color:'#ffffff',size:1.2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));scene.add(s);return s})();
+const glowTex=canvasTex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,220,150,1)');g.addColorStop(.4,'rgba(255,200,120,.45)');g.addColorStop(1,'rgba(255,190,110,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+const POOLS=LAMPS.map(l=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(l.x,.12,l.z);scene.add(m);return m});
+const MOON=new THREE.DirectionalLight(lin('#8fa8ff'),0);MOON.position.set(30,50,-20);scene.add(MOON);
+const DN={mode:'auto',f:0,target:0};
+function autoNight(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,mo=d.getMonth(),win=[10,11,0,1].includes(mo);return win?(h<6.75||h>=17.25):(h<6.25||h>=19.75)}
+function dnTarget(){DN.target=DN.mode==='night'?1:DN.mode==='day'?0:(autoNight()?1:0)}
+const FOGD=lin('#dde6ec'),FOGN=lin('#141c3c'),SUND=lin('#fff0d4');
+HOOKS.push((dt)=>{if(Math.random()<.01)dnTarget();DN.f+=(DN.target-DN.f)*Math.min(1,dt*2.5+.02);const f=DN.f;
+  sun.intensity=2.1*(1-f)+.05*f;MOON.intensity=.55*f;HEMI.intensity=.35*(1-f)+.12*f;renderer.toneMappingExposure=1.1-.15*f;
+  GLASS.emissiveIntensity=1.1*f;BULB.emissiveIntensity=.3+5*f;POOLS.forEach(p=>p.material.opacity=.85*f);STARS.material.opacity=f;
+  scene.background=f>.5?SKY_NIGHT:SKY_DAY;scene.fog.color.copy(FOGD).lerp(FOGN,f);
+  scene.environment=f>.55?null:ENV});HOOKS[HOOKS.length-1].ess=true;
+
+/* ---- seasons and weather ---- */
+const WX={mode:'auto',kind:'clear'};
+function autoKind(){const m=new Date().getMonth();return [8,9,10].includes(m)?'leaves':[11,0,1].includes(m)?'snow':[2,3,4].includes(m)?'petals':'clear'}
+const PN=1100,pp=new Float32Array(PN*3),pc=new Float32Array(PN*3),pv=[];
+for(let i=0;i<PN;i++){pp[i*3]=rnd(-55,55);pp[i*3+1]=rnd(0,34);pp[i*3+2]=rnd(-60,45);pv.push({s:rnd(.6,1.4),ph:rnd(0,6)})}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+const flake=canvasTex(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+const leafT=canvasTex(64,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.ellipse(32,32,26,14,.7,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=2;x.beginPath();x.moveTo(14,48);x.lineTo(50,16);x.stroke()});
+const PM=new THREE.PointsMaterial({size:.55,vertexColors:true,transparent:true,depthWrite:false,map:flake,alphaTest:.05});
+const PARTS=new THREE.Points(pg,PM);PARTS.frustumCulled=false;scene.add(PARTS);
+const LEAF_C=['#c8572a','#e08a2c','#d9b23a','#a8402a','#b86b2b'],PET_C=['#f7c6d6','#f4a9c0','#fde4ec'];
+const leafOrig=[leafA.color.clone(),leafB.color.clone()],grassOrig=g.material.color.clone();
+function applyWeather(){const k=WX.mode==='auto'?autoKind():WX.mode;WX.kind=k;PARTS.visible=k!=='clear';
+  const cols=k==='leaves'?LEAF_C:k==='petals'?PET_C:['#ffffff'];for(let i=0;i<PN;i++){const c=new THREE.Color(cols[i%cols.length]).convertSRGBToLinear();pc[i*3]=c.r;pc[i*3+1]=c.g;pc[i*3+2]=c.b}pg.attributes.color.needsUpdate=true;
+  PM.map=k==='snow'?flake:leafT;PM.size=k==='snow'?.35:.6;PM.needsUpdate=true;
+  if(k==='leaves'){leafA.color.copy(lin('#b8642f'));leafB.color.copy(lin('#d49a3a'))}else{leafA.color.copy(leafOrig[0]);leafB.color.copy(leafOrig[1])}
+  g.material.color.copy(k==='snow'?lin('#eef2f5'):grassOrig);}
+HOOKS.push((dt,t)=>{if(!PARTS.visible)return;const k=WX.kind,fall=k==='snow'?1.6:k==='leaves'?1.3:1;
+  for(let i=0;i<PN;i++){const v=pv[i];pp[i*3+1]-=fall*v.s*dt;pp[i*3]+=Math.sin(t*1.2+v.ph)*dt*(k==='snow'?.4:1.1);pp[i*3+2]+=Math.cos(t*.9+v.ph)*dt*.4;if(pp[i*3+1]<0){pp[i*3+1]=rnd(25,34);pp[i*3]=rnd(-55,55);pp[i*3+2]=rnd(-60,45)}}
+  pg.attributes.position.needsUpdate=true});
+
+/* ---- students walking the sidewalks, saying hello ---- */
+const GREET=[['Hello!','English'],['¡Hola!','Español'],['Xin chào!','Tiếng Việt'],['مرحبا!','العربية'],['你好！','中文'],['Bonjou!','Kreyòl ayisyen'],['Bonjour!','Français'],['Olá!','Português'],['नमस्ते!','हिन्दी'],['안녕하세요!','한국어'],['Kumusta!','Tagalog'],['Habari!','Kiswahili'],['Привет!','Русский'],['Merhaba!','Türkçe'],['Salam!','فارسی'],['Sawubona!','isiZulu'],['Konnichiwa!','日本語'],['Ciao!','Italiano']];
+const bubTex=GREET.map(([w,l])=>canvasTex(320,170,(x)=>{x.fillStyle='#fff';x.strokeStyle='#1E2761';x.lineWidth=6;const r=26;x.beginPath();x.moveTo(r+4,4);x.arcTo(316,4,316,140,r);x.arcTo(316,140,4,140,r);x.lineTo(150,140);x.lineTo(130,166);x.lineTo(118,140);x.arcTo(4,140,4,4,r);x.arcTo(4,4,316,4,r);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#1E2761';x.textAlign='center';x.font='800 54px Fraunces, Georgia, "Noto Sans", sans-serif';x.fillText(w,160,80);x.fillStyle='#8a6d10';x.font='600 26px "Source Sans 3", sans-serif';x.fillText(l,160,120)}));
+const LOOP=[[-31.8,12.2],[31.8,12.2],[31.8,-12.2],[-31.8,-12.2]],LLEN=2*(63.6+24.4);
+function loopPos(s){s=((s%LLEN)+LLEN)%LLEN;let a=0;for(let i=0;i<4;i++){const p=LOOP[i],q=LOOP[(i+1)%4],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(s<=a+L){const u=(s-a)/L;return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[0]-p[0],q[1]-p[1])]}a+=L}return[LOOP[0][0],LOOP[0][1],0]}
+const CLOTH=['#C9A227','#B5523B','#2F7D6D','#7A5C9E','#5B8DB8','#D9825B','#3C8D5A','#e8e2d0','#333a4a','#c94f6d'],PANTS=['#2b3550','#3d3d3d','#5a4a3a','#24324f','#6b6b6b'];
+const WALK=[];for(let i=0;i<22;i++){const p=player(CLOTH[i%CLOTH.length],PANTS[i%PANTS.length],i+3);p.P.traverse(o=>{if(o.isMesh)o.castShadow=false});
+  box(.17,.22,.08,['#1E2761','#B5523B','#2F7D6D','#444'][i%4],0,.57,-.1,p.P);
+  p.s=rnd(0,LLEN);p.v=rnd(.9,1.3)*(i%3===0?-1:1);p.off=rnd(-.6,.6);p.bub=null;WALK.push(p)}
+const BUBS=[];let bubT=0;
+HOOKS.push((dt)=>{WALK.forEach(p=>{p.s+=p.v*dt;const [x,z,hd]=loopPos(p.s);const hdg=p.v<0?hd+Math.PI:hd;const nx=Math.cos(hd),nz=-Math.sin(hd);
+    p.P.position.set(x+nx*p.off,.07,z+nz*p.off);p.P.rotation.y=hdg;p.ph+=dt*8;const sw=Math.sin(p.ph)*.55;p.legs[0].rotation.x=sw;p.legs[1].rotation.x=-sw;p.arms[0].rotation.x=-sw*.7;p.arms[1].rotation.x=sw*.7});
+  bubT-=dt;if(bubT<=0&&BUBS.length<5){bubT=rnd(.6,1.4);const w=WALK[Math.floor(Math.random()*WALK.length)];if(!w.bub){const k=Math.floor(Math.random()*GREET.length);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:bubTex[k],transparent:true,depthTest:true,toneMapped:false}));s.scale.set(1.9,1,1);s.position.set(0,1.75,0);w.P.add(s);w.bub=s;BUBS.push({w,s,life:3.6})}}
+  for(let i=BUBS.length-1;i>=0;i--){const b=BUBS[i];b.life-=dt;b.s.material.opacity=Math.min(1,b.life*2,(3.6-b.life)*4);if(b.life<=0){b.w.P.remove(b.s);b.s.material.dispose();b.w.bub=null;BUBS.splice(i,1)}}});
+
+/* ---- marching band around the track ---- */
+const TL=20,TRC=7.65,TLEN=2*TL+2*Math.PI*TRC;
+function trackPos(s){s=((s%TLEN)+TLEN)%TLEN;const cz=FZ;if(s<TL)return[-TL/2+s,cz+TRC,Math.PI/2];s-=TL;const arc=Math.PI*TRC;if(s<arc){const a=s/TRC;return[TL/2+Math.sin(a)*TRC,cz+Math.cos(a)*TRC,Math.PI/2+a]}s-=arc;if(s<TL)return[TL/2-s,cz-TRC,-Math.PI/2];s-=TL;const a=s/TRC;return[-TL/2-Math.sin(a)*TRC,cz-Math.cos(a)*TRC,-Math.PI/2+a]}
+const BAND=[];const gold=M('#C9A227',{metalness:.85,roughness:.25}),plume=M('#f4f4f4');
+for(let i=0;i<13;i++){const p=player(i?'#1E2761':'#f4f4f4',i?'#f4f4f4':'#1E2761',i+30);p.P.traverse(o=>{if(o.isMesh)o.castShadow=false});
+  cyl(.075,.07,.22,i?'#1E2761':'#f4f4f4',0,.95,0,p.P,10);ball(.05,i?plume:gold,0,1.1,0,p.P);
+  if(i){const ins=i%3===0?cyl(.12,.12,.12,'#f4f4f4',0,.45,.14,p.P,14):cyl(.035,.07,.32,gold,0,.62,.17,p.P,10);if(i%3===0){ins.rotation.x=Math.PI/2}else ins.rotation.x=Math.PI/2.3}
+  else{cyl(.012,.012,.55,gold,.18,.75,.05,p.P,6)}
+  p.row=i?Math.floor((i-1)/3)+1:0;p.col=i?((i-1)%3)-1:0;BAND.push(p)}
+let bandS=0;
+HOOKS.push((dt)=>{bandS+=dt*.85;BAND.forEach(p=>{const [x,z,hd]=trackPos(bandS-p.row*.95);const nx=Math.cos(hd),nz=-Math.sin(hd);
+  p.P.position.set(x+nx*p.col*.55,.08,z+nz*p.col*.55);p.P.rotation.y=hd;p.ph+=dt*7;const sw=Math.sin(p.ph)*.6;p.legs[0].rotation.x=Math.max(0,sw)*1.3;p.legs[1].rotation.x=Math.max(0,-sw)*1.3;
+  if(!p.row){p.arms[1].rotation.x=-1.6+Math.sin(p.ph)*.5}})});
+
+/* ---- bulletin boards out front ---- */
+const MOVE_W=(()=>{const now=new Date(),s=new Date(2026,7,3);let w=Math.floor((now-s)/6048e5)+1;if(now>=new Date(2027,0,4))w-=2;if(now>=new Date(2027,3,5))w-=1;return Math.max(1,Math.min(36,w))})();
+const BOARD={today:TODAY_FALLBACK};
+function boardTex(head,color,big,small,foot){return canvasTex(512,340,(x,w,h)=>{x.fillStyle='#fbf7ec';x.fillRect(0,0,w,h);x.fillStyle=color;x.fillRect(0,0,w,64);x.fillStyle='#fff';x.font='800 30px "Source Sans 3", sans-serif';x.fillText(head,22,43);
+  x.fillStyle='#1E2761';x.font='800 40px Fraunces, Georgia, serif';const words=String(big).split(' ');let line='',y=118,n=0;for(const wd of words){const t=line?line+' '+wd:wd;if(x.measureText(t).width>468&&line){x.fillText(line,22,y);y+=46;line=wd;if(++n>=3){line+='…';break}}else line=t}x.fillText(line,22,y);
+  x.fillStyle='#5b6283';x.font='600 24px "Source Sans 3", sans-serif';x.fillText(String(small).slice(0,40),22,h-58);x.fillStyle='#8a6d10';x.font='700 22px "Source Sans 3", sans-serif';x.fillText(foot,22,h-22)})}
+const BOARDS=[];
+function buildBoards(){BOARDS.forEach(b=>{b.m.material.map.dispose();b.m.material.map=b.tex();b.m.material.needsUpdate=true})}
+[[-10.4,'move'],[-7.9,'today'],[-5.4,'elpt']].forEach(([x,k])=>{const z=14.9;cyl(.05,.05,1.2,'#2b2f3a',x-.95,.6,z,null,8);cyl(.05,.05,1.2,'#2b2f3a',x+.95,.6,z,null,8);box(2.25,1.58,.1,'#3a2a1c',x,1.85,z-.02);
+  const mv=()=>MOVES[MOVE_W-1];const days=Math.max(0,Math.ceil((new Date(2027,2,1)-new Date())/864e5));
+  const tex=()=>k==='move'?boardTex(T('boardMove')+' · '+T('week')+' '+MOVE_W,'#1E2761',LANG.v==='es'?mv().es:mv().en,mv().tag,'monday-moves → '):
+    k==='today'?boardTex(T('boardToday'),'#2F7D6D',BOARD.today.title,BOARD.today.source,'today-in-el → '):boardTex(T('boardElpt'),'#B5523B',days+' '+T('days'),T('opens'),'Mar 1, 2027 · teaching-the-elpt →');
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.4),new THREE.MeshStandardMaterial({map:tex(),roughness:.8}));m.position.set(x,1.85,z+.04);scene.add(m);
+  m.userData.link=()=>k==='move'?H+'monday-moves.html#mv-'+MOVE_W:k==='today'?(BOARD.today.url||H+'today-in-el.html'):H+'teaching-the-elpt.html';
+  m.userData.card=()=>k==='move'?[T('boardMove')+' · '+T('week')+' '+MOVE_W,LANG.v==='es'?mv().es:mv().en,mv().tag]:k==='today'?[T('boardToday'),BOARD.today.title,BOARD.today.source]:[T('boardElpt'),days+' '+T('days'),T('opens')+' · Mar 1, 2027'];
+  BOARDS.push({m,tex})});
+try{fetch('../everyteacher/daily/picks.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks&&d.picks[0]){BOARD.today={title:d.picks[0].title,source:d.picks[0].source,url:d.picks[0].url};buildBoards()}}).catch(()=>{})}catch(e){}
+
+/* ---- Storm Star scavenger hunt ---- */
+const STARDEF=[
+ {p:[0,13.2,2.6],r:H+'monday-moves.html',t:'Monday Moves',en:'Where the time is told, look up to the very top.',es:'Donde se dice la hora, mira hasta lo más alto.'},
+ {p:[-13,1,-24.6],r:H+'play-it-forward.html',t:'Play It Forward',en:'Behind the house of games, where nobody looks.',es:'Detrás de la casa de los juegos, donde nadie mira.'},
+ {p:[5.5,2.6,-31.6],r:H+'read-your-roster.html',t:'Read Your Roster',en:'Take a seat where the fans cheer.',es:'Siéntate donde aplauden los aficionados.'},
+ {p:[33.5,.9,22.2],r:H+'front-office-kit.html',t:'Front Office Kit',en:'Parked with the cars, waiting for a ride.',es:'Estacionada con los carros, esperando un viaje.'},
+ {p:[0,2.4,20],r:S+'hispanicheritagemonth2026/',t:'Hispanic Heritage: 30 People',en:'Where the water sings in the courtyard.',es:'Donde el agua canta en el patio.'},
+ {p:[-29.6,.9,-6],r:H+'el-pd-bookshelf.html',t:'The EL PD Bookshelf',en:'Around the back of the house of books.',es:'Por detrás de la casa de los libros.'},
+ {p:[25,8.7,-3.3],r:H+'watch.html',t:'Watch: One Free Tool a Week',en:'High above the stage, where the curtains hang.',es:'Muy arriba del escenario, donde cuelgan las cortinas.'},
+ {p:[4,2.25,30.7],r:H+'graduation-roadmap.html',t:'Graduation Roadmap',en:'Riding on top of something big and yellow.',es:'Montada sobre algo grande y amarillo.'},
+ {p:[-41.6,.9,15],r:H+'newcomer-guide.html',t:'Your Guide to School in the U.S.',en:'Hiding in the pines on the far west side.',es:'Escondida entre los pinos del lado oeste.'},
+ {p:[17.8,3.9,20.6],r:H+'today-in-el.html',t:'Today in EL',en:'On the roof of the room that never sleeps.',es:'En el techo del salón que nunca duerme.'}];
+const HUNT={found:new Set()};try{JSON.parse(localStorage.getItem('mva-hunt')||'[]').forEach(i=>HUNT.found.add(i))}catch(e){}
+const saveHunt=()=>{try{localStorage.setItem('mva-hunt',JSON.stringify([...HUNT.found]))}catch(e){}};
+const starShape=(()=>{const s=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?.16:.38;i?s.lineTo(Math.cos(a)*r,-Math.sin(a)*r):s.moveTo(Math.cos(a)*r,-Math.sin(a)*r)}s.closePath();return s})();
+const starGeo=new THREE.ExtrudeGeometry(starShape,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:1});starGeo.center();
+const starMat=M('#ffcc33',{metalness:.7,roughness:.25,emissive:lin('#ffb300'),emissiveIntensity:.6});
+const STARS3D=STARDEF.map((d,i)=>{const G=new THREE.Group();G.position.set(...d.p);scene.add(G);const st=new THREE.Mesh(starGeo,starMat);st.castShadow=true;G.add(st);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.set(1.6,1.6,1);G.add(gl);
+  const hit=new THREE.Mesh(new THREE.SphereGeometry(.9,8,6),new THREE.MeshBasicMaterial({visible:false}));hit.userData.star=i;G.add(hit);G.userData.hit=hit;G.visible=!HUNT.found.has(i);return G});
+HOOKS.push((dt,t)=>STARS3D.forEach((G,i)=>{G.rotation.y=t*1.6+i;G.position.y=STARDEF[i].p[1]+Math.sin(t*2+i)*.12}));
+/* confetti */
+const CONF=[];function confetti(at){for(let i=0;i<70;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.14,.09),new THREE.MeshBasicMaterial({color:['#C9A227','#B5523B','#2F7D6D','#5B8DB8','#ffffff','#7A5C9E'][i%6],side:THREE.DoubleSide}));m.position.copy(at);scene.add(m);CONF.push({m,v:new THREE.Vector3(rnd(-3,3),rnd(3,7),rnd(-3,3)),life:2.2})}}
+HOOKS.push(dt=>{for(let i=CONF.length-1;i>=0;i--){const c=CONF[i];c.v.y-=9*dt;c.m.position.addScaledVector(c.v,dt);c.m.rotation.x+=dt*8;c.m.rotation.y+=dt*6;c.life-=dt;if(c.life<=0){scene.remove(c.m);c.m.geometry.dispose();c.m.material.dispose();CONF.splice(i,1)}}});
+
+/* ===================== INSIDE THE ROOMS ===================== */
+const IN={scene:null,active:false,room:-1,picks:[],texs:[],th:0,ph:1.38,rad:3.6,gth:0,gph:1.38,grad:3.6,t:new THREE.Vector3(0,1.7,0)};
+const IW=14,ID=10,IH=4.4;
+const KIND={office:'office',counsel:'counsel',family:'family',fame:'fame',district:'board',lounge:'lounge',studio:'studio',reading:'reading',writing:'tables',lang:'booths',test:'test',work:'work',library:'library',aud:'aud',gym:'gym',cafe:'cafe',sci:'lab',elem:'elem',tech:'tech'};
+const woodT=canvasTex(256,256,(x,w,h)=>{for(let r=0;r<8;r++){for(let k=-1;k<3;k++){x.fillStyle=`hsl(30,${rnd(35,45)}%,${rnd(46,56)}%)`;x.fillRect(k*128+(r%2)*64,r*32,128,32);x.strokeStyle='rgba(60,35,15,.35)';x.strokeRect(k*128+(r%2)*64+.5,r*32+.5,128,32)}}noise(x,w,h,2500,.05)});
+const tileT=canvasTex(256,256,(x,w,h)=>{for(let r=0;r<4;r++)for(let k=0;k<4;k++){x.fillStyle=(r+k)%2?'#e9e4d8':'#d8d2c4';x.fillRect(k*64,r*64,64,64)}x.strokeStyle='rgba(0,0,0,.12)';for(let i=0;i<=256;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.moveTo(0,i);x.lineTo(w,i);x.stroke()}});
+const carpetT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#2b3566';x.fillRect(0,0,w,h);noise(x,w,h,3000,.08);x.fillStyle='rgba(201,162,39,.25)';for(let i=0;i<w;i+=32)for(let j=0;j<h;j+=32)x.fillRect(i+14,j+14,4,4)});
+const courtT=canvasTex(512,384,(x,w,h)=>{x.fillStyle='#d9a866';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle=`rgba(120,70,20,${rnd(.03,.09)})`;x.fillRect(i,0,15,h)}x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(20,20,w-40,h-40);x.beginPath();x.moveTo(w/2,20);x.lineTo(w/2,h-20);x.stroke();x.beginPath();x.arc(w/2,h/2,46,0,7);x.stroke();x.fillStyle='#1E2761';x.beginPath();x.arc(w/2,h/2,30,0,7);x.fill();x.strokeStyle='#C9A227';[[20,1],[w-20,-1]].forEach(([e,s])=>{x.beginPath();x.arc(e,h/2,100,-Math.PI/2,Math.PI/2,s<0);x.stroke()})});
+const wrap=(x,txt,maxW,lh,y0,max,X=24)=>{const words=String(txt).split(' ');let line='',y=y0,n=0;for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){x.fillText(line,X,y);y+=lh;line=w;if(++n>=max-1){if(words.length)line+='…';break}}else line=t}x.fillText(line,X,y);return y};
+function posterTex(r,it,k,style){const [name,,href]=it;const sub=RS(r,k);const nw=isNew(href);
+  return canvasTex(300,400,(x,w,h)=>{
+    if(style==='book'){const hue=(name.length*37+k*53)%360;x.fillStyle=`hsl(${hue},45%,30%)`;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,0,16,h);x.strokeStyle='#C9A227';x.lineWidth=4;x.strokeRect(26,18,w-44,h-36);
+      x.fillStyle='#fbf7ec';x.font='800 32px Fraunces, Georgia, serif';wrap(x,name,230,38,92,5,40);x.fillStyle='#e9dcae';x.font='600 19px "Source Sans 3", sans-serif';wrap(x,sub,230,24,h-110,3,40);x.fillStyle='#C9A227';x.font='700 16px "Source Sans 3", sans-serif';x.fillText('EL PUBLISHING',40,h-34)}
+    else if(style==='plaque'){x.fillStyle='#2a1d10';x.fillRect(0,0,w,h);const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f3d77a');g.addColorStop(.5,'#c9a227');g.addColorStop(1,'#8a6d10');x.fillStyle=g;x.fillRect(22,22,w-44,h-44);x.fillStyle='#2a1d10';x.textAlign='center';x.font='800 30px Fraunces, Georgia, serif';wrap(x,name,220,36,110,5,w/2);x.font='600 19px "Source Sans 3", sans-serif';wrap(x,sub,220,24,h-120,4,w/2)}
+    else{x.fillStyle='#fffdf7';x.fillRect(0,0,w,h);x.fillStyle=r.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 18px "Source Sans 3", sans-serif';x.fillText(RN(r).toUpperCase().slice(0,26),20,44);
+      x.fillStyle='#1E2761';x.font='800 31px Fraunces, Georgia, serif';const y=wrap(x,name,256,36,120,5,20);x.fillStyle='#5b6283';x.font='500 20px "Source Sans 3", sans-serif';wrap(x,sub,256,25,Math.min(y+40,h-110),4,20);
+      x.fillStyle='#C9A227';x.fillRect(20,h-44,w-40,3);x.fillStyle='#8a6d10';x.font='700 17px "Source Sans 3", sans-serif';x.fillText(LANG.v==='es'?'Toca para abrir':'Tap to open',20,h-16)}
+    if(nw){x.fillStyle='#e0392b';x.beginPath();x.arc(w-40,40,30,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='800 17px "Source Sans 3", sans-serif';x.fillText(LANG.v==='es'?'NUEVO':'NEW',w-40,46);x.textAlign='left'}
+    x.fillStyle='rgba(0,0,0,.35)';x.font='500 11px "Source Sans 3", sans-serif';x.textAlign='right';x.fillText('© Richard A. Daniel · EL Publishing',w-8,h-4)})}
+/* furniture */
+function fb(w,h,d,c,x,y,z,par,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='string'?M(c,o):c);m.position.set(x,y,z);par.add(m);return m}
+function fc(r1,r2,h,c,x,y,z,par,seg=14){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),typeof c==='string'?M(c):c);m.position.set(x,y,z);par.add(m);return m}
+const table=(P,x,z,w,d,c='#c9a47a',h=.76)=>{fb(w,.05,d,c,x,h,z,P);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>fb(.05,h,.05,'#555',x+a*(w/2-.08),h/2,z+b*(d/2-.08),P))};
+const chair=(P,x,z,ry,c='#1E2761')=>{const G=new THREE.Group();G.position.set(x,0,z);G.rotation.y=ry;P.add(G);fb(.42,.05,.42,c,0,.46,0,G);fb(.42,.45,.05,c,0,.7,-.19,G);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>fb(.03,.46,.03,'#777',a*.18,.23,b*.18,G))};
+const laptop=(P,x,z,ry=0)=>{const G=new THREE.Group();G.position.set(x,.79,z);G.rotation.y=ry;P.add(G);fb(.34,.02,.24,'#333',0,0,0,G);const s=fb(.34,.22,.015,M('#222',{emissive:lin('#4f7fb0'),emissiveIntensity:.6}),0,.11,-.12,G);s.rotation.x=-.25};
+const plant=(P,x,z)=>{fc(.2,.16,.4,'#b5523b',x,.2,z,P);const b=new THREE.Mesh(new THREE.SphereGeometry(.38,12,10),M('#4a7c39'));b.position.set(x,.75,z);P.add(b)};
+const rug=(P,x,z,w,d,c)=>fb(w,.02,d,c,x,.01,z,P);
+const sofa=(P,x,z,ry,c='#7A5C9E')=>{const G=new THREE.Group();G.position.set(x,0,z);G.rotation.y=ry;P.add(G);fb(2,.42,.85,c,0,.21,0,G);fb(2,.5,.2,c,0,.62,-.33,G);fb(.2,.32,.85,c,-.95,.55,0,G);fb(.2,.32,.85,c,.95,.55,0,G)};
+const shelf=(P,x,z,ry,w=2,h=2)=>{const G=new THREE.Group();G.position.set(x,0,z);G.rotation.y=ry;P.add(G);fb(w,h,.4,'#6b4a2e',0,h/2,0,G);
+  for(let s=0;s<4;s++){let bx=-w/2+.1;while(bx<w/2-.15){const bw=rnd(.05,.11),bh=rnd(.26,.36);fb(bw,bh,.28,`hsl(${Math.floor(rnd(0,360))},${Math.floor(rnd(30,55))}%,${Math.floor(rnd(30,55))}%)`,bx+bw/2,.12+s*(h/4)+bh/2,.04,G);bx+=bw+.01}}};
+const isign=(P,txt,c,x,y,z,ry=0,w=1.2)=>{const t=canvasTex(256,96,(g)=>{g.fillStyle=c;g.fillRect(0,0,256,96);g.fillStyle='#fff';g.textAlign='center';g.font='800 36px "Source Sans 3", sans-serif';g.fillText(txt,128,62)});IN.texs.push(t);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.375),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,toneMapped:false}));m.position.set(x,y,z);m.rotation.y=ry;P.add(m)};
+function furnish(P,kind,r){
+  switch(kind){
+  case 'studio':[['Newcomer','#5B8DB8',-3,-1.5],['Emerging','#2F7D6D',3,-1.5],['Progressing','#B5523B',-3,2],['Challenge','#7A5C9E',3,2]].forEach(([n,c,x,z])=>{table(P,x,z,1.8,1.2);[[-.5,-.75,0],[.5,-.75,0],[-.5,.75,Math.PI],[.5,.75,Math.PI]].forEach(([a,b,ry])=>chair(P,x+a,z+b,ry,c));laptop(P,x-.4,z-.2);laptop(P,x+.4,z+.2,Math.PI);fc(.02,.02,.5,'#555',x,1.03,z,P);isign(P,n,c,x,1.4,z,0,1)});table(P,0,-3.6,1.6,.8,'#8a6a4a');chair(P,0,-4.2,0,'#333');break;
+  case 'test':for(let r2=0;r2<3;r2++)for(let c2=0;c2<5;c2++){const x=-4+c2*2,z=-2+r2*2;table(P,x,z,1,.6,'#d9d2c2');laptop(P,x,z-.05);chair(P,x,z+.5,Math.PI,'#1E2761');const hs=new THREE.Mesh(new THREE.TorusGeometry(.08,.02,6,12,Math.PI),M('#111'));hs.position.set(x+.35,.85,z);P.add(hs)}break;
+  case 'library':for(const x of[-4.4,4.4]){shelf(P,x,-1.6,0,2.6,1.2);shelf(P,x,-1.15,Math.PI,2.6,1.2)}table(P,0,.6,3,1.1,'#8a6a4a');[-1,0,1].forEach(a=>{chair(P,a,-.1,0);chair(P,a,1.3,Math.PI);laptop(P,a,.6)});rug(P,0,.6,5,2.6,'#8C3B4A');plant(P,-6,-4);plant(P,6,-4);break;
+  case 'lounge':rug(P,0,0,5,3.4,'#e6dfc9');sofa(P,0,-1.2,0);sofa(P,-2.3,.6,Math.PI/2,'#5B8DB8');table(P,0,.3,1.4,.7,'#8a6a4a',.42);fb(1.8,.95,.6,'#d8cfbd',4.5,.48,-3.5,P);fc(.14,.14,.3,'#222',4.2,1.1,-3.5,P);fc(.08,.06,.12,'#fff',4.7,1.02,-3.5,P);plant(P,-5.5,-3.5);break;
+  case 'board':table(P,0,0,6,1.6,'#5a3a22');for(let i=-2;i<=2;i++){chair(P,i*1.2,-1.1,0,'#222');chair(P,i*1.2,1.1,Math.PI,'#222')}chair(P,-3.5,0,Math.PI/2,'#222');chair(P,3.5,0,-Math.PI/2,'#222');for(let i=-2;i<=2;i+=2)laptop(P,i*.9,-.4);break;
+  case 'office':fb(5,1.05,.7,'#d8cfbd',0,.52,-1.4,P);fb(5.2,.06,.8,'#5a3a22',0,1.08,-1.4,P);isign(P,'Welcome · Bienvenidos · Chào mừng','#1E2761',0,.62,-1.04,0,3.8);laptop(P,-1,-1.6,Math.PI);laptop(P,1.2,-1.6,Math.PI);
+    for(let i=0;i<4;i++)chair(P,-3+i*.8,2.6,Math.PI,'#C9A227');plant(P,4.5,2.6);plant(P,-5.4,-3.6);break;
+  case 'counsel':table(P,-2,-1.5,1.8,.9,'#6b4a2e');chair(P,-2,-2.2,0,'#333');chair(P,-2.4,-.7,Math.PI,'#5B8DB8');chair(P,-1.6,-.7,Math.PI,'#5B8DB8');laptop(P,-2,-1.6,Math.PI);fc(.7,.7,.04,'#c9a47a',2,.74,1,P);fc(.05,.05,.74,'#555',2,.37,1,P);[0,1.6,3.2,4.8].forEach(a=>chair(P,2+Math.sin(a)*1.05,1+Math.cos(a)*1.05,a+Math.PI,'#2F7D6D'));plant(P,5,-3.5);break;
+  case 'family':rug(P,0,0,8,5,'#f3e3a6');[[-2.2,0],[2.2,0]].forEach(([x,z])=>{fc(.8,.8,.04,'#c9a47a',x,.74,z,P);fc(.05,.05,.74,'#555',x,.37,z,P);[0,1.6,3.2,4.8].forEach(a=>chair(P,x+Math.sin(a)*1.15,z+Math.cos(a)*1.15,a+Math.PI,'#D9825B'))});plant(P,-5.5,3.5);plant(P,5.5,3.5);break;
+  case 'fame':fb(1.6,.02,8,'#8a1f22',0,.01,0,P);[-3,0,3].forEach((x,i)=>{fb(1.4,.9,.7,'#2a1d10',x,.45,-1.8,P);const gl=fb(1.4,1.2,.7,M('#bfe0f0',{transparent:true,opacity:.25,roughness:.05}),x,1.5,-1.8,P);gl.renderOrder=2;
+    const gm=M('#ffcc33',{metalness:.9,roughness:.2,emissive:lin('#7a5a00'),emissiveIntensity:.3});[-.4,0,.4].forEach((a,k)=>{const cup=new THREE.Mesh(new THREE.CylinderGeometry(.13,.06,.24,14),gm);cup.position.set(x+a,1.2+(k===1?.14:0),-1.8);P.add(cup);fc(.03,.03,.1,gm,x+a,1.03+(k===1?.14:0),-1.8,P)})});break;
+  case 'aud':fb(IW-.2,.7,2.6,'#5a3a22',0,.35,-ID/2+1.4,P);fb(1.6,3.6,.3,'#8a1f22',-IW/2+1,2.2,-ID/2+1.6,P);fb(1.6,3.6,.3,'#8a1f22',IW/2-1,2.2,-ID/2+1.6,P);fc(.02,.02,1.1,'#888',0,1.25,-ID/2+1.6,P);
+    for(let r2=0;r2<4;r2++)for(let c2=-5;c2<=5;c2++){if(!c2)continue;const G=new THREE.Group();G.position.set(c2*.62,0,.2+r2*1);P.add(G);fb(.5,.42,.48,'#8a1f22',0,.25,0,G);fb(.5,.5,.1,'#8a1f22',0,.6,.22,G)}break;
+  case 'gym':for(const s of[-1,1]){fb(.08,1,1.6,'#fff',s*(IW/2-.5),3,0,P);fb(.05,.05,.6,'#e0392b',s*(IW/2-.85),2.6,0,P);fc(.025,.025,2.6,'#777',s*(IW/2-.25),1.3,0,P)}for(let k=0;k<3;k++)fb(8,.35,.6,'#c7ccd3',0,.18+k*.35,ID/2-.5-k*.55,P);
+    const b=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),M('#e07b2a'));b.position.set(1.2,.13,.6);P.add(b);break;
+  case 'cafe':for(let i=-1;i<=1;i++){table(P,i*3.6,0,3,.9,'#d8cfbd');for(let k=-1;k<=1;k++){fc(.17,.17,.45,'#C9A227',i*3.6+k*.9,.23,-.75,P);fc(.17,.17,.45,'#C9A227',i*3.6+k*.9,.23,.75,P)}}
+    fb(7,.95,.8,'#b7bbc0',0,.48,ID/2-.8,P,{metalness:.5,roughness:.4});fb(7,.06,.9,'#888',0,.98,ID/2-.8,P);[-2.4,-.8,.8,2.4].forEach((x,k)=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),M(['#d9534f','#e8c547','#5cb85c','#c8642a'][k]));f.position.set(x,1.1,ID/2-.8);P.add(f)});break;
+  case 'lab':for(const z of[-1.4,1.6])for(const x of[-3.2,0,3.2]){fb(2.4,.9,1,'#e9e4d8',x,.45,z,P);fb(2.5,.06,1.1,'#222',x,.93,z,P);fc(.03,.03,.35,'#bbb',x,1.12,z,P);[-.6,.6].forEach(a=>{const fl=new THREE.Mesh(new THREE.ConeGeometry(.1,.22,14),M('#7fd1b9',{transparent:true,opacity:.7}));fl.position.set(x+a,1.07,z+.2);P.add(fl)})}break;
+  case 'elem':rug(P,0,1.2,4.5,3,'#5B8DB8');for(let i=0;i<6;i++){const c=['#e8c547','#d9534f','#5cb85c','#5B8DB8','#7A5C9E','#e08a2c'][i];rug(P,-1.8+i*.72,1.2,.5,.5,c)}
+    [[-3.5,-1.8,'#e08a2c'],[0,-1.8,'#5cb85c'],[3.5,-1.8,'#5B8DB8']].forEach(([x,z,c])=>{table(P,x,z,1.4,.9,c,.58);[[-.5,-.6,0],[.5,-.6,0],[-.5,.6,Math.PI],[.5,.6,Math.PI]].forEach(([a,b,ry])=>{const G=new THREE.Group();G.scale.setScalar(.75);G.position.set(x+a,0,z+b);G.rotation.y=ry;P.add(G);chair(G,0,0,0,'#E0A63A')})});break;
+  case 'tech':for(const x of[-3.5,-1.5,1.5,3.5]){fb(.9,2.1,.9,'#1b1e2b',x,1.05,-1.5,P);for(let k=0;k<7;k++)fb(.04,.04,.01,k%3?'#5cf08a':'#3da0ff',x+.3,.4+k*.25,-1.04,P,{emissive:lin(k%3?'#5cf08a':'#3da0ff'),emissiveIntensity:2})}
+    table(P,0,1.8,4,1,'#333');[-1.2,0,1.2].forEach(a=>{fb(.8,.5,.04,M('#111',{emissive:lin('#2c6fb0'),emissiveIntensity:.8}),a,1.1,1.5,P);chair(P,a,2.5,Math.PI,'#333')});break;
+  case 'booths':for(let i=0;i<5;i++){const x=-4+i*2;table(P,x,-1.2,1.6,.7,'#d9d2c2');fb(.05,.6,.7,'#5B8DB8',x+.8,1.08,-1.2,P);laptop(P,x,-1.25);chair(P,x,-.6,Math.PI,'#4F9A9A');const hs=new THREE.Mesh(new THREE.TorusGeometry(.09,.02,6,12,Math.PI),M('#111'));hs.position.set(x+.4,.88,-1.2);P.add(hs)}
+    for(let i=0;i<3;i++){table(P,-2.5+i*2.5,2,1.6,1,'#c9a47a');chair(P,-2.5+i*2.5,2.7,Math.PI,'#4F9A9A');chair(P,-2.5+i*2.5,1.3,0,'#4F9A9A')}break;
+  case 'reading':rug(P,0,1,6,3.5,'#2F7D6D');for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.45,14,10),M(['#d9534f','#e8c547','#5B8DB8','#7A5C9E','#e08a2c'][i]));b.scale.y=.6;b.position.set(-2.4+i*1.2,.28,1+(i%2?.6:-.4));P.add(b)}shelf(P,-2,-2,0,2.4,1.1);shelf(P,2,-2,0,2.4,1.1);plant(P,5.3,-3.5);break;
+  case 'work':table(P,0,0,4,1.6,'#b89a74');[-1.2,0,1.2].forEach(a=>{chair(P,a,-1.1,0);chair(P,a,1.1,Math.PI)});fb(1.1,1.2,.8,'#d8d8d8',4.8,.6,-3.4,P);fb(1,.1,.7,'#9aa',4.8,1.25,-3.4,P);for(let k=0;k<5;k++)fb(.3,.04,.22,'#fff',-.8+k*.4,.8,0,P);plant(P,-5.4,-3.6);break;
+  default:for(let r2=0;r2<2;r2++)for(let c2=-1;c2<=1;c2++){table(P,c2*3,-1+r2*2.6,1.8,1);chair(P,c2*3-.45,-.3+r2*2.6,Math.PI);chair(P,c2*3+.45,-.3+r2*2.6,Math.PI)}}}
+function buildInterior(i){
+  const r=ROOMS[i],kind=KIND[r.id]||'tables';const S=new THREE.Scene();S.background=new THREE.Color(lin('#20263f'));
+  S.add(new THREE.HemisphereLight(lin('#fff8ea'),lin('#8a7a66'),.75));[[-3.5,-1.5],[3.5,-1.5],[0,2.5]].forEach(([x,z])=>{const l=new THREE.PointLight(lin('#fff3dc'),.7,14,1.6);l.position.set(x,IH-.4,z);S.add(l)});
+  const floorT=kind==='gym'?courtT:['lab','cafe','test','office'].includes(kind)?tileT:['aud','library','lounge','board'].includes(kind)?carpetT:woodT;
+  const fl=floorT===courtT?new THREE.MeshStandardMaterial({map:courtT,roughness:.6}):texMat(floorT,floorT===carpetT?8:IW/3,floorT===carpetT?6:ID/3,{roughness:.8});
+  const wallCol=kind==='fame'?'#efe3c8':kind==='aud'?'#3a3f5c':kind==='gym'?'#e9e2d3':'#f4efe3';
+  const wm=M(wallCol,{roughness:.95,side:THREE.BackSide});const room=new THREE.Mesh(new THREE.BoxGeometry(IW,IH,ID),[wm,wm,M('#f6f3ec',{side:THREE.BackSide}),Object.assign(fl,{side:THREE.BackSide}),wm,wm]);room.position.y=IH/2;S.add(room);
+  const strip=(y,h,c)=>{const m=M(c,{roughness:.5});fb(IW,h,.04,m,0,y,-ID/2+.02,S);fb(IW,h,.04,m,0,y,ID/2-.02,S);fb(.04,h,ID,m,-IW/2+.02,y,0,S);fb(.04,h,ID,m,IW/2-.02,y,0,S)};
+  strip(1.02,.12,r.c);strip(.08,.16,'#d8cfbd');
+  for(const x of[-4,0,4])for(const z of[-2.5,2.5])fb(1.4,.04,.7,M('#ffffff',{emissive:lin('#fff6e0'),emissiveIntensity:1.2}),x,IH-.03,z,S);
+  /* windows + door on the front wall (behind the camera) */
+  for(const x of[-4.6,-2.4,2.4,4.6]){fb(1.5,1.7,.06,'#33363d',x,2.2,ID/2-.04,S);fb(1.36,1.56,.02,M('#cfe3f3',{emissive:lin('#cfe3f3'),emissiveIntensity:.8}),x,2.2,ID/2-.08,S)}
+  fb(1.3,2.3,.08,M(r.c,{roughness:.5}),0,1.15,ID/2-.05,S);
+  furnish(S,kind,r);
+  /* posters: back wall, then the side walls, two rows */
+  const style=kind==='library'?'book':kind==='fame'?'plaque':'poster';
+  const slots=[];const rows=[2.95,1.6];
+  rows.forEach(y=>{for(let k=0;k<8;k++)slots.push([-5.25+k*1.5,y,-ID/2+.06,0]);for(let k=0;k<6;k++)slots.push([-IW/2+.06,y,-3.75+k*1.5,Math.PI/2]);for(let k=0;k<6;k++)slots.push([IW/2-.06,y,-3.75+k*1.5,-Math.PI/2])});
+  if(kind==='aud'||kind==='gym'||kind==='library'||kind==='fame'){for(let k=slots.length-1;k>=0;k--)if(slots[k][1]<2)slots.splice(k,1)}
+  IN.picks=[];
+  r.items.forEach((it,k)=>{const sl=slots[k];if(!sl)return;const t=posterTex(r,it,k,style);IN.texs.push(t);
+    const G=new THREE.Group();G.position.set(sl[0],sl[1],sl[2]);G.rotation.y=sl[3];S.add(G);
+    const fr=fb(1.12,1.46,.05,style==='plaque'?'#2a1d10':style==='book'?'#3a2a1c':'#2b2f3a',0,0,.01,G);
+    const pm=new THREE.Mesh(new THREE.PlaneGeometry(1,1.33),new THREE.MeshStandardMaterial({map:t,roughness:.7}));pm.position.z=.04;G.add(pm);pm.userData.item=k;IN.picks.push(pm);
+    if(style==='book')fb(1.2,.05,.3,'#6b4a2e',0,-.76,.12,G)});
+  return S}
+function enterRoom(i){if(ROOMS[i].id==='yard')return;exitRoom(true);IN.scene=buildInterior(i);IN.room=i;IN.active=true;IN.th=IN.gth=0;IN.ph=IN.gph=1.42;IN.rad=IN.grad=3.4;document.body.classList.add('inside');syncSheet()}
+function exitRoom(silent){if(!IN.scene)return;IN.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>m.dispose())}});IN.texs.forEach(t=>t.dispose());IN.texs=[];IN.scene=null;IN.active=false;IN.picks=[];document.body.classList.remove('inside');if(!silent)syncSheet()}
+
+/* ===================== CAMERA, CONTROLS, PANELS ===================== */
 let th=.55,ph=.95,rad=78,tgt=new THREE.Vector3(0,0,1);
 let goal={th,ph,rad,t:tgt.clone()};
-function place(){cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?58:45;cam.updateProjectionMatrix()}
+function place(){if(IN.active){const c=IN;cam.position.set(c.t.x+c.rad*Math.sin(c.ph)*Math.sin(c.th),c.t.y+c.rad*Math.cos(c.ph),c.t.z+c.rad*Math.sin(c.ph)*Math.cos(c.th));cam.lookAt(c.t);return}
+  cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=IN.active?(w<600?78:66):(w<600?58:45);cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 
 const ptrs=new Map();let downAt=null,moved=0,pinch0=0,rad0=0,autoSpin=true;
 const clampG=()=>{goal.ph=Math.min(1.35,Math.max(.25,goal.ph));goal.rad=Math.min(130,Math.max(12,goal.rad))};
+const clampI=()=>{IN.gph=Math.min(1.75,Math.max(1.1,IN.gph));IN.grad=Math.min(4.2,Math.max(1.2,IN.grad))};
 stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt={x:e.clientX,y:e.clientY};moved=0;autoSpin=false;hideHint();
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);rad0=goal.rad}});
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);rad0=IN.active?IN.grad:goal.rad}});
 stage.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
-  if(ptrs.size===1){goal.th-=dx*.006;goal.ph-=dy*.005;clampG()}
-  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){goal.rad=rad0*pinch0/d;clampG()}}});
+  if(ptrs.size===1){if(IN.active){IN.gth-=dx*.006;IN.gph-=dy*.004;clampI()}else{goal.th-=dx*.006;goal.ph-=dy*.005;clampG()}}
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){if(IN.active){IN.grad=rad0*pinch0/d;clampI()}else{goal.rad=rad0*pinch0/d;clampG()}}}});
 const up=e=>{if(ptrs.size===1&&moved<8&&downAt)pick(e.clientX,e.clientY);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',e=>ptrs.delete(e.pointerId));
-stage.addEventListener('wheel',e=>{e.preventDefault();goal.rad*=1+Math.sign(e.deltaY)*.1;clampG();hideHint()},{passive:false});
+stage.addEventListener('wheel',e=>{e.preventDefault();if(IN.active){IN.grad*=1+Math.sign(e.deltaY)*.1;clampI()}else{goal.rad*=1+Math.sign(e.deltaY)*.1;clampG()}hideHint()},{passive:false});
 
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);
-  const hit=ray.intersectObjects(pickables,false)[0];if(hit)openRoom(hit.object.userData.room);}
+  if(IN.active){const h=ray.intersectObjects(IN.picks,false)[0];if(h){const r=ROOMS[IN.room],k=h.object.userData.item,it=r.items[k];showCard(RN(r),it[0],RS(r,k),it[2])}return}
+  const sh=ray.intersectObjects(STARS3D.filter(G=>G.visible).map(G=>G.userData.hit),false)[0];if(sh){foundStar(sh.object.userData.star);return}
+  const bh=ray.intersectObjects(BOARDS.map(b=>b.m),false)[0];
+  const hit=ray.intersectObjects(pickables,false)[0];
+  if(bh&&(!hit||bh.distance<hit.distance)){const c=bh.object.userData.card();showCard(c[0],c[1],c[2],bh.object.userData.link());return}
+  if(hit)openRoom(hit.object.userData.room);}
 
-/* sheet */
+/* ---- sheet ---- */
 const $=id=>document.getElementById(id);
 let cur=-1;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawSheet(){if(cur<0)return;const r=ROOMS[cur];
+  $('shNum').textContent=r.num;$('shNum').style.background=r.c;$('shName').textContent=RN(r);
+  $('shTag').textContent=RT(r)+' · '+r.items.length+' '+T('res')+(r.newCount?' · ★ '+r.newCount+' '+T('isnew'):'');
+  $('shBody').innerHTML='<ul>'+r.items.map(([a,b,h,k],i)=>`<li><div class="dot" style="background:${r.c}"></div><div><b><a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}</a></b><span>${esc(RS(r,i))}${isNew(h)?' <em class="tag" style="background:#C9A227;color:#1E2761">★ '+T('isnew')+'</em>':''}${k==='r'?' <em class="tag">'+T('related')+'</em>':''}</span></div></li>`).join('')+'</ul>';
+  const ib=$('inBtn');ib.style.display=r.id==='yard'?'none':'';ib.textContent=IN.active?T('outside'):T('inside');}
+function syncSheet(){drawSheet();$('sheet').classList.toggle('mini',IN.active);resize();if(IN.active)$('shTag').textContent=T('tapIn')}
 function openRoom(i,fly=true){
-  cur=i;const r=ROOMS[i];
-  $('shNum').textContent=r.num;$('shNum').style.background=r.c;$('shName').textContent=r.n;
-  $('shTag').textContent=r.tag+' · '+r.items.length+' resources';
-  $('shBody').innerHTML='<ul>'+r.items.map(([a,b,h,k])=>`<li><div class="dot" style="background:${r.c}"></div><div><b><a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}</a></b><span>${esc(b)}${k==='r'?' <em class="tag">related page</em>':k==='s'?' <em class="tag">Storm site</em>':''}</span></div></li>`).join('')+'</ul>';
-  $('shBody').scrollTop=0;$('sheet').classList.add('open');
+  if(IN.active&&IN.room!==i)exitRoom(true);
+  cur=i;const r=ROOMS[i];drawSheet();
+  $('shBody').scrollTop=0;$('sheet').classList.add('open');document.body.classList.add('sheet-open');
   ROOMS.forEach((o,k)=>o.ring.material.opacity=k===i?.9:0);
   if(fly&&r.id==='gym'){goal.t=new THREE.Vector3(0,0,-38);goal.rad=innerWidth<600?36:30;goal.ph=.8;goal.th=.15}
   else if(fly){goal.t=new THREE.Vector3(r.x,0,r.z+(innerWidth<600?5:3));goal.rad=innerWidth<600?34:28;goal.ph=.85;goal.th=r.z<-12?Math.PI*.1:r.z>12?.2:(r.z<0?.35:.25)}
+  syncSheet();
 }
-function closeRoom(){$('sheet').classList.remove('open');ROOMS.forEach(o=>o.ring.material.opacity=0);cur=-1;stopTour()}
+function closeRoom(){if(IN.active)exitRoom();$('sheet').classList.remove('open');document.body.classList.remove('sheet-open');ROOMS.forEach(o=>o.ring.material.opacity=0);cur=-1;stopTour()}
 $('shClose').onclick=closeRoom;
-$('nextBtn').onclick=()=>{stopTour();openRoom((cur+1)%ROOMS.length)};
-$('prevBtn').onclick=()=>{stopTour();openRoom((cur-1+ROOMS.length)%ROOMS.length)};
-addEventListener('keydown',e=>{if($('dir').classList.contains('open')){if(e.key==='Escape')$('dirClose').click();return}
+$('shName').onclick=()=>$('sheet').classList.toggle('mini');
+$('inBtn').onclick=()=>{stopTour();if(IN.active)exitRoom();else enterRoom(cur)};
+$('nextBtn').onclick=()=>{stopTour();const w=IN.active;openRoom((cur+1)%ROOMS.length);if(w)enterRoom(cur)};
+$('prevBtn').onclick=()=>{stopTour();const w=IN.active;openRoom((cur-1+ROOMS.length)%ROOMS.length);if(w)enterRoom(cur)};
+addEventListener('keydown',e=>{if(document.querySelector('.ov.open')){if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));return}
+  if($('dir').classList.contains('open')){if(e.key==='Escape')$('dirClose').click();return}
   if(e.key==='ArrowRight')$('nextBtn').click();else if(e.key==='ArrowLeft')$('prevBtn').click();else if(e.key==='Escape')closeRoom()});
 
-/* tour */
-let tour=null;
-function stopTour(){if(tour){clearInterval(tour);tour=null;$('tourBtn').textContent='Take the tour'}}
-$('tourBtn').onclick=()=>{if(tour){stopTour();return}hideHint();autoSpin=false;let k=cur<0?0:cur;openRoom(k);
-  $('tourBtn').textContent='Stop tour';tour=setInterval(()=>{k=(k+1)%ROOMS.length;openRoom(k)},6500)};
+/* ---- overlays ---- */
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+$('pnClose').onclick=()=>$('panel').classList.remove('open');$('cdClose').onclick=()=>$('card').classList.remove('open');
+function showCard(kicker,title,sub,href){$('cdK').textContent=kicker;$('cdH').textContent=title;$('cdP').textContent=sub||'';const a=$('cdA');a.href=href||H;a.textContent=T('open')+' →';$('card').classList.add('open')}
+function panel(h,p,html){$('pnH').textContent=h;$('pnP').textContent=p;$('pnB').innerHTML=html;$('panel').classList.add('open')}
+let toastT=0;function toast(a,b){const t=$('toast');t.innerHTML='<b>'+esc(a)+'</b>'+esc(b);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 
-/* directory + search */
+/* ---- tours and guided paths ---- */
+let tour=null,path=null;
+function stopTour(){if(tour){clearInterval(tour);tour=null}path=null;$('pathbar').classList.remove('open');$('tourBtn').textContent=T('tour')}
+function runTour(list,label){stopTour();hideHint();autoSpin=false;let k=0;const go=()=>{openRoom(list[k]);if(label){$('pathTxt').textContent=label+' · '+T('step')+' '+(k+1)+' '+T('of')+' '+list.length;$('pathbar').classList.add('open')}};
+  go();$('tourBtn').textContent=T('stop');tour=setInterval(()=>{k++;if(k>=list.length){if(label){stopTour();return}k=0}go()},7000)}
+$('tourBtn').onclick=()=>{if(tour){stopTour();return}const s=cur<0?0:cur;runTour(ROOMS.map((_,i)=>(i+s)%ROOMS.length))};
+$('pathEnd').onclick=stopTour;
+$('pathsBtn').onclick=()=>{panel(T('pathsH'),T('pathsP'),PATHS.map((p,i)=>`<button class="pathbtn" data-p="${i}">${esc(p[LANG.v])}<small>${p.rooms.map(id=>esc(RN(ROOMS.find(r=>r.id===id)))).join(' → ')}</small></button>`).join(''))};
+$('pnB').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){const p=PATHS[+b.dataset.p];$('panel').classList.remove('open');runTour(p.rooms.map(id=>ROOMS.findIndex(r=>r.id===id)),p[LANG.v])}
+  const rs=e.target.closest('#huntReset');if(rs){HUNT.found.clear();saveHunt();STARS3D.forEach(G=>G.visible=true);updHunt();openHunt()}
+  const ce=e.target.closest('#huntCert');if(ce){$('panel').classList.remove('open');openCert()}});
+
+/* ---- scavenger hunt ---- */
+function updHunt(){$('huntCnt').textContent=HUNT.found.size+'/10'}
+function openHunt(){const n=HUNT.found.size;panel(T('huntH'),T('huntP'),`<div class="meter"><i style="width:${n*10}%"></i></div><p class="bp"><b>${n}/10</b> ${T('found')}</p><ul class="clues">${STARDEF.map((d,i)=>{const got=HUNT.found.has(i);return`<li><span class="st ${got?'got':''}">${got?'★':i+1}</span><div>${got?`<a href="${esc(d.r)}" target="_blank" rel="noopener">${esc(d.t)}</a><br>`:''}<span class="bp">${T('clue')}: ${esc(d[LANG.v])}</span></div></li>`}).join('')}</ul>
+  <p>${n===10?`<button class="gold" id="huntCert">${T('certH')} →</button> `:''}<button id="huntReset">${T('reset')}</button></p>`)}
+$('huntBtn').onclick=openHunt;
+function foundStar(i){if(HUNT.found.has(i))return;HUNT.found.add(i);saveHunt();const G=STARS3D[i];confetti(G.position.clone());G.visible=false;updHunt();const d=STARDEF[i];
+  toast(T('youFound')+' '+(HUNT.found.size)+'/10',d.t);setTimeout(()=>showCard('★ '+T('youFound')+' '+HUNT.found.size+'/10',d.t,d[LANG.v],d.r),900);if(HUNT.found.size===10)setTimeout(openCert,3200)}
+function openCert(){let nm='';try{nm=localStorage.getItem('mva-name')||''}catch(e){}$('ctName').value=nm;$('ctWho').textContent=nm||' ';
+  $('ctH').textContent=T('certH');$('ctP').textContent=T('certP');$('ctD').textContent=new Date().toLocaleDateString(LANG.v==='es'?'es-US':'en-US',{year:'numeric',month:'long',day:'numeric'});$('ctName').placeholder=T('name');$('ctPrint').textContent=T('print');$('ctClose').textContent=T('close');$('ctNote').textContent='';$('cert').classList.add('open')}
+$('ctName').addEventListener('input',e=>{$('ctWho').textContent=e.target.value||' ';try{localStorage.setItem('mva-name',e.target.value)}catch(_){}});
+$('ctPrint').onclick=()=>{try{window.print()}catch(e){$('ctNote').textContent=LANG.v==='es'?'Para imprimir, abre el campus en su propio sitio web.':'To print, open the campus on its own website.'}};
+$('ctClose').onclick=()=>$('cert').classList.remove('open');
+
+/* ---- day/night, weather, language ---- */
+const DNM=['auto','day','night'],WXM=['auto','leaves','snow','petals','clear'];
+function updDock(){$('lDn').textContent=T(DN.mode);$('lWx').textContent=WX.mode==='auto'?T('weather')+': '+T('auto'):T(WX.mode);$('lLang').textContent=T('lang');$('lPaths').textContent=T('paths');$('lHunt').textContent=T('hunt')}
+$('dnBtn').onclick=()=>{DN.mode=DNM[(DNM.indexOf(DN.mode)+1)%3];dnTarget();updDock();toast(T(DN.mode),'')};
+$('wxBtn').onclick=()=>{WX.mode=WXM[(WXM.indexOf(WX.mode)+1)%WXM.length];applyWeather();updDock();toast(WX.mode==='auto'?T('auto'):T(WX.mode),'')};
+function applyLang(){document.documentElement.lang=LANG.v;$('motto').textContent=T('motto');$('tourBtn').textContent=tour?T('stop'):T('tour');$('dirBtn').textContent=T('dir');$('hint').textContent=T('hint');
+  $('dirH').textContent=T('campus');$('q').placeholder=T('find');$('dirClose').textContent=T('back');$('pathEnd').textContent=T('endPath');$('prevBtn').setAttribute('aria-label',T('prev'));$('nextBtn').setAttribute('aria-label',T('next'));
+  updDock();relabel();buildBoards();if(cur>=0){drawSheet();if(IN.active)enterRoom(IN.room)}if($('dir').classList.contains('open'))drawDir()}
+$('langBtn').onclick=()=>{LANG.v=LANG.v==='en'?'es':'en';try{localStorage.setItem('mva-lang',LANG.v)}catch(e){}applyLang()};
+
+/* ---- directory + search ---- */
 function drawDir(){
   const q=$('q').value.trim().toLowerCase();
   const html=ROOMS.map((r,i)=>{
-    const hits=q?r.items.filter(([a,b])=>(a+' '+b).toLowerCase().includes(q)):[];
-    if(q&&!hits.length&&!(r.n+' '+r.tag).toLowerCase().includes(q))return '';
+    const hits=q?r.items.map((it,k)=>[it[0],RS(r,k),it[1]]).filter(([a,b,c])=>(a+' '+b+' '+c).toLowerCase().includes(q)):[];
+    if(q&&!hits.length&&!(RN(r)+' '+RT(r)+' '+r.n).toLowerCase().includes(q))return '';
     const mk=s=>{const e=esc(s);if(!q)return e;const ix=s.toLowerCase().indexOf(q);return ix<0?e:esc(s.slice(0,ix))+'<mark>'+esc(s.slice(ix,ix+q.length))+'</mark>'+esc(s.slice(ix+q.length))};
-    return `<button class="tile" data-i="${i}"><div class="t"><span class="sw" style="background:${r.c}"></span>${r.num}. ${esc(r.n)}</div><div class="m">${esc(r.tag)} · ${r.items.length} resources</div>${hits.slice(0,3).map(h=>`<div class="hit">→ ${mk(h[0])}</div>`).join('')}</button>`}).join('');
-  $('grid').innerHTML=html||'<p class="empty">Nothing on campus matches that yet.</p>';
+    return `<button class="tile" data-i="${i}"><div class="t"><span class="sw" style="background:${r.c}"></span>${r.num}. ${esc(RN(r))}${r.newCount?' <span style="color:#C9A227">★</span>':''}</div><div class="m">${esc(RT(r))} · ${r.items.length} ${T('res')}</div>${hits.slice(0,3).map(h=>`<div class="hit">→ ${mk(h[0])}</div>`).join('')}</button>`}).join('');
+  $('grid').innerHTML=html||'<p class="empty">'+T('none')+'</p>';
 }
 $('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;$('dir').classList.remove('open');openRoom(+t.dataset.i)});
 $('q').addEventListener('input',drawDir);
@@ -675,23 +1066,33 @@ $('dirClose').onclick=()=>$('dir').classList.remove('open');
 
 let hinted=true;function hideHint(){if(hinted){hinted=false;$('hint').style.opacity=0}}
 
-/* loop */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clock=new THREE.Clock();
-function loop(){
-  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-  if(autoSpin&&!reduce)goal.th+=dt*.08;
+/* ---- film mode for the fly-through video (#film) ---- */
+const FILM={on:location.hash==='#film',t:0};
+if(FILM.on){document.body.classList.add('film');window.__film=(tt)=>{FILM.t=tt}}
+
+/* ---- loop ---- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!FILM.on;
+const clock=new THREE.Clock();let last=0;
+function frame(dt,t){
+  if(autoSpin&&!reduce&&!FILM.on)goal.th+=dt*.08;
   const k=1-Math.pow(.02,dt);
-  th+=(goal.th-th)*k;ph+=(goal.ph-ph)*k;rad+=(goal.rad-rad)*k;tgt.lerp(goal.t,k);place();
-  if(!reduce)groups.forEach((G,i)=>{const p=G.children.find(c=>c.userData.spin);if(p){p.rotation.y=t*.6+i;p.position.y+=Math.sin(t*2+i)*.002}});
-  const far=rad>60;ROOMS.forEach((r,i)=>{const s=far?(innerWidth<600?1.25:1):.8;r.label.scale.set(5.6*s,1.49*s,1)});
-  if(!reduce)updSoccer(dt,t);
-  renderer.render(scene,cam);requestAnimationFrame(loop);
+  if(IN.active){IN.th+=(IN.gth-IN.th)*k;IN.ph+=(IN.gph-IN.ph)*k;IN.rad+=(IN.grad-IN.rad)*k}
+  else{th+=(goal.th-th)*k;ph+=(goal.ph-ph)*k;rad+=(goal.rad-rad)*k;tgt.lerp(goal.t,k)}
+  if(FILM.on&&window.__filmCam)window.__filmCam(t);
+  place();
+  if(!IN.active){
+    if(!reduce)groups.forEach((G,i)=>{const p=G.children.find(c=>c.userData.spin);if(p)p.rotation.y=t*.6+i});
+    const far=rad>60;ROOMS.forEach(r=>{const s=far?(innerWidth<600?1.25:1):.8;r.label.scale.set(5.6*s,1.49*s,1)});
+    if(!reduce){updSoccer(dt,t);HOOKS.forEach(f=>f(dt,t))}else HOOKS.forEach(f=>f.ess&&f(dt,t));
+  }
+  renderer.render(IN.active?IN.scene:scene,cam);
 }
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
-  ROOMS.forEach(r=>{const G=r.label.parent,p=r.label.position.clone();G.remove(r.label);r.label=label(r.n,'Room '+r.num,r.c);r.label.position.copy(p);G.add(r.label)});
-});
-loop();
+function loop(){const dt=Math.min(clock.getDelta(),.05);frame(dt,clock.elapsedTime);requestAnimationFrame(loop)}
+dnTarget();DN.f=DN.target;applyWeather();updHunt();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{applyLang()});
+applyLang();
+if(FILM.on){window.__frame=(dt,t)=>frame(dt,t)}else loop();
+
 }
 </script>
 </body>
