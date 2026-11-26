@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Many Voices Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, warm, a little magical — a campus open house
+   IDEA: an architect's 3D model of a school, every room stocked with Richard's EL work
+   PICTURE: low-poly campus you spin, pinch and tap; each room carries a prop and a sign
+   COLOUR and TYPE: EL Publishing navy #1E2761, gold #C9A227, ivory; Fraunces + Source Sans 3
+   LAYOUT: model fills the screen; title top-left; room sheet slides up from the bottom */
+:root{color-scheme:light dark;--navy:#1E2761;--gold:#C9A227;--ivory:#FBF7EC;
+--bg:light-dark(#FBF7EC,#121733);--ink:light-dark(#1E2761,#F3EEDD);--card:light-dark(#fff,#1b2247);--line:light-dark(#e6dfc9,#2c3566);--soft:light-dark(#5b6283,#b9bfdc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+header{position:fixed;top:0;left:0;right:0;padding:14px max(16px,3vw) 30px;background:linear-gradient(var(--navy) 55%,transparent);color:var(--ivory);pointer-events:none;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+header>*{pointer-events:auto}
+.crest{display:flex;gap:12px;align-items:center}
+.crest svg{flex:none}
+h1{font:800 clamp(24px,4vw,38px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.motto{margin:2px 0 0;font-size:14px;color:#e9dcae}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--gold);background:var(--navy);color:var(--ivory);cursor:pointer}
+button.gold{background:var(--gold);color:var(--navy)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(30,39,97,.88);color:var(--ivory);padding:8px 16px;border-radius:20px;font-size:14px;white-space:nowrap;transition:opacity .4s}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:62vh;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .35s ease;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+#sheet.open{transform:none}
+.sh-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.sh-head .num{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 17px Fraunces,serif;color:#fff}
+.sh-head h2{font:800 24px/1.1 Fraunces,Georgia,serif;margin:0}
+.sh-head p{margin:3px 0 0;color:var(--soft);font-size:15px}
+.close{margin-left:auto;flex:none;width:44px;padding:0;background:transparent;color:var(--ink);border-color:var(--line)}
+.sh-body{overflow-y:auto;padding:6px 18px 18px}
+.sh-body ul{list-style:none;margin:0;padding:0}
+.sh-body li{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.sh-body li:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:7px}
+.sh-body b{font-weight:700}
+.sh-body span{display:block;color:var(--soft);font-size:15px}
+.tag{font-style:normal;font-size:12px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--line);color:var(--ink);white-space:nowrap}
+.sh-body a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.navrow{display:flex;gap:8px;padding:10px 18px 16px;border-top:1px solid var(--line)}
+.navrow button{flex:1}
+#dir{position:fixed;inset:0;background:var(--bg);color:var(--ink);display:none;flex-direction:column}
+#dir.open{display:flex}
+.dir-top{padding:16px max(16px,3vw);background:var(--navy);color:var(--ivory);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dir-top h2{font:800 24px Fraunces,serif;margin:0;flex:1 1 200px}
+#q{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--gold);width:min(100%,340px)}
+.grid{overflow-y:auto;padding:16px max(16px,3vw) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-width:1240px;margin:0 auto;width:100%}
+.tile{text-align:left;display:block;height:auto;min-height:0;padding:14px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:400}
+.tile .t{font:800 18px/1.15 Fraunces,serif;display:flex;gap:8px;align-items:center}
+.tile .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.tile .m{color:var(--soft);font-size:14px;margin-top:4px}
+.tile .hit{margin-top:6px;font-size:14px}
+.tile mark{background:#f3e3a6;color:#1E2761;padding:0 2px;border-radius:3px}
+.empty{grid-column:1/-1;color:var(--soft)}
+.legend{position:fixed;right:max(16px,3vw);bottom:18px;font-size:13px;color:var(--soft);display:none}
+@media(min-width:900px){#hint{left:max(16px,3vw);transform:none}}
+@media(max-width:600px){.motto{font-size:13px}header{padding-bottom:20px}.crest svg{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){#sheet{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D model of Many Voices Academy. Use the Directory button for a list of every room."></canvas>
+
+<header>
+  <div class="crest">
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#C9A227"/><circle cx="24" cy="24" r="18" fill="#1E2761"/><path d="M14 27c0-5 3-8 7-9l1 2c-2 1-3 2-3 4h3v6h-8zm12 0c0-5 3-8 7-9l1 2c-2 1-3 2-3 4h3v6h-8z" fill="#C9A227"/></svg>
+    <div>
+      <h1>Many Voices Academy</h1>
+      <p class="motto">Home of the Storm · Every teacher is a language teacher</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="gold" id="tourBtn">Take the tour</button>
+    <button id="dirBtn">Directory &amp; search</button>
+  </div>
+</header>
+
+<div id="hint">Drag to spin · pinch or scroll to zoom · tap any building</div>
+
+<section id="sheet" aria-live="polite">
+  <div class="sh-head">
+    <div class="num" id="shNum"></div>
+    <div><h2 id="shName"></h2><p id="shTag"></p></div>
+    <button class="close" id="shClose" aria-label="Close room">✕</button>
+  </div>
+  <div class="sh-body" id="shBody"></div>
+  <div class="navrow"><button id="prevBtn">← Previous room</button><button id="nextBtn">Next room →</button></div>
+</section>
+
+<section id="dir" aria-label="Room directory">
+  <div class="dir-top">
+    <h2>Campus directory</h2>
+    <input id="q" type="search" placeholder="Find any resource… (try “ELPA21”)" aria-label="Search every room">
+    <button class="gold" id="dirClose">Back to campus</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const H='https://radan55.github.io/everyteacher/',S='https://radan55.github.io/';
+/* [name, sub, link, kind]  kind: '' = its own page · 'r' = goes to the closest related page ·  */
+const ROOMS=[
+{id:'office',n:'Welcome Center',tag:'Front office · every family’s first door',c:'#C9A227',x:-3,z:7,w:6,d:6,h:3.4,p:'door',items:[
+['Front Office Kit','Registrar desk kit with the “I speak…” board in 14 languages',H+'front-office-kit.html'],
+['Newcomer Intake','The first conversation, step by step',H+'newcomer-intake.html'],
+['Your Guide to School in the U.S.','Newcomer Guide — five languages, works offline',H+'newcomer-guide.html'],
+['Newcomer Week 1 Kit','The first five days, planned',H+'newcomer-week1.html'],
+['My First 100 Words at School','Tap to hear, print as flashcards',H+'first-100-words.html'],
+['Newcomer series','Every newcomer resource on one shelf',H+'series-newcomer.html'],
+['Hub Guide','No-account helper with role chips, English and Spanish',H,'r'],
+['Welcome band','Multilingual welcome, role picker and ELPT countdown',H+'#welcome'],
+['The everyteacher hub','Every resource in one catalog',H+'all.html'],
+['What’s New board','Every fresh release, posted at the door',H+'whats-new.html'],
+['Request a Resource','The suggestion box — teachers ask, EL Publishing builds',H+'request-a-resource.html']]},
+{id:'counsel',n:'Counseling Suite',tag:'Placement, credits and the road to a diploma',c:'#5B8DB8',x:-9,z:7,w:5.5,d:6,h:3,p:'compass',items:[
+['Counselor’s EL Desk','Transcripts, credits, placement, diplomas, the 17-year-old Level 1 plan',H+'counselor-desk.html'],
+['Graduation Roadmap for Newcomers','Credits, state tests and a four-year plan',H+'graduation-roadmap.html'],
+['EL Student Profile','One page that tells every teacher who the student is',H+'student-profile.html'],
+['Long-Term EL Clinic','12-week plan plus tracker',H+'ltel-clinic.html'],
+['Exit & Monitoring Kit','Reclassification and four-year monitoring',H+'exit-monitoring.html'],
+['Dual-Identified Desk','For students who are EL and have an IEP',H+'dual-identified.html'],
+['SLIFE Starter Kit','For students with interrupted formal schooling',H+'slife-kit.html']]},
+{id:'family',n:'Family Center',tag:'Bilingual home base for parents',c:'#D9825B',x:-15,z:7,w:5.5,d:6,h:3,p:'heart',items:[
+['Family Conference Kit','English and Spanish conference scripts and forms',H+'family-conference-kit.html'],
+['Parent Notification Letters','Spanish, Vietnamese, Arabic, Chinese and Haitian Creole',H+'parent-letters.html'],
+['The English Test, Explained for Families','What the ELPT measures and how a student exits',H+'elpt-family-guide.html'],
+['Family & Student Messenger Kit','Weekly forwardable messages — from EL Assistants',H+'el-assistants.html','r'],
+['Thanksgiving thank-you video','Bilingual message to EL families — on the Watch page',H+'watch.html','r'],
+['WhatsApp outreach templates','Quick family contact — with the Family Conference Kit',H+'family-conference-kit.html','r'],
+['Elementary Newcomer Kit (K–5)','For families with younger brothers and sisters',H+'newcomer-k5.html']]},
+{id:'fame',n:'Hall of Fame',tag:'The trophy case in the main hall',c:'#B8901C',x:3,z:7,w:5,d:6,h:3.6,p:'trophy',items:[
+['“In their own handwriting”','The hub’s awards wall',H+'#voices'],
+['“Tireless Teacher” award','Starkville High School',H+'#voices'],
+['EL proficiency trophy','Bettye Mae Jack Middle, 2025–26: 18.8% vs. 16.6% state',H+'#voices'],
+['District Teacher of the Year','West Jasper School District',H+'about.html','r'],
+['Perfect Attendance','First year at Bettye Mae Jack; all three years at Starkville High',H+'about.html','r'],
+['31+ years in the classroom','Mississippi, Alabama and Georgia',H+'about.html','r'],
+['National Board journey','ENL candidate — Component 1 passed; 2, 3 and 4 in progress',H+'about.html'],
+['AIM Institute','Pathways to Proficient Reading: Secondary — completed',H+'about.html','r'],
+['Richard A. Daniel, M.Ed.','The portfolio site',S+'RichardDaniel/']]},
+{id:'district',n:'District Board Room',tag:'Compliance, data and leadership',c:'#3E4A8C',x:9,z:7,w:5.5,d:6,h:3.4,p:'columns',items:[
+['For District Leaders','Where principals and superintendents start',H+'leaders.html'],
+['EL Program Self-Audit','Title III, EEOA and Castañeda in one checklist',H+'el-audit.html'],
+['Evaluate Your Own EL Program','Six-session course for district teams',H+'el-evaluate.html'],
+['EL Outcomes Dashboard','§15 EL Progress at a glance',H+'el-outcomes.html'],
+['EL Data Dashboard','Your numbers, one screen',H+'el-data-dashboard.html'],
+['Title III Funding Planner','Budget and plan in one place',H+'title3-planner.html'],
+['Board Brief & Deck','Five minutes to brief a school board',H+'board-brief.html'],
+['EL Case Studies','Real-world EL program scenarios',H+'case-studies.html'],
+['District Partnership Kit','Free resource-building partnerships',H+'district-kit.html'],
+['Mississippi EL Policy Brief','Monthly — fed by the weekly policy watch',H+'policy-brief.html'],
+['Compliance Calendar','Every EL deadline, month by month',H+'el-compliance-calendar.html'],
+['LSP Builder','Language Service Plans without the headache',H+'lsp-builder.html'],
+['Accommodations Quick Cards','MTAM, February 2026',H+'accommodations-cards.html'],
+['Straight Answers','The 40 questions everyone asks',H+'straight-answers.html'],
+['Mississippi Fact-Check','Every Mississippi claim, sourced',H+'fact-check.html'],
+['Making Them Count','The compliance book',S+'elpublishing-magazineeditionone/#compliance'],
+['Compliance file cabinet','Cum folders, LSP amendments, quarterly reviews, SET packets — with the Self-Audit',H+'el-audit.html','r'],
+['§15 accountability modeling','ELPA21 data for a 78-student pool — with the Outcomes Dashboard',H+'el-outcomes.html','r']]},
+{id:'lounge',n:'Faculty Lounge',tag:'Where every teacher becomes a language teacher',c:'#7A5C9E',x:15,z:7,w:5.5,d:6,h:3,p:'mug',items:[
+['Monday Moves','One move, every room, five minutes — 37 moves',H+'monday-moves.html'],
+['Sheltered: 12 Minutes as an EL','The PD simulation that changes minds',H+'sheltered.html'],
+['Every Teacher Is a Language Teacher','PD module',S+'everyteacherisalanguageteacher/'],
+['For Content Teachers','You teach biology, not English — this is enough',H+'content-teachers.html'],
+['EL Assistants for Content Teachers','Four copy-paste helpers',H+'el-assistants.html'],
+['Weekly EL Assistant kits','Lane Scaffold, Leveled Text, Fair Assessment, Family Messenger',H+'el-assistants.html','r'],
+['Spanish for Teachers: 90-Minute Workshop','The live session',H+'spanish-for-teachers.html'],
+['Spanish for Teachers: 6-Module Course','With the workbook',H+'spanish-course/'],
+['Using Spanish in the Content Classroom','The 40-page guide',H+'using-spanish-content-classroom.html'],
+['Teacher Handout Folder: Using Spanish','Ready to print',H+'using-spanish-handouts.html'],
+['Spanish for Teachers series','The whole set on one shelf',H+'series-spanish.html'],
+['Spoken Spanish & Spoken English','Classroom phrases both ways',H+'spoken-spanish-english.html'],
+['Substitute Card & Para Guide','So every adult in the room helps',H+'sub-para.html'],
+['Play It Forward','100 EL-friendly games for content teachers',H+'play-it-forward.html'],
+['Every Teacher: the Podcast','Listen on the drive in',H+'podcast.html']]},
+{id:'studio',n:'Room 101 · Storm Studio',tag:'The 90-minute EL block — four lanes, one storm',c:'#1E2761',x:-15,z:-7,w:5.5,d:6,h:3.2,p:'cloud',items:[
+['Storm Lessons & Readers series','The Storm Studio model on one shelf',H+'series-storm.html'],
+['36-Week EL Curriculum','Emerging + Progressing',S+'RichardDaniel/curriculum-36/'],
+['36-Week Language Functions','A function for every week',S+'RichardDaniel/language-functions/'],
+['One Text. Four Lanes.','The sample lesson — five ways to prove it',H+'sample-lesson.html'],
+['The Session: Emerging and Progressing','A full block, taught by Elena',H+'session.html'],
+['Classroom timer','Keeps the block on pace',H+'timer.html'],
+['Week 14 “Seventh Grade”','Gary Soto agenda board',S+'Stormgarysoto/'],
+['Week 16 · Look Again','Broccoli on Trial and K–12 bands',S+'Stormweek16/'],
+['Thanksgiving Around the World','K–12 interactive module',S+'Stormthanksgiving/'],
+['Storm Paycheck','Lesson site',S+'Stormpaycheck/'],
+['Your Attention Is for Sale','Storm Attention read-aloud lesson',S+'Stormattention/'],
+['Storm LMS','Class codes STORM / STORM-T',S+'Stormlma/'],
+['Storm Studio Stations','Rotation stations for the block',S+'Stormstudiostations/'],
+['Weekly lesson packages','Teacher pages, workbook, agenda board — on the Storm shelf',H+'series-storm.html','r'],
+['The Laurel Vault · Storm English Foundations · ASCENT','Print programs — on the Storm shelf',H+'series-storm.html','r'],
+['Charlotte’s Web booklets','Adapted class-novel activities — on the Storm shelf',H+'series-storm.html','r']]},
+{id:'reading',n:'Reading Room',tag:'Science of Reading, Spanish-to-English transfer',c:'#2F7D6D',x:-9,z:-7,w:5.5,d:6,h:3,p:'book',items:[
+['ELPA21 Reading Studio','“The reading center” with a remediation tab',S+'elpa21-reading-studio/'],
+['Storm Phonics Lab','Storm Readers + Phonics Coach, 187 + 120 lessons',S+'stormphonicslab/'],
+['Teacher Literacy Lab','Paste a reading → one gold button',H+'literacy-lab/'],
+['Improving Adolescent Literacy','In plain English',H+'adolescent-literacy-brochure.html'],
+['How Tamales Are Made','Interactive reading check',S+'tamales02/'],
+['The Mississippi EL Library','Leveled readables and the Library Series',S+'msellibrary/'],
+['Storm Reading Studio · Newcomer Readers','36-week program and No. 1–2 readers — on the Storm shelf',H+'series-storm.html','r'],
+['First Reader / SoR Phonics Academy','With Storm Phonics Lab',S+'stormphonicslab/','r'],
+['Short Paragraphs notebook','ELPA21 reading — with the Storm Reading Sets',H+'storm-reading-sets.html','r']]},
+{id:'writing',n:'Writing & Grammar Lab',tag:'Sentences that stand up straight',c:'#B5523B',x:-3,z:-7,w:5.5,d:6,h:3,p:'pencil',items:[
+['The Writing Studio','With Mr. Castillo',H+'writing-studio.html'],
+['Write About It','Topic writing practice',H+'write-about-it.html'],
+['The Grammar Map','With Ms. Reyes',H+'grammar-map.html'],
+['Storm Grammar Calisthenics','Coach Marisol, 180 routines',H+'grammar-calisthenics/'],
+['Sentence Lab packet','Grammar in real school scenes',H+'sentence-lab.html'],
+['Storm Sentence Lab','Find the seam, fix the run-on',S+'Stormsentencelab/'],
+['Sentence-Frame Bank','A frame for every function',H+'sentence-frames.html'],
+['Grammar Beats','Recorded grammar albums',S+'el-publishing-grammar-songs/'],
+['Grammar & Writing series','The whole shelf',H+'series-grammar.html'],
+['The Blueprint / El Plano','Bilingual K–12 Mississippi ELA blueprint',S+'mselablueprintinfo01/'],
+['Grammar Essentials workbooks','With the Grammar & Writing series',H+'series-grammar.html','r']]},
+{id:'lang',n:'Language Lab',tag:'Listen, speak, see, say',c:'#4F9A9A',x:3,z:-7,w:5.5,d:6,h:3,p:'headset',items:[
+['Listening & Speaking Studio','ELPA21 practice with labeled voices',H+'listening-speaking-studio.html'],
+['School Life • Language Lab','Speaking practice site',S+'elpa21speaking01/'],
+['Storm Lens','Point the camera, learn the word',H+'storm-lens/'],
+['Picture Dictionary · Issue 1','',H+'picture-dictionary.html'],
+['Picture Dictionary · Issue 2','',H+'picture-dictionary-2.html'],
+['Picture Dictionary · Issue 3','',H+'picture-dictionary-3.html'],
+['Picture Dictionary & Vocabulary series','The whole shelf',H+'series-vocab.html'],
+['The Vocabulary Engine','Vocabulary curriculum engine',S+'elvocabularycurriculumengine/'],
+['Cognate Hunt','Spanish–English look-alikes',H+'cognate-hunt.html'],
+['Storm Door Practice','Daily door routine',S+'stormdoorpractice/'],
+['My English Can-Do Checklist','Student voice, English and Spanish',H+'can-do-checklist.html'],
+['Snorkl speaking practice','With the Storm Speaking Sets',H+'storm-speaking-sets.html','r'],
+['Bilingual current-events pack','Weekly news — with Today in EL',H+'today-in-el.html','r']]},
+{id:'test',n:'ELPT Practice Center',tag:'The testing center — all four ELPA21 domains',c:'#C9A227',x:9,z:-7,w:5.5,d:6,h:3.4,p:'check',items:[
+['Storm Reading Sets','Five high-school item sets',H+'storm-reading-sets.html'],
+['Storm Writing Sets','Five ELPA21 writing task types',H+'storm-writing-sets.html'],
+['Storm Listening Sets','Seven listening task types',H+'storm-listening-sets.html'],
+['Storm Speaking Sets','Four speaking tasks with recording',H+'storm-speaking-sets.html'],
+['ELPA21 Listening Practice · Set 1','51 items',H+'elpa21-listening/'],
+['ELPA21 Listening Practice · Set 2','51 more items',H+'elpa21-listening-2/'],
+['English On Your Own','ELPA21 practice a student can do alone',H+'english-on-your-own.html'],
+['ELPA21 Task Practice · Student','PDF',H+'elpa21-practice-student.pdf'],
+['ELPA21 Task Practice · Teacher','PDF',H+'elpa21-practice-teacher.pdf'],
+['ELPA Question Types guide','Test prep guide',H+'elpa-question-types-guide.html'],
+['Six Southern Pies','An ELPA21 task set',H+'six-pies-elpa21.html'],
+['ELPT Practice Center series','All practice on one shelf',H+'series-elpt-practice.html'],
+['Teaching the ELPT','24-page special issue',H+'teaching-the-elpt.html'],
+['Teaching the ELPT series','For the teacher',H+'series-elpt-teacher.html'],
+['Read Your Roster','ELPA21 level decoder',H+'read-your-roster.html'],
+['Read the Question First','Classroom poster',H+'read-the-question-first.html'],
+['Level 4 Lab','Domain coaches Okonjo, Delgado, Tran and Bell',S+'Stormlevel4Lab/'],
+['ELPA21 Prep Stations','Storm prep site',S+'Stormelpa21prep01/'],
+['Storm Ready stations · Growth to Exit','With the practice series',H+'series-elpt-practice.html','r'],
+['MAAP logistics','Seating, rosters, device forms — with the compliance calendar',H+'el-compliance-calendar.html','r']]},
+{id:'work',n:'Teacher Workroom',tag:'Plan it, scaffold it, grade it fair',c:'#6E7FA8',x:15,z:-7,w:5.5,d:6,h:3,p:'clip',items:[
+['EL Lesson Planner','Step-by-step, all click, prints the plan',H+'el-lesson-planner.html'],
+['EL Bridge Mississippi','Any standard → four lanes',H+'el-bridge.html'],
+['Co-Teaching Lesson Plan','Two teachers, one plan',H+'coteaching-plan.html'],
+['Grade It Fair','Rubric and quiz splitter',H+'grade-it-fair.html'],
+['MS EL Command Center','Installable app',S+'ms-el-command-center/'],
+['The EL Field Guide','Quick reference',S+'el-field-guide/'],
+['SIOP · EL Pathway Pro · Notebook · TGR crosswalk','With the EL Field Guide',S+'el-field-guide/','r'],
+['Walkthrough non-negotiables','Standards and objectives posted — with the Lesson Planner',H+'el-lesson-planner.html','r']]},
+{id:'library',n:'Library & PD Library',tag:'The professional library inside the school library',c:'#8C3B4A',x:-25,z:0,w:7,d:15,h:4.4,p:'books',items:[
+['The EL PD Bookshelf','142 resources, K–12, with a free shelf',H+'el-pd-bookshelf.html'],
+['The PD Library','Every professional learning resource',H+'pd-library.html'],
+['PD Library series','The whole shelf',H+'series-pd.html'],
+['Every Door Open','Field guide for English, math, science, social studies',H+'every-door-open.html'],
+['Fifty Strategies, One Semester','Faculty book study',H+'book-study-50-strategies.html'],
+['Best of Language Magazine posters','Five classroom posters',H+'lm-posters-2026-11.html'],
+['Field Notes','What’s new in teaching English learners',H+'field-notes.html'],
+['Bilingual Resources, K-12','229 entries by home language',S+'stormelresourcelist-/'],
+['The magazine rack','Every issue on its shelf',H+'series-magazines.html'],
+['Every Teacher · Issue No. 1','Fall 2026',S+'everyteachermagazineeditionone/'],
+['The Field Atlas','October 2026',S+'elpa21speaking01/october/'],
+['The Language of Belonging','November 2026',H+'el-magazine-2026-11.html'],
+['The Language of Home','December 2026',H+'el-magazine-2026-12.html'],
+['The Language Bridge','September 2026',H+'language-bridge-2026-09.html'],
+['Many Voices','The student magazine',S+'elstudentmagazine01/'],
+['Issue One','The first magazine',S+'elpublishing-magazineeditionone/'],
+['Today in EL newsstand','Fresh EL articles every morning',H+'today-in-el.html'],
+['Tech Radar','New tech tools for English learners',H+'tech-radar.html']]},
+{id:'aud',n:'Auditorium & Broadcast Studio',tag:'Lights, camera, conference',c:'#2A3474',x:25,z:0,w:7,d:15,h:4.8,p:'mic',items:[
+['Watch: One Free Tool a Week','The hub’s video page',H+'watch.html'],
+['The 60-second spot','EL Publishing commercial',H+'commercial.html'],
+['Showcase: Built by Teachers','The stage for teacher work',H+'showcase.html'],
+['ELPA21 Levels 1 to 5 video','94 seconds — inside Read Your Roster',H+'read-your-roster.html'],
+['About EL Publishing','The story and the brand',H+'about.html'],
+['“The South Speaks Spanish”','AMTESOL 2027 talk — lessons in Hispanic Heritage: 30 People',S+'hispanicheritagemonth2026/','r'],
+['“Publish It Yourself”','AMTESOL 2027 poster — the Storm sites show how',H+'series-storm.html','r'],
+['“One Text, Every Learner”','Built on the tamales lesson',S+'tamales02/','r'],
+['AI for lessons and practice','Session — see EL Assistants',H+'el-assistants.html','r']]},
+{id:'gym',n:'Storm Arena',tag:'Gym and game arcade',c:'#B44A2E',x:-13,z:-19,w:12,d:8,h:5,p:'ball',items:[
+['Storm Arcade','Penalty Shootout · Week 15',S+'Stormarcade/'],
+['Onion Arcade','ELPA21 reading challenge',S+'stormlayersoflearning/'],
+['Bend It Like Science','Soccer Wednesday · 30-minute arcade',S+'Stiormsoccerwednesday/'],
+['Play It Forward','100 games, sorted by type',H+'play-it-forward.html'],
+['ELPA21-mirror games','One game per domain — in the Listening & Speaking Studio',H+'listening-speaking-studio.html','r']]},
+{id:'cafe',n:'Storm Kitchen Café',tag:'The cafeteria — culture on every plate',c:'#D2A14A',x:2,z:-19,w:10,d:7,h:3.6,p:'pot',items:[
+['How Tamales Are Made','Delta hot tamales reading',S+'tamales02/'],
+['Six Southern Pies','ELPA21 task set',H+'six-pies-elpa21.html'],
+['Storm Salsa','Lena’s welding deposit — in the Storm Reading Sets',H+'storm-reading-sets.html#salsa'],
+['Storm Kitchen · A Seat at the Table','Cookbook unit and Week 5 — on the Storm shelf',H+'series-storm.html','r'],
+['Barbacoa → barbecue','The word that crossed the Gulf — Hispanic Heritage',S+'hispanicheritagemonth2026/','r']]},
+{id:'sci',n:'Math & Science Wing',tag:'Language Packs by Subject',c:'#3C8D5A',x:15,z:-19,w:9,d:7,h:3.6,p:'flask',items:[
+['The Math Language Pack','',H+'math-language.html'],
+['The Science Language Pack','',H+'science-language.html'],
+['Language Packs by Subject','The series',H+'series-subject-packs.html'],
+['By Subject & Grade','Find your subject',H+'by-subject.html'],
+['The Pot-in-Pot Cooler','Science investigation set',H+'storm-reading-sets.html#cooler'],
+['Screens and Sleep','Data-analysis set',H+'storm-reading-sets.html#sleep'],
+['Fix It Yourself','Right-to-repair argument set',H+'storm-reading-sets.html#repair'],
+['State test prep','Math, science, U.S. History — in the December special',H+'el-special-2026-12-world.html','r']]},
+{id:'elem',n:'Little Storm Wing',tag:'The elementary edition',c:'#E0A63A',x:-16,z:19,w:9,d:6,h:2.8,p:'star',items:[
+['Elementary Newcomer Kit (K–5)','',H+'newcomer-k5.html'],
+['K–12 magazine editions','K–2, 3–5 and 6–8 pages',H+'el-magazine-2026-12.html'],
+['Coloring pages','In the December special',H+'el-special-2026-12-world.html'],
+['Week 16 grade bands','K–2, 3–5, 6–8 and 9–12',S+'Stormweek16/'],
+['Storm Studio: Elementary Edition','Grades 4–6, 187 days — on the Storm shelf',H+'series-storm.html','r']]},
+{id:'yard',n:'Many Voices Courtyard',tag:'Flags, fountain and heritage',c:'#7FA65A',x:0,z:19,w:10,d:8,h:.4,p:'tree',items:[
+['Hispanic Heritage: 30 People','Biographies',S+'hispanicheritagemonth2026/'],
+['Christmas Around the World · Special Edition','Customs-only world tour, 36 pages',H+'el-special-2026-12-world.html'],
+['Christmas Around the World · Interactive','',H+'el-special-2026-12-world-interactive.html'],
+['Thanksgiving Around the World','Traditions from many homes',S+'Stormthanksgiving/'],
+['Many Voices · One Storm','The motto on the fountain',H]]},
+{id:'tech',n:'Tech Hub',tag:'The engine room that keeps it all running',c:'#4A5578',x:16,z:19,w:7,d:6,h:3,p:'server',items:[
+['everyteacher','Installable “EL Hub” app',H],
+['Today in EL robot','Daily 4:40 a.m. article fetch',H+'today-in-el.html'],
+['Tech Tool of the Week','Added every Tuesday',H+'tech-radar.html'],
+['Weekly video','Saturdays, posted to Watch',H+'watch.html'],
+['Personal site','Portfolio and Today bar',S+'RichardDaniel/'],
+['Scheduled helpers · site health check','Run behind the scenes — results land on What’s New',H+'whats-new.html','r']]}
+];
+
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({canvas:stage,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#dfe8f2');
+scene.fog=new THREE.Fog('#dfe8f2',70,140);
+const cam=new THREE.PerspectiveCamera(45,1,.1,300);
+scene.add(new THREE.HemisphereLight('#ffffff','#8a9a6a',.75));
+const sun=new THREE.DirectionalLight('#fff3d6',.9);
+sun.position.set(-30,45,25);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:120});
+scene.add(sun);
+
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+const box=(w,h,d,c,x,y,z,par)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='string'?M(c):c);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(par||scene).add(m);return m};
+const cyl=(r1,r2,h,c,x,y,z,par,seg=16)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),M(c));m.position.set(x,y,z);m.castShadow=true;(par||scene).add(m);return m};
+const ball=(r,c,x,y,z,par)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),M(c));m.position.set(x,y,z);m.castShadow=true;(par||scene).add(m);return m};
+
+/* ground, paths, lawn */
+const g=new THREE.Mesh(new THREE.PlaneGeometry(300,300),M('#9fbf7a'));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g);
+box(64,.1,48,'#c9c2ae',0,.05,0);
+box(4,.12,14,'#d8d0b8',0,.06,15);
+box(70,.12,5,'#55585f',0,.06,29);
+for(let i=-30;i<=30;i+=6)box(2.4,.02,.25,'#f4e7b0',i,.13,29);
+/* main corridor */
+box(37,2.6,4,'#ece5d2',0,1.3,0);
+box(37.6,.35,4.6,'#1E2761',0,2.75,0);
+for(let i=-17;i<=17;i+=2.2){box(.9,.9,.05,'#9cc3de',i,1.5,2.03);box(.9,.9,.05,'#9cc3de',i,1.5,-2.03)}
+/* parking lines + trees */
+const tree=(x,z,s=1)=>{cyl(.18*s,.25*s,1.4*s,'#7a5a3a',x,.7*s,z);ball(1.1*s,'#5f9a4e',x,2*s,z);ball(.8*s,'#6fae5a',x+.4*s,2.6*s,z-.2)};
+[[-34,-8],[-34,10],[34,-10],[34,9],[-30,-26],[-4,-27],[26,-27],[-28,26],[28,26],[-7,25],[7,25],[-36,0],[36,0],[10,-27]].forEach(([x,z],i)=>tree(x,z,.85+(i%3)*.15));
+
+/* flag plaza + fountain in courtyard */
+const flags=['#C9A227','#B5523B','#2F7D6D','#7A5C9E','#5B8DB8','#D9825B','#3C8D5A'];
+flags.forEach((f,i)=>{const a=Math.PI*.15+i*Math.PI*.7/6;const x=Math.cos(a)*-4.6,z=19-Math.sin(a)*3.4;cyl(.05,.05,3.4,'#ddd',x,1.7,z);box(.9,.55,.04,f,x+.47,3.1,z)});
+cyl(1.8,2,.5,'#e9e3d0',0,.25,20);cyl(1.4,1.4,.12,'#6db7d6',0,.52,20);cyl(.18,.25,1.2,'#e9e3d0',0,1,20);ball(.35,'#C9A227',0,1.75,20);
+
+/* labels */
+function label(text,sub,color){
+  const cv=document.createElement('canvas');cv.width=640;cv.height=170;const x=cv.getContext('2d');
+  x.fillStyle='rgba(30,39,97,.92)';const r=34;x.beginPath();x.moveTo(r,8);x.arcTo(632,8,632,162,r);x.arcTo(632,162,8,162,r);x.arcTo(8,162,8,8,r);x.arcTo(8,8,632,8,r);x.fill();
+  x.strokeStyle=color;x.lineWidth=8;x.stroke();
+  x.fillStyle='#FBF7EC';x.textAlign='center';x.font='800 58px Fraunces, Georgia, serif';
+  let t=text;while(x.measureText(t).width>580&&t.length>4)t=t.slice(0,-2);if(t!==text)t+='…';
+  x.fillText(t,320,sub?82:105);
+  if(sub){x.fillStyle='#e9dcae';x.font='600 34px "Source Sans 3", sans-serif';x.fillText(sub,320,132)}
+  const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+  s.scale.set(5.6,1.49,1);s.renderOrder=10;return s;
+}
+
+/* room props */
+function prop(t,c,par,y){
+  const G=new THREE.Group();G.position.y=y;par.add(G);
+  const gold='#C9A227',navy='#1E2761',iv='#FBF7EC';
+  ({
+  door:()=>{box(1.6,2.2,.2,navy,0,1.1,0,G);box(.5,.5,.05,gold,0,1.4,.13,G);box(2.2,.2,.6,gold,0,2.3,0,G)},
+  compass:()=>{cyl(.9,.9,.2,iv,0,.8,0,G,24).rotation.x=Math.PI/2;box(.15,1.3,.12,'#c0392b',0,.8,.15,G).rotation.z=.6;cyl(.08,.08,.8,navy,0,.2,0,G)},
+  heart:()=>{ball(.5,'#d9534f',-.35,1,0,G);ball(.5,'#d9534f',.35,1,0,G);const k=box(.72,.72,.72,'#d9534f',0,.6,0,G);k.rotation.z=Math.PI/4},
+  trophy:()=>{cyl(.7,.25,.9,gold,0,1.4,0,G,20);cyl(.1,.1,.6,gold,0,.7,0,G);box(.9,.3,.9,navy,0,.25,0,G);ball(.25,gold,0,2.1,0,G)},
+  columns:()=>{for(let i=-1;i<=1;i++)cyl(.15,.15,1.4,iv,i*.6,.7,0,G);box(2,.3,.7,iv,0,1.55,0,G);const r=new THREE.Mesh(new THREE.ConeGeometry(1.2,.6,4),M(gold));r.position.y=2;r.rotation.y=Math.PI/4;r.scale.z=.4;G.add(r)},
+  mug:()=>{cyl(.5,.45,.9,iv,0,.5,0,G,20);const h=new THREE.Mesh(new THREE.TorusGeometry(.28,.08,8,16),M(iv));h.position.set(.55,.5,0);G.add(h);cyl(.42,.42,.05,'#6b3e1f',0,.94,0,G,20)},
+  cloud:()=>{[[-.6,1,0,.55],[0,1.25,0,.7],[.6,1,0,.55],[0,.9,.3,.5]].forEach(([a,b,cz,r])=>ball(r,'#cfd6ea',a,b,cz,G));const bolt=box(.25,.9,.1,gold,.1,.25,.2,G);bolt.rotation.z=.4},
+  book:()=>{const b=box(1.4,.25,1,'#2F7D6D',0,.3,0,G);box(1.3,.22,.95,iv,0,.55,0,G);box(1.4,.06,1,'#2F7D6D',0,.69,0,G);b.rotation.y=.2},
+  books:()=>{['#8C3B4A',gold,navy,'#2F7D6D','#B5523B'].forEach((c2,i)=>box(.28,1+(i%2)*.3,.9,c2,-.7+i*.34,.55+(i%2)*.15,0,G))},
+  pencil:()=>{const p=cyl(.15,.15,1.8,'#f2c14e',0,1,0,G,6);p.rotation.z=.5;const tip=new THREE.Mesh(new THREE.ConeGeometry(.15,.35,6),M('#e8c9a0'));tip.position.set(.5,.2,0);tip.rotation.z=Math.PI+.5;G.add(tip)},
+  headset:()=>{const a=new THREE.Mesh(new THREE.TorusGeometry(.6,.08,8,20,Math.PI),M(navy));a.position.y=.9;G.add(a);ball(.25,gold,-.6,.85,0,G);ball(.25,gold,.6,.85,0,G)},
+  check:()=>{box(1.4,1.6,.1,iv,0,.9,0,G);box(.25,.6,.12,'#2e8b57',-.25,.75,.06,G).rotation.z=.8;box(.25,1,.12,'#2e8b57',.2,.95,.06,G).rotation.z=-.6},
+  clip:()=>{box(1.2,1.6,.1,'#a0744a',0,.9,0,G);box(1,1.3,.12,iv,0,.85,0,G);box(.5,.2,.15,'#999',0,1.7,0,G)},
+  mic:()=>{cyl(.04,.04,1.6,'#888',0,.8,0,G);ball(.3,'#333',0,1.75,0,G);cyl(.5,.5,.08,'#555',0,.04,0,G)},
+  ball:()=>{ball(.9,'#f6f6f6',0,1,0,G);box(.5,.5,.05,'#222',0,1,.88,G)},
+  pot:()=>{cyl(.8,.65,.9,'#3d3d3d',0,.5,0,G,20);ball(.35,'#d9534f',-.25,1.05,0,G);ball(.3,'#5cb85c',.3,1.05,.1,G)},
+  flask:()=>{cyl(.15,.15,.6,'#b8e0d2',0,1.3,0,G);const f=new THREE.Mesh(new THREE.ConeGeometry(.65,1,16),M('#7fd1b9'));f.position.y=.55;G.add(f)},
+  star:()=>{const s=new THREE.Mesh(new THREE.OctahedronGeometry(.8),M(gold));s.position.y=1;s.scale.z=.35;G.add(s)},
+  tree:()=>{},
+  server:()=>{for(let i=0;i<3;i++){box(1.2,.45,.8,'#2b2f45',0,.3+i*.5,0,G);box(.12,.08,.02,'#5cf08a',.4,.3+i*.5,.41,G)}}
+  }[t]||(()=>{}))();
+  return G;
+}
+
+/* build rooms */
+const pickables=[],groups=[];
+ROOMS.forEach((r,i)=>{
+  const G=new THREE.Group();G.position.set(r.x,0,r.z);scene.add(G);groups.push(G);r.num=i+1;
+  if(r.id==='yard'){const pad=box(r.w,.2,r.d,'#cbd9a8',0,.1,0,G);pad.userData.room=i;pickables.push(pad)}
+  else{
+    const wall=box(r.w,r.h,r.d,'#f2ecdc',0,r.h/2,0,G);wall.userData.room=i;pickables.push(wall);
+    const roof=box(r.w+.4,.4,r.d+.4,r.c,0,r.h+.2,0,G);roof.userData.room=i;pickables.push(roof);
+    const face=r.z>0?1:r.z<0?-1:0;
+    const wx=Math.floor((r.w-1)/1.4);
+    for(let k=0;k<wx;k++){const xx=-((wx-1)*1.4)/2+k*1.4;
+      if(face){box(.8,.9,.05,'#9cc3de',xx,r.h*.55,face*(r.d/2+.03),G);box(.8,.9,.05,'#9cc3de',xx,r.h*.55,-face*(r.d/2+.03),G)}}
+    if(!face){const s=r.x<0?1:-1;for(let k=0;k<6;k++)box(.05,1,.9,'#9cc3de',s*(r.w/2+.03),r.h*.55,-5+k*2,G)}
+    if(face)box(1,1.7,.06,r.c,0,.85,face*(r.d/2+.04),G);
+  }
+  const pr=prop(r.p,r.c,G,r.id==='yard'?.2:r.h+.4);pr.userData.spin=true;
+  const L=label(r.n,'Room '+r.num,r.c);L.position.set(0,(r.id==='yard'?3.6:r.h)+3.4,0);G.add(L);r.label=L;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(Math.max(r.w,r.d)*.62,Math.max(r.w,r.d)*.7,48),new THREE.MeshBasicMaterial({color:'#C9A227',transparent:true,opacity:0,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.16;G.add(ring);r.ring=ring;
+});
+/* school sign at entrance */
+const sign=label('Many Voices Academy','Home of the Storm','#C9A227');sign.scale.set(8,2.1,1);sign.position.set(0,6.2,10.5);scene.add(sign);
+box(7,1.3,.4,'#1E2761',0,.65,11.5);box(7.2,.15,.5,'#C9A227',0,1.35,11.5);
+
+/* camera orbit */
+let th=.55,ph=.95,rad=78,tgt=new THREE.Vector3(0,0,1);
+let goal={th,ph,rad,t:tgt.clone()};
+function place(){cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?58:45;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+const ptrs=new Map();let downAt=null,moved=0,pinch0=0,rad0=0,autoSpin=true;
+const clampG=()=>{goal.ph=Math.min(1.35,Math.max(.25,goal.ph));goal.rad=Math.min(130,Math.max(12,goal.rad))};
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt={x:e.clientX,y:e.clientY};moved=0;autoSpin=false;hideHint();
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);rad0=goal.rad}});
+stage.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptrs.size===1){goal.th-=dx*.006;goal.ph-=dy*.005;clampG()}
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){goal.rad=rad0*pinch0/d;clampG()}}});
+const up=e=>{if(ptrs.size===1&&moved<8&&downAt)pick(e.clientX,e.clientY);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',e=>ptrs.delete(e.pointerId));
+stage.addEventListener('wheel',e=>{e.preventDefault();goal.rad*=1+Math.sign(e.deltaY)*.1;clampG();hideHint()},{passive:false});
+
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);
+  const hit=ray.intersectObjects(pickables,false)[0];if(hit)openRoom(hit.object.userData.room);}
+
+/* sheet */
+const $=id=>document.getElementById(id);
+let cur=-1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openRoom(i,fly=true){
+  cur=i;const r=ROOMS[i];
+  $('shNum').textContent=r.num;$('shNum').style.background=r.c;$('shName').textContent=r.n;
+  $('shTag').textContent=r.tag+' · '+r.items.length+' resources';
+  $('shBody').innerHTML='<ul>'+r.items.map(([a,b,h,k])=>`<li><div class="dot" style="background:${r.c}"></div><div><b><a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}</a></b><span>${esc(b)}${k==='r'?' <em class="tag">related page</em>':k==='s'?' <em class="tag">Storm site</em>':''}</span></div></li>`).join('')+'</ul>';
+  $('shBody').scrollTop=0;$('sheet').classList.add('open');
+  ROOMS.forEach((o,k)=>o.ring.material.opacity=k===i?.9:0);
+  if(fly){goal.t=new THREE.Vector3(r.x,0,r.z+(innerWidth<600?5:3));goal.rad=innerWidth<600?34:28;goal.ph=.85;goal.th=r.z<-12?Math.PI*.1:r.z>12?.2:(r.z<0?.35:.25)}
+}
+function closeRoom(){$('sheet').classList.remove('open');ROOMS.forEach(o=>o.ring.material.opacity=0);cur=-1;stopTour()}
+$('shClose').onclick=closeRoom;
+$('nextBtn').onclick=()=>{stopTour();openRoom((cur+1)%ROOMS.length)};
+$('prevBtn').onclick=()=>{stopTour();openRoom((cur-1+ROOMS.length)%ROOMS.length)};
+addEventListener('keydown',e=>{if($('dir').classList.contains('open')){if(e.key==='Escape')$('dirClose').click();return}
+  if(e.key==='ArrowRight')$('nextBtn').click();else if(e.key==='ArrowLeft')$('prevBtn').click();else if(e.key==='Escape')closeRoom()});
+
+/* tour */
+let tour=null;
+function stopTour(){if(tour){clearInterval(tour);tour=null;$('tourBtn').textContent='Take the tour'}}
+$('tourBtn').onclick=()=>{if(tour){stopTour();return}hideHint();autoSpin=false;let k=cur<0?0:cur;openRoom(k);
+  $('tourBtn').textContent='Stop tour';tour=setInterval(()=>{k=(k+1)%ROOMS.length;openRoom(k)},6500)};
+
+/* directory + search */
+function drawDir(){
+  const q=$('q').value.trim().toLowerCase();
+  const html=ROOMS.map((r,i)=>{
+    const hits=q?r.items.filter(([a,b])=>(a+' '+b).toLowerCase().includes(q)):[];
+    if(q&&!hits.length&&!(r.n+' '+r.tag).toLowerCase().includes(q))return '';
+    const mk=s=>{const e=esc(s);if(!q)return e;const ix=s.toLowerCase().indexOf(q);return ix<0?e:esc(s.slice(0,ix))+'<mark>'+esc(s.slice(ix,ix+q.length))+'</mark>'+esc(s.slice(ix+q.length))};
+    return `<button class="tile" data-i="${i}"><div class="t"><span class="sw" style="background:${r.c}"></span>${r.num}. ${esc(r.n)}</div><div class="m">${esc(r.tag)} · ${r.items.length} resources</div>${hits.slice(0,3).map(h=>`<div class="hit">→ ${mk(h[0])}</div>`).join('')}</button>`}).join('');
+  $('grid').innerHTML=html||'<p class="empty">Nothing on campus matches that yet.</p>';
+}
+$('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;$('dir').classList.remove('open');openRoom(+t.dataset.i)});
+$('q').addEventListener('input',drawDir);
+$('dirBtn').onclick=()=>{stopTour();drawDir();$('dir').classList.add('open');$('q').focus()};
+$('dirClose').onclick=()=>$('dir').classList.remove('open');
+
+let hinted=true;function hideHint(){if(hinted){hinted=false;$('hint').style.opacity=0}}
+
+/* loop */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock=new THREE.Clock();
+function loop(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  if(autoSpin&&!reduce)goal.th+=dt*.08;
+  const k=1-Math.pow(.02,dt);
+  th+=(goal.th-th)*k;ph+=(goal.ph-ph)*k;rad+=(goal.rad-rad)*k;tgt.lerp(goal.t,k);place();
+  if(!reduce)groups.forEach((G,i)=>{const p=G.children.find(c=>c.userData.spin);if(p){p.rotation.y=t*.6+i;p.position.y+=Math.sin(t*2+i)*.002}});
+  const far=rad>60;ROOMS.forEach((r,i)=>{const s=far?(innerWidth<600?1.25:1):.8;r.label.scale.set(5.6*s,1.49*s,1)});
+  renderer.render(scene,cam);requestAnimationFrame(loop);
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+  ROOMS.forEach(r=>{const G=r.label.parent,p=r.label.position.clone();G.remove(r.label);r.label=label(r.n,'Room '+r.num,r.c);r.label.position.copy(p);G.add(r.label)});
+});
+loop();
+}
+</script>
+</body>
+</html>
