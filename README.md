@@ -8,11 +8,19 @@ An interactive 3D school campus from **EL Publishing**. Each building holds a se
 
 **Visit:** https://radan55.github.io/stormmanyvoices/
 
+## Watch and print
+- [30-second fly-through video](video/many-voices-academy-tour.mp4)
+- [Printable campus map poster (11×17, black and white)](many-voices-academy-campus-map.pdf)
+
 ## How to use it
 - Drag to spin the campus. Pinch or scroll to zoom.
 - Tap any building to open its room and see every resource inside it.
 - **Take the tour** moves through every room automatically.
 - **Directory & search** finds any resource and shows which room it is in.
+- **Go inside** any building and tap the posters on the walls.
+- **Guided paths** walk you through only the rooms for your role.
+- **Scavenger hunt:** find the ten hidden Storm Stars to earn a Storm Explorer certificate.
+- **Day/night, seasons and Español** buttons change the campus.
 
 Every resource opens on the [everyteacher hub](https://radan55.github.io/everyteacher/) or on its own Storm site.
 

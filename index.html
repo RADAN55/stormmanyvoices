@@ -114,6 +114,10 @@ body.inside #sheet{max-height:40vh}
 body.inside #sheet.mini .sh-body{display:none}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:#1E2761;color:#fff;border:2px solid #C9A227;border-radius:18px;padding:16px 22px;text-align:center;opacity:0;transition:.35s;pointer-events:none;z-index:25;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#toast b{display:block;font:800 22px Fraunces,serif;color:#C9A227}
+body.film header,body.film #dock,body.film #hint,body.film #sheet,body.film .credit{display:none!important}
+#filmcap{position:fixed;left:6%;bottom:9%;color:#fff;background:rgba(30,39,97,.86);border-left:6px solid #C9A227;padding:16px 26px;border-radius:6px;opacity:0;max-width:70%}
+#filmcap b{display:block;font:800 40px/1.1 Fraunces,Georgia,serif}#filmcap span{display:block;font:600 22px 'Source Sans 3',sans-serif;color:#e9dcae;margin-top:6px}
+#filmcap.big{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);text-align:center;border-left:0;border-top:6px solid #C9A227;max-width:86%}#filmcap.big b{font-size:60px}
 @media print{body>*:not(#cert){display:none!important}#cert{position:static;display:flex!important;background:none}#cert .noprint{display:none}}
 @media(prefers-reduced-motion:reduce){#sheet{transition:none}#toast{transition:none}}
 </style>
@@ -163,6 +167,7 @@ body.inside #sheet.mini .sh-body{display:none}
   <div class="dir-top">
     <h2 id="dirH">Campus directory</h2>
     <input id="q" type="search" placeholder="Find any resource… (try “ELPA21”)" aria-label="Search every room">
+    <a class="btn" id="mapLink" href="https://radan55.github.io/stormmanyvoices/many-voices-academy-campus-map.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Map poster (PDF)</a>
     <button class="gold" id="dirClose">Back to campus</button>
   </div>
   <div class="grid" id="grid"></div>
@@ -1045,7 +1050,7 @@ function updDock(){$('lDn').textContent=T(DN.mode);$('lWx').textContent=WX.mode=
 $('dnBtn').onclick=()=>{DN.mode=DNM[(DNM.indexOf(DN.mode)+1)%3];dnTarget();updDock();toast(T(DN.mode),'')};
 $('wxBtn').onclick=()=>{WX.mode=WXM[(WXM.indexOf(WX.mode)+1)%WXM.length];applyWeather();updDock();toast(WX.mode==='auto'?T('auto'):T(WX.mode),'')};
 function applyLang(){document.documentElement.lang=LANG.v;$('motto').textContent=T('motto');$('tourBtn').textContent=tour?T('stop'):T('tour');$('dirBtn').textContent=T('dir');$('hint').textContent=T('hint');
-  $('dirH').textContent=T('campus');$('q').placeholder=T('find');$('dirClose').textContent=T('back');$('pathEnd').textContent=T('endPath');$('prevBtn').setAttribute('aria-label',T('prev'));$('nextBtn').setAttribute('aria-label',T('next'));
+  $('dirH').textContent=T('campus');$('q').placeholder=T('find');$('dirClose').textContent=T('back');$('mapLink').textContent=LANG.v==='es'?'Póster del mapa (PDF)':'Map poster (PDF)';$('pathEnd').textContent=T('endPath');$('prevBtn').setAttribute('aria-label',T('prev'));$('nextBtn').setAttribute('aria-label',T('next'));
   updDock();relabel();buildBoards();if(cur>=0){drawSheet();if(IN.active)enterRoom(IN.room)}if($('dir').classList.contains('open'))drawDir()}
 $('langBtn').onclick=()=>{LANG.v=LANG.v==='en'?'es':'en';try{localStorage.setItem('mva-lang',LANG.v)}catch(e){}applyLang()};
 
@@ -1068,7 +1073,13 @@ let hinted=true;function hideHint(){if(hinted){hinted=false;$('hint').style.opac
 
 /* ---- film mode for the fly-through video (#film) ---- */
 const FILM={on:location.hash==='#film',t:0};
-if(FILM.on){document.body.classList.add('film');window.__film=(tt)=>{FILM.t=tt}}
+if(FILM.on){document.body.classList.add('film');autoSpin=false;
+  const cap=document.createElement('div');cap.id='filmcap';document.body.appendChild(cap);
+  const K=[[0,.15,1.2,105,0,0],[5,.55,.98,62,0,2],[10,1.15,.86,30,-24,2],[14.5,2.5,.92,36,0,-34],[19.5,3.7,1.0,52,6,2],[24.5,4.6,.92,32,0,13],[30,5.3,1.05,82,0,2]];
+  const CAPS=[[0,4.6,'<b>Many Voices Academy</b><span>Home of the Storm</span>','big'],[5,9.6,'<b>20 rooms</b><span>200+ free resources for English learners and their teachers</span>'],[10,14,'<b>The Library &amp; PD Library</b><span>The professional library inside the school library</span>'],[14.5,19,'<b>Storm Arena</b><span>Game day on the field out back</span>'],[19.5,24,'<b>Day or night</b><span>English or Spanish · every sign, every room</span>'],[24.5,27.2,'<b>Walk inside every room</b><span>Find the ten hidden Storm Stars</span>'],[27.4,30.1,'<b>Created by Richard A. Daniel, M.Ed.</b><span>EL Publishing · radan55.github.io/stormmanyvoices</span>','big']];
+  window.__filmCam=t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];let v=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));v=v*v*(3-2*v);const L=j=>a[j]+(b[j]-a[j])*v;
+    th=L(1);ph=L(2);rad=L(3);tgt.set(L(4),0,L(5));goal={th,ph,rad,t:tgt.clone()};const nm=t>19.5?'night':'day';if(DN.mode!==nm){DN.mode=nm;dnTarget()}
+    const c=CAPS.find(c=>t>=c[0]&&t<c[1]);if(c){const o=Math.min(1,(t-c[0])*2.5,(c[1]-t)*2.5);cap.className=c[3]||'';cap.innerHTML=c[2];cap.style.opacity=o}else cap.style.opacity=0}}
 
 /* ---- loop ---- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!FILM.on;
