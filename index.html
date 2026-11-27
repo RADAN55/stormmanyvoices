@@ -139,7 +139,7 @@ body.lec-on #lecbar{display:flex}
 body.gen-on #genbar{display:flex}#genbar button{min-height:40px;padding:0 14px;font-size:14px;border-color:var(--gc)}#genbar button.on{background:var(--gc);border-color:#fff}
 @media(max-width:600px){#genbar{top:196px;flex-wrap:nowrap;gap:4px;padding:5px}#genbar button{padding:0 10px;font-size:13.5px}}#lecbar button{min-height:40px;padding:0 12px;font-size:14px}#lecbar select{font:600 14px "Source Sans 3",sans-serif;min-height:40px;border-radius:20px;border:1.5px solid #C9A227;background:#fff;color:#1E2761;padding:0 10px;max-width:min(320px,88vw)}#lecNum{font-weight:700;font-variant-numeric:tabular-nums;padding:0 4px}
 @media(max-width:600px){#lecbar{top:auto;bottom:150px}}
-body.lec-on #guidecap{top:auto;bottom:210px}
+body.lec-on #guidecap,body.gen-on #guidecap{top:auto;bottom:210px}
 @media(prefers-reduced-motion:reduce){#sheet{transition:none}#guidecap{transition:none}#toast{transition:none}}
 </style>
 </head>
@@ -1239,7 +1239,7 @@ function buildInterior(i){
   return S}
 function enterRoom(i){if(ROOMS[i].id==='yard')return;exitRoom(true);IN.anim=[];IN.lec=null;IN.gen=null;IN.scene=buildInterior(i);IN.room=i;IN.active=true;IN.th=IN.gth=0;
   if(IN.lec){IN.t.set(0,2.3,-1);IN.ph=IN.gph=1.47;IN.rad=IN.grad=5.1;document.body.classList.add('lec-on')}else{IN.t.set(0,1.7,0);IN.ph=IN.gph=1.42;IN.rad=IN.grad=3.4}
-  document.body.classList.toggle('gen-on',!!IN.gen);document.body.classList.add('inside');syncSheet();if(IN.lec)lecGo(LEC.s,LEC.k);if(IN.gen)updGenBar()}
+  document.body.classList.toggle('gen-on',!!IN.gen);document.body.classList.add('inside');syncSheet();if(IN.lec)lecGo(LEC.s,LEC.k);if(IN.gen){updGenBar();if(GUIDE.on)setTimeout(genSay,500)}}
 function exitRoom(silent){if(!IN.scene)return;if(IN.lec){hush();LEC.tex=null;LEC.teacher=null}IN.anim=[];IN.lec=null;IN.gen=null;document.body.classList.remove('lec-on');document.body.classList.remove('gen-on');IN.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>m.dispose())}});IN.texs.forEach(t=>t.dispose());IN.texs=[];IN.scene=null;IN.active=false;IN.picks=[];document.body.classList.remove('inside');if(!silent)syncSheet()}
 
 /* ---- the lecture hall ---- */
@@ -1299,7 +1299,7 @@ function buildGen(S,r){const g=GEN[GSEL.i];IN.gen=true;
   /* the teacher */
   const tp=player(g.c,'#2b3550',88+GSEL.i);tp.P.parent&&tp.P.parent.remove(tp.P);tp.P.traverse(o=>{if(o.isMesh)o.castShadow=false});tp.P.scale.setScalar(1.45);S.add(tp.P);
   let tx=-2.4,dir=1,pause=1.5;tp.P.position.set(tx,0,-3.6);
-  IN.anim.push((dt,t)=>{if(pause>0){pause-=dt;tp.P.rotation.y*=.9;tp.arms[1].rotation.x=-1.3+Math.sin(t*3)*.5;tp.legs.forEach(l=>l.rotation.x*=.8)}
+  IN.anim.push((dt,t)=>{if(GUIDE.speaking&&pause<.3)pause=.3;if(pause>0){pause-=dt;tp.P.rotation.y*=.9;tp.arms[1].rotation.x=-1.3+Math.sin(t*(GUIDE.speaking?4.5:3))*.5;tp.arms[0].rotation.x=GUIDE.speaking?-.6+Math.sin(t*3.3)*.4:tp.arms[0].rotation.x;tp.legs.forEach(l=>l.rotation.x*=.8)}
     else{tx+=dir*dt*.5;if(tx<-2.8||tx>2.8){dir*=-1;pause=rnd(2,4)}tp.P.rotation.y=dir>0?Math.PI/2:-Math.PI/2;tp.ph+=dt*7;const sw=Math.sin(tp.ph)*.5;tp.legs[0].rotation.x=sw;tp.legs[1].rotation.x=-sw;tp.arms[1].rotation.x=-.8+Math.sin(t*2)*.3;if(Math.random()<dt*.15)pause=rnd(2,3.5)}
     tp.P.position.x=tx});
   /* the room */
@@ -1315,6 +1315,12 @@ function buildGen(S,r){const g=GEN[GSEL.i];IN.gen=true;
     if(g.id==='math'){const nl=canvasTex(1024,96,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle='#2F5D8A';x.lineWidth=5;x.beginPath();x.moveTo(20,50);x.lineTo(w-20,50);x.stroke();for(let n=-10;n<=10;n++){const px=40+(n+10)*(w-80)/20;x.beginPath();x.moveTo(px,38);x.lineTo(px,62);x.stroke();x.fillStyle='#2F5D8A';x.font='700 20px "Source Sans 3", sans-serif';x.textAlign='center';x.fillText(n,px,88)}});IN.texs.push(nl);
       const nm=new THREE.Mesh(new THREE.PlaneGeometry(6.6,.62),new THREE.MeshStandardMaterial({map:nl}));nm.position.set(0,3.95,-ID/2+.1);S.add(nm)}}
 }
+
+function genText(){const g=GEN[GSEL.i],m=g.m[LANG.v];
+  return LANG.v==='es'?`Hola, soy ${g.teacher}. En ${g.es}, así incluyo a mis estudiantes de inglés. Uno: ${m[0]} Dos: ${m[1]} Tres: ${m[2]} Los pósteres del salón tienen recursos gratuitos para ayudarte.`
+   :`Hi, I'm ${g.teacher}. In ${g.en}, here is how I include my English learners. One: ${m[0]} Two: ${m[1]} Three: ${m[2]} The posters around the room have free resources to help you.`}
+function genSay(){if(!IN.gen)return;loadVoices();const g=GEN[GSEL.i];document.getElementById('gcName').textContent=g.teacher;
+  say(genText(),()=>{document.getElementById('gcName').textContent=LANG.v==='es'?'Guía del campus':'Campus guide'})}
 
 /* ===================== CAMERA, CONTROLS, PANELS ===================== */
 let th=.55,ph=.95,rad=78,tgt=new THREE.Vector3(0,0,1);
@@ -1527,9 +1533,9 @@ $('lecTalk').onclick=()=>{GUIDE.on=!GUIDE.on;loadVoices();updDock();if(GUIDE.on)
 
 /* ---- General Education Suite controls ---- */
 const GSHORT={ela:['ELA','Lengua'],math:['Math','Mate'],sci:['Science','Ciencias'],ss:['Soc. Studies','Est. Sociales']};
-function updGenBar(){const sm=innerWidth<600;$('genbar').innerHTML=GEN.map((g,j)=>`<button data-g="${j}" class="${j===GSEL.i?'on':''}" style="--gc:${g.c}">${esc(sm?GSHORT[g.id][LANG.v==='es'?1:0]:(LANG.v==='es'?g.es:g.en))}</button>`).join('');
+function updGenBar(){const sm=innerWidth<600;$('genbar').innerHTML=GEN.map((g,j)=>`<button data-g="${j}" class="${j===GSEL.i?'on':''}" style="--gc:${g.c}">${esc(sm?GSHORT[g.id][LANG.v==='es'?1:0]:(LANG.v==='es'?g.es:g.en))}</button>`).join('')+`<button class="gold" id="genTalk" aria-label="${LANG.v==='es'?'Escuchar a':'Hear'} ${GEN[GSEL.i].teacher}">${sm?'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="fill:none;stroke:#1E2761;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>':(LANG.v==='es'?'Escuchar a ':'Hear ')+esc(GEN[GSEL.i].teacher)}</button>`;
   if(IN.gen&&cur>=0)$('shTag').textContent=(LANG.v==='es'?GEN[GSEL.i].es:GEN[GSEL.i].en)+' · '+GEN[GSEL.i].teacher+' · '+T('tapIn')}
-$('genbar').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;GSEL.i=+b.dataset.g;enterRoom(IN.room)});
+$('genbar').addEventListener('click',e=>{if(e.target.closest('#genTalk')){genSay();return}const b=e.target.closest('[data-g]');if(!b)return;hush();GSEL.i=+b.dataset.g;enterRoom(IN.room)});
 
 }
 </script>
