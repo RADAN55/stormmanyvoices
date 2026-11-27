@@ -9,7 +9,7 @@ An interactive 3D school campus from **EL Publishing**. Each building holds a se
 **Visit:** https://radan55.github.io/stormmanyvoices/
 
 ## Watch and print
-- [30-second fly-through video](video/many-voices-academy-tour.mp4)
+- [41-second fly-through video](video/many-voices-academy-tour.mp4)
 - [Printable campus map poster (11×17, black and white)](many-voices-academy-campus-map.pdf)
 
 ## How to use it
