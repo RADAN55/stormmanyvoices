@@ -4,7 +4,7 @@
 
 *Every teacher is a language teacher.*
 
-An interactive 3D school campus from **EL Publishing**. Each building holds a set of free resources for English learners and the teachers who serve them. There are 20 rooms and more than 200 resources in all. The Library holds the PD Library, the ELPT Practice Center holds the ELPA21 sets, the Faculty Lounge holds Monday Moves, and so on.
+An interactive 3D school campus from **EL Publishing**. Each building holds a set of free resources for English learners and the teachers who serve them. There are 22 rooms and more than 230 resources in all. The Library holds the PD Library, the ELPT Practice Center holds the ELPA21 sets, the Faculty Lounge holds Monday Moves, and so on.
 
 **Visit:** https://radan55.github.io/stormmanyvoices/
 
@@ -21,6 +21,11 @@ An interactive 3D school campus from **EL Publishing**. Each building holds a se
 - **Guided paths** walk you through only the rooms for your role.
 - **Scavenger hunt:** find the ten hidden Storm Stars to earn a Storm Explorer certificate.
 - **Day/night, seasons and Español** buttons change the campus.
+- **Talking guide** reads each room aloud in English or Spanish (synthesized voice).
+- **Room of the Week** rotates every Monday.
+- **PD Day mode** (More → PD Day): a 30-minute faculty session with a projector timer and participation certificates.
+- **Student link:** https://radan55.github.io/stormmanyvoices/#students opens straight into the Student Commons.
+- **Guestbook:** visitors sign at https://form.jotform.com/263298146998074. Entries that give permission are shown from `guestbook.json`.
 
 Every resource opens on the [everyteacher hub](https://radan55.github.io/everyteacher/) or on its own Storm site.
 
