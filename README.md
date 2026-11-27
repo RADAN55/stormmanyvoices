@@ -4,7 +4,7 @@
 
 *Every teacher is a language teacher.*
 
-An interactive 3D school campus from **EL Publishing**. Each building holds a set of free resources for English learners and the teachers who serve them. There are 23 rooms and more than 240 resources in all, including an ELPA21 Lecture Hall where teachers lecture on the ELP Standards and every grades 9–12 task type. The Library holds the PD Library, the ELPT Practice Center holds the ELPA21 sets, the Faculty Lounge holds Monday Moves, and so on.
+An interactive 3D school campus from **EL Publishing**. Each building holds a set of free resources for English learners and the teachers who serve them. There are 24 rooms and more than 260 resources in all, including a Research Center with an Evidence Wall of free research sources, and an ELPA21 Lecture Hall where teachers lecture on the ELP Standards and every grades 9–12 task type. The Library holds the PD Library, the ELPT Practice Center holds the ELPA21 sets, the Faculty Lounge holds Monday Moves, and so on.
 
 **Visit:** https://radan55.github.io/stormmanyvoices/
 

@@ -208,6 +208,15 @@ body.lec-on #guidecap{top:auto;bottom:210px}
 <script>
 /* © 2026 Richard A. Daniel, M.Ed. · EL Publishing · All rights reserved */
 {
+/* Research to Monday: one finding + one move each week (rotates with Monday Moves) */
+const R2M=[
+ {en:['Words need many meetings','Students learn academic words best when they meet them several days in a row, in different activities.','Pick five words from Monday’s text and use each one every day this week.'],es:['Las palabras necesitan muchos encuentros','Los estudiantes aprenden mejor las palabras académicas cuando las ven varios días seguidos, en distintas actividades.','Elige cinco palabras del texto del lunes y úsalas todos los días esta semana.']},
+ {en:['Talk is a content skill','Oral and written English belong inside content lessons, not only in EL class.','Add one structured partner talk with a sentence frame to every lesson.'],es:['Hablar es una habilidad de contenido','El inglés oral y escrito pertenece a las clases de contenido, no solo a la clase de EL.','Agrega una conversación en parejas con marco de oración en cada clase.']},
+ {en:['Writing grows with routine','Regular, structured writing builds written language.','Ten minutes of framed writing, three days a week.'],es:['La escritura crece con la rutina','Escribir con regularidad y estructura desarrolla el lenguaje escrito.','Diez minutos de escritura guiada, tres días por semana.']},
+ {en:['Small groups, big gains','Targeted small-group help supports students who struggle in literacy and English.','Pull a group of three for 15 minutes on one skill.'],es:['Grupos pequeños, grandes logros','La ayuda en grupos pequeños apoya a quienes tienen dificultad en lectura e inglés.','Reúne a tres estudiantes 15 minutos para trabajar una habilidad.']},
+ {en:['Choice drives engagement','Choice and relevance raise motivation for reading and writing.','Offer two texts on the same standard and let students choose.'],es:['La elección impulsa el interés','Elegir y conectar con la vida real aumenta la motivación para leer y escribir.','Ofrece dos textos del mismo estándar y deja que elijan.']},
+ {en:['Show the strategy, then hand it over','Model a writing strategy, let students practice it, then reflect.','Think aloud while you write one paragraph in front of the class.'],es:['Muestra la estrategia y luego entrégala','Modela una estrategia de escritura, deja que practiquen y luego reflexionen.','Piensa en voz alta mientras escribes un párrafo frente a la clase.']},
+ {en:['Read like a writer','Reading and writing taught together sharpen both.','Use a mentor sentence from the reading as Friday’s writing model.'],es:['Lee como escritor','Enseñar lectura y escritura juntas fortalece ambas.','Usa una oración modelo de la lectura como ejemplo de escritura del viernes.']}];
 const PORTRAIT='portrait.jpg';
 const GUESTBOOK='https://form.jotform.com/263298146998074';
 const H='https://radan55.github.io/everyteacher/',S='https://radan55.github.io/';
@@ -483,7 +492,26 @@ const ROOMS=[
 ['ELPA21 Task Practice · Teacher','PDF',H+'elpa21-practice-teacher.pdf'],
 ['ELPT Practice Center series','All practice on one shelf',H+'series-elpt-practice.html'],
 ['My English Can-Do Checklist','Student voice, English and Spanish',H+'can-do-checklist.html'],
-['The English Test, Explained for Families','Send it home',H+'elpt-family-guide.html']]}
+['The English Test, Explained for Families','Send it home',H+'elpt-family-guide.html']]},
+{id:'research',n:'Research Center',tag:'The Evidence Wall — what research says works for English learners',c:'#2E6F73',x:8.5,z:19,w:6,d:6,h:3.6,p:'magnifier',items:[
+['Teach academic vocabulary intensively','Teach a set of academic words in depth across several days, with varied activities · WWC practice guide (Baker et al., 2014)','https://ies.ed.gov/ncee/wwc/practiceguide/19'],
+['Weave English into content teaching','Integrate oral and written English instruction into content-area lessons · WWC (Baker et al., 2014)','https://ies.ed.gov/ncee/wwc/practiceguide/19'],
+['Write often, with structure','Give regular, structured opportunities to develop written language · WWC (Baker et al., 2014)','https://ies.ed.gov/ncee/wwc/practiceguide/19'],
+['Small groups for students who struggle','Small-group intervention in literacy and English development · WWC (Baker et al., 2014)','https://ies.ed.gov/ncee/wwc/practiceguide/19'],
+['Explicit vocabulary in every subject','Adolescent readers grow with explicit vocabulary teaching · WWC Improving Adolescent Literacy (Kamil et al., 2008)','https://ies.ed.gov/ncee/wwc/practiceguide/8'],
+['Motivation and engagement','Choice and relevance raise engagement in literacy learning · WWC (Kamil et al., 2008)','https://ies.ed.gov/ncee/wwc/practiceguide/8'],
+['Model · Practice · Reflect','Explicitly teach writing strategies with a Model-Practice-Reflect cycle · WWC Secondary Writing (Graham et al., 2016)','https://ies.ed.gov/ncee/wwc/practiceguide/22'],
+['Read and write together','Integrate writing and reading to teach key writing features · WWC (Graham et al., 2016)','https://ies.ed.gov/ncee/wwc/practiceguide/22'],
+['Promising Futures','The National Academies consensus report on learning English, birth through high school (2017) · free to read','https://www.nationalacademies.org/read/24677'],
+['Newcomer Toolkit','U.S. Department of Education: 5 chapters of tools for newcomers and families','https://ncela.ed.gov/educator-support/toolkits/newcomer-toolkit'],
+['English Learner Tool Kit','U.S. Department of Education: 10 chapters on serving ELs and meeting legal obligations','https://ncela.ed.gov/educator-support/toolkits/english-learner-toolkit'],
+['Every Door Open','Richard’s field guide: research-backed moves for English, math, science and social studies',S+'stormelresearch/'],
+['Every Door Open on the hub','The guide and its PDF',H+'every-door-open.html'],
+['Improving Adolescent Literacy','The WWC guide in plain English',H+'adolescent-literacy-brochure.html'],
+['Field Notes','What’s new in teaching English learners',H+'field-notes.html'],
+['Today in EL','Fresh research and news every morning',H+'today-in-el.html'],
+['The EL PD Bookshelf','142 professional resources, K–12',H+'el-pd-bookshelf.html'],
+['EL Outcomes Dashboard','Your own data, read like a researcher',H+'el-outcomes.html']]}
 ];
 
 
@@ -516,6 +544,7 @@ yard:{n:'Patio Many Voices',tag:'Banderas, fuente y herencia',s:['Biografías','
 students:{n:'Centro Estudiantil',tag:'El ala de estudiantes — práctica, juegos y a tu propio ritmo',s:['Cinco idiomas, funciona sin internet','Toca para escuchar, imprime como tarjetas','Práctica ELPA21 que haces solo, en seis idiomas','Apunta la cámara, aprende la palabra','Palabras con imágenes','Escucha, graba, inténtalo otra vez','Escribe con el Sr. Castillo','Ejercicios de gramática con la entrenadora Marisol','51 preguntas de práctica','Cinco series de lectura como el ELPA21','Grábate y revisa tu respuesta','Lo que puedo hacer en inglés','Créditos, exámenes y un plan de cuatro años','Storm Readers + Phonics Coach','El centro de lectura','La revista de los estudiantes','Palabras parecidas en español e inglés','Reto de lectura ELPA21','Tanda de penales']},
 creator:{n:'Oficina del Creador',tag:'Conoce al maestro que construyó Many Voices Academy',s:['Especialista ENL/EL en Laurel, Mississippi · más de 31 años en Mississippi, Alabama y Georgia','Un estudio de recursos gratuito: sin cuenta, sin licencia','Richard A. Daniel','“De su puño y letra”','Todos los recursos en un solo catálogo','La página de videos','Para escuchar camino a la escuela','Pide lo que tus estudiantes necesitan','Cuéntanos dónde enseñas','richard.spanishteacher@gmail.com']},
 lecture:{n:'Auditorio de Clases ELPA21',tag:'Clases diarias sobre los Estándares ELP y cada tipo de tarea del ELPA21',s:['Edición especial de 24 páginas para maestros','Todo para el maestro en un estante','Cada tipo de pregunta, explicado','Decodificador de niveles ELPA21','Cinco series de lectura de secundaria','Siete tipos de tareas auditivas','Cinco tipos de tareas de escritura','Cuatro tareas orales con grabación','PDF','Toda la práctica en un estante','La voz del estudiante, en inglés y español','Envíala a casa']},
+research:{n:'Centro de Investigación',tag:'El Muro de la Evidencia — lo que la investigación dice que funciona con estudiantes de inglés',s:['Enseñar un grupo de palabras académicas a fondo durante varios días, con actividades variadas · Guía WWC (Baker et al., 2014)','Integrar el inglés oral y escrito en las clases de contenido · WWC (Baker et al., 2014)','Dar oportunidades regulares y estructuradas para desarrollar el lenguaje escrito · WWC (Baker et al., 2014)','Intervención en grupos pequeños en lectura y desarrollo del inglés · WWC (Baker et al., 2014)','Los lectores adolescentes crecen con la enseñanza explícita de vocabulario · WWC (Kamil et al., 2008)','Elegir y conectar con la vida real aumenta el interés en la lectura · WWC (Kamil et al., 2008)','Enseñar estrategias de escritura con el ciclo Modelar-Practicar-Reflexionar · WWC (Graham et al., 2016)','Integrar escritura y lectura para enseñar rasgos clave de la escritura · WWC (Graham et al., 2016)','Informe de consenso de las Academias Nacionales sobre aprender inglés, desde el nacimiento hasta la secundaria (2017) · gratis','Departamento de Educación de EE. UU.: 5 capítulos de herramientas para recién llegados y familias','Departamento de Educación de EE. UU.: 10 capítulos sobre cómo servir a estudiantes EL y cumplir la ley','La guía de campo de Richard: estrategias basadas en la investigación para inglés, matemáticas, ciencias y estudios sociales','La guía y su PDF','La guía WWC en lenguaje sencillo','Lo nuevo en la enseñanza de estudiantes de inglés','Investigación y noticias nuevas cada mañana','142 recursos profesionales, K–12','Tus propios datos, leídos como investigador']},
 tech:{n:'Centro Tecnológico',tag:'La sala de máquinas que lo mantiene todo funcionando',s:['La aplicación instalable “EL Hub”','Búsqueda diaria de artículos a las 4:40 a. m.','Se agrega cada martes','Los sábados, en la página Watch','Portafolio y barra de Hoy','Funcionan tras bastidores — los resultados llegan a Lo Nuevo']}
 };
 const UI={
@@ -703,7 +732,7 @@ const TOWER=new THREE.Group();{const T=TOWER;T.position.set(0,0,2.6);scene.add(T
 const leafA=M('#4f7f3a'),leafB=M('#62924a'),bark=M('#6b4f35'),pineM=M('#3d6337');
 const tree=(x,z,s=1)=>{cyl(.16*s,.26*s,1.6*s,bark,x,.8*s,z);[[0,2.1,0,1.15],[.55,2.6,.2,.85],[-.5,2.5,-.25,.9],[.1,3.1,-.1,.75]].forEach(([a,b,c,r],k)=>ball(r*s,k%2?leafB:leafA,x+a*s,b*s,z+c*s))};
 const pine=(x,z,s=1)=>{cyl(.12*s,.18*s,1*s,bark,x,.5*s,z);[[1.4,1.6,1.4],[1.1,1.4,2.4],[.75,1.2,3.3]].forEach(([r,h,y])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r*s,h*s,9),pineM);c.position.set(x,y*s,z);c.castShadow=true;scene.add(c)})};
-[[-36,-8],[-36,10],[36,-10],[36,9],[-34,-28],[-2,-28.5],[26,-28.5],[-34,24],[36,23],[-8,22.5],[8,22.5],[-37,0],[37,0],[12,-28.5]].forEach(([x,z],i)=>tree(x,z,.85+(i%3)*.15));
+[[-36,-8],[-36,10],[36,-10],[36,9],[-34,-28],[-2,-28.5],[26,-28.5],[-34,24],[36,23],[-8,22.5],[-37,0],[37,0],[12,-28.5]].forEach(([x,z],i)=>tree(x,z,.85+(i%3)*.15));
 [[-40,-20],[-42,-6],[-41,14],[40,-22],[42,-4],[41,13],[-20,-31],[20,-31],[-38,30],[40,30],[-26,35],[26,35]].forEach(([x,z],i)=>pine(x,z,1+(i%3)*.2));
 const SH=[];[[10.6,-18.5,18.5],[-10.6,-18.5,18.5]].forEach(([z,a,b])=>{for(let x=a;x<=b;x+=.85){if(Math.abs(x+3)<1.6&&z>0)continue;if(Math.abs(x+9)<1.4||Math.abs(x-9)<1.4||Math.abs(x+15)<1.4||Math.abs(x-15)<1.4||Math.abs(x-3)<1.8)continue;put(SH,x,.35,z,rnd(.5,.7),rnd(.45,.6),rnd(.5,.7),0)}});
 {const im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),M('#3f6b32'),SH.length);SH.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=im.receiveShadow=true;scene.add(im)}
@@ -813,6 +842,7 @@ function prop(t,c,par,y){
   bubble:()=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.75,20,14),M('#FBF7EC'));b.scale.set(1.3,.85,.45);b.position.y=1.2;G.add(b);const tl=new THREE.Mesh(new THREE.ConeGeometry(.22,.5,10),M('#FBF7EC'));tl.position.set(-.45,.55,0);tl.rotation.z=.6;G.add(tl);[-.4,0,.4].forEach(x=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),M('#E07B39'));d.position.set(x,1.2,.32);G.add(d)})},
   quote:()=>{[-1,1].forEach(s=>{const g2=new THREE.Group();g2.position.set(s*.45,1.1,0);g2.rotation.z=s>0?Math.PI:0;G.add(g2);const d=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),M(gold,{metalness:.8,roughness:.25}));d.position.y=.2;g2.add(d);const t2=new THREE.Mesh(new THREE.ConeGeometry(.16,.5,12),M(gold,{metalness:.8,roughness:.25}));t2.position.set(-.12,-.15,0);t2.rotation.z=-2.6;g2.add(t2)})},
   cap:()=>{box(1.5,.08,1.5,navy,0,1.15,0,G).rotation.y=Math.PI/4;cyl(.45,.5,.4,navy,0,.92,0,G,16);cyl(.03,.03,.5,gold,.55,.9,0,G,6);ball(.08,gold,.55,.62,0,G)},
+  magnifier:()=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.45,.08,10,28),M(gold,{metalness:.8,roughness:.25}));r.position.y=1.25;G.add(r);const gl=new THREE.Mesh(new THREE.CircleGeometry(.42,24),M('#bfe0f0',{transparent:true,opacity:.5,side:THREE.DoubleSide}));gl.position.y=1.25;G.add(gl);const h=cyl(.06,.07,.6,navy,.42,.62,0,G,8);h.rotation.z=.75},
   tree:()=>{},
   server:()=>{for(let i=0;i<3;i++){box(1.2,.45,.8,'#2b2f45',0,.3+i*.5,0,G);box(.12,.08,.02,'#5cf08a',.4,.3+i*.5,.41,G)}}
   }[t]||(()=>{}))();
@@ -820,7 +850,7 @@ function prop(t,c,par,y){
 }
 
 /* build rooms — realistic facades */
-const STYLE={lecture:'stone',students:'brick',creator:'stone',office:'tan',counsel:'brick',family:'brick',fame:'stone',district:'tan',lounge:'brick',studio:'brick',reading:'brick',writing:'brick',lang:'brick',test:'tan',work:'brick',library:'stone',aud:'tan',gym:'tan',cafe:'brick',sci:'brick',elem:'brick',tech:'panel'};
+const STYLE={research:'stone',lecture:'stone',students:'brick',creator:'stone',office:'tan',counsel:'brick',family:'brick',fame:'stone',district:'tan',lounge:'brick',studio:'brick',reading:'brick',writing:'brick',lang:'brick',test:'tan',work:'brick',library:'stone',aud:'tan',gym:'tan',cafe:'brick',sci:'brick',elem:'brick',tech:'panel'};
 const FR={'+z':0,'-z':Math.PI,'+x':Math.PI/2,'-x':-Math.PI/2};
 function facesFor(r){if(r.id==='library')return{f:['-x','+x','+z','-z'],ent:'+z'};if(r.id==='aud')return{f:['+x','+z'],ent:'+z'};
   if(r.z>12)return{f:['+z','-z','+x','-x'],ent:'-z'};if(r.z<-12)return{f:['-z','+z','+x','-x'],ent:'+z'};
@@ -852,7 +882,7 @@ function building(r,i,G){
    const cw=2.6,cd=1.4,cv=box(alongX?cw:cd,.14,alongX?cd:cw,M(r.c,{roughness:.45,metalness:.3}),0,2.25,0,G);
    const lp=alongX?[0,sg*(half+cd/2)]:[sg*(half+cd/2),0];cv.position.set(lp[0],2.25,lp[1]);
    [-1,1].forEach(s=>{const q=alongX?[s*(cw/2-.12),sg*(half+cd-.12)]:[sg*(half+cd-.12),s*(cw/2-.12)];cyl(.05,.05,2.2,frameDark,q[0],1.12,q[1],G,8)});
-   if(r.id==='fame'||r.id==='library'||r.id==='lecture'){for(let k=-2;k<=2;k++){if(!k)continue;const q=alongX?[k*.9,sg*(half+.5)]:[sg*(half+.5),k*.9];cyl(.16,.18,h-.4,texMat(stoneTex,.5,1),q[0],.3+(h-.4)/2,q[1],G,14)}
+   if(r.id==='fame'||r.id==='library'||r.id==='lecture'||r.id==='research'){for(let k=-2;k<=2;k++){if(!k)continue;const q=alongX?[k*.9,sg*(half+.5)]:[sg*(half+.5),k*.9];cyl(.16,.18,h-.4,texMat(stoneTex,.5,1),q[0],.3+(h-.4)/2,q[1],G,14)}
      const tri=new THREE.Shape();tri.moveTo(-2.3,0);tri.lineTo(2.3,0);tri.lineTo(0,.85);tri.lineTo(-2.3,0);
      const pd=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:.7,bevelEnabled:false}),copeM);pd.castShadow=true;
      const beam=box(alongX?4.7:.8,.32,alongX?.8:4.7,copeM,alongX?0:sg*(half+.5),h+.06,alongX?sg*(half+.5):0,G);
@@ -1058,7 +1088,7 @@ try{fetch('guestbook.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=
 /* ===================== INSIDE THE ROOMS ===================== */
 const IN={scene:null,active:false,room:-1,picks:[],texs:[],anim:[],lec:null,th:0,ph:1.38,rad:3.6,gth:0,gph:1.38,grad:3.6,t:new THREE.Vector3(0,1.7,0)};
 const IW=14,ID=10,IH=4.4;
-const KIND={lecture:'lecture',students:'commons',creator:'creator',office:'office',counsel:'counsel',family:'family',fame:'fame',district:'board',lounge:'lounge',studio:'studio',reading:'reading',writing:'tables',lang:'booths',test:'test',work:'work',library:'library',aud:'aud',gym:'gym',cafe:'cafe',sci:'lab',elem:'elem',tech:'tech'};
+const KIND={research:'research',lecture:'lecture',students:'commons',creator:'creator',office:'office',counsel:'counsel',family:'family',fame:'fame',district:'board',lounge:'lounge',studio:'studio',reading:'reading',writing:'tables',lang:'booths',test:'test',work:'work',library:'library',aud:'aud',gym:'gym',cafe:'cafe',sci:'lab',elem:'elem',tech:'tech'};
 const woodT=canvasTex(256,256,(x,w,h)=>{for(let r=0;r<8;r++){for(let k=-1;k<3;k++){x.fillStyle=`hsl(30,${rnd(35,45)}%,${rnd(46,56)}%)`;x.fillRect(k*128+(r%2)*64,r*32,128,32);x.strokeStyle='rgba(60,35,15,.35)';x.strokeRect(k*128+(r%2)*64+.5,r*32+.5,128,32)}}noise(x,w,h,2500,.05)});
 const tileT=canvasTex(256,256,(x,w,h)=>{for(let r=0;r<4;r++)for(let k=0;k<4;k++){x.fillStyle=(r+k)%2?'#e9e4d8':'#d8d2c4';x.fillRect(k*64,r*64,64,64)}x.strokeStyle='rgba(0,0,0,.12)';for(let i=0;i<=256;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.moveTo(0,i);x.lineTo(w,i);x.stroke()}});
 const carpetT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#2b3566';x.fillRect(0,0,w,h);noise(x,w,h,3000,.08);x.fillStyle='rgba(201,162,39,.25)';for(let i=0;i<w;i+=32)for(let j=0;j<h;j+=32)x.fillRect(i+14,j+14,4,4)});
@@ -1069,6 +1099,9 @@ function posterTex(r,it,k,style){const [name,,href]=it;const sub=RS(r,k);const n
     if(style==='book'){const hue=(name.length*37+k*53)%360;x.fillStyle=`hsl(${hue},45%,30%)`;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,0,16,h);x.strokeStyle='#C9A227';x.lineWidth=4;x.strokeRect(26,18,w-44,h-36);
       x.fillStyle='#fbf7ec';x.font='800 32px Fraunces, Georgia, serif';wrap(x,name,230,38,92,5,40);x.fillStyle='#e9dcae';x.font='600 19px "Source Sans 3", sans-serif';wrap(x,sub,230,24,h-110,3,40);x.fillStyle='#C9A227';x.font='700 16px "Source Sans 3", sans-serif';x.fillText('EL PUBLISHING',40,h-34)}
     else if(style==='plaque'){x.fillStyle='#2a1d10';x.fillRect(0,0,w,h);const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f3d77a');g.addColorStop(.5,'#c9a227');g.addColorStop(1,'#8a6d10');x.fillStyle=g;x.fillRect(22,22,w-44,h-44);x.fillStyle='#2a1d10';x.textAlign='center';x.font='800 30px Fraunces, Georgia, serif';wrap(x,name,220,36,110,5,w/2);x.font='600 19px "Source Sans 3", sans-serif';wrap(x,sub,220,24,h-120,4,w/2)}
+    else if(style==='evidence'){x.fillStyle='#fffdf7';x.fillRect(0,0,w,h);x.fillStyle='#2E6F73';x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='800 18px "Source Sans 3", sans-serif';x.fillText(k<11?(LANG.v==='es'?'MURO DE LA EVIDENCIA':'THE EVIDENCE WALL'):(LANG.v==='es'?'CENTRO DE INVESTIGACIÓN':'RESEARCH CENTER'),20,44);
+      x.fillStyle='#1E2761';x.font='800 30px Fraunces, Georgia, serif';const y=wrap(x,name,256,35,118,4,20);x.fillStyle='#4a5070';x.font='500 18px "Source Sans 3", sans-serif';wrap(x,sub,260,23,Math.min(y+34,h-150),6,20);
+      x.fillStyle='#2E6F73';x.fillRect(20,h-44,w-40,3);x.font='700 17px "Source Sans 3", sans-serif';x.fillText(k<11?(LANG.v==='es'?'Lee la investigación':'Read the research'):(LANG.v==='es'?'Toca para abrir':'Tap to open'),20,h-16)}
     else{x.fillStyle='#fffdf7';x.fillRect(0,0,w,h);x.fillStyle=r.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 18px "Source Sans 3", sans-serif';x.fillText(RN(r).toUpperCase().slice(0,26),20,44);
       x.fillStyle='#1E2761';x.font='800 31px Fraunces, Georgia, serif';const y=wrap(x,name,256,36,120,5,20);x.fillStyle='#5b6283';x.font='500 20px "Source Sans 3", sans-serif';wrap(x,sub,256,25,Math.min(y+40,h-110),4,20);
       x.fillStyle='#C9A227';x.fillRect(20,h-44,w-40,3);x.fillStyle='#8a6d10';x.font='700 17px "Source Sans 3", sans-serif';x.fillText(LANG.v==='es'?'Toca para abrir':'Tap to open',20,h-16)}
@@ -1118,6 +1151,10 @@ function furnish(P,kind,r){
     [[-3,-1.4],[3,-1.4]].forEach(([x,z])=>{table(P,x,z,2.2,1,'#c9a47a');[-.6,.6].forEach(a=>{laptop(P,x+a,z-.1);chair(P,x+a,z+.7,Math.PI,'#E07B39')})});isign(P,'Student Commons','#E07B39',0,3.4,-ID/2+.08,0,3);break;
   case 'creator':fb(2.6,.08,1.2,'#3a2414',0,.78,-.6,P);fb(2.5,.74,.08,'#3a2414',0,.39,-1.15,P);[-1.2,1.2].forEach(a=>fb(.08,.74,1.1,'#3a2414',a,.39,-.6,P));chair(P,0,-1.5,0,'#1E2761');chair(P,-.6,.5,Math.PI,'#B8901C');chair(P,.6,.5,Math.PI,'#B8901C');laptop(P,.5,-.7,Math.PI);
     isign(P,'EL Publishing','#1E2761',-.6,.92,-.4,0,.8);rug(P,0,0,5,3.4,'#1E2761');plant(P,-5.6,-3.6);plant(P,5.6,-3.6);plant(P,-6.2,3.6);break;
+  case 'research':for(const x of[-4,-1.3,1.3,4])for(const z of[-.6,1.9]){fb(1.2,.05,.7,'#c9a47a',x,.76,z,P);fb(.05,.5,.7,'#8a6a4a',x-.6,1.03,z,P);fb(.05,.5,.7,'#8a6a4a',x+.6,1.03,z,P);fb(1.2,.5,.05,'#8a6a4a',x,1.03,z-.35,P);[1,1,-1,-1].forEach((_,q)=>fb(.04,.76,.04,'#555',x+(q%2?.55:-.55),.38,z+(q<2?.3:-.3),P));laptop(P,x,z-.05);chair(P,x,z+.55,Math.PI,'#2E6F73')}
+    fb(2.6,1,.8,'#3a2414',-4.6,.5,3.6,P);fb(2.7,.06,.9,'#2a1a0e',-4.6,1.02,3.6,P);laptop(P,-4.2,3.5,Math.PI);
+    {const lp=player('#2E6F73','#2b3550',91);lp.P.parent&&lp.P.parent.remove(lp.P);lp.P.scale.setScalar(1.4);lp.P.position.set(-4.6,0,4.3);lp.P.rotation.y=Math.PI;P.add(lp.P);IN.anim.push((dt,t)=>{lp.P.rotation.y=Math.PI+Math.sin(t*.5)*.4;lp.arms[1].rotation.x=-.6+Math.sin(t*1.7)*.25})}
+    {const gb=new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),M('#5B8DB8',{roughness:.5}));gb.position.set(4.6,1.35,3.6);P.add(gb);fc(.05,.18,.55,'#8a6a4a',4.6,.88,3.6,P);table(P,4.6,3.6,1,1,'#3a2414',.62);IN.anim.push((dt,t)=>gb.rotation.y=t*.4)}break;
   default:for(let r2=0;r2<2;r2++)for(let c2=-1;c2<=1;c2++){table(P,c2*3,-1+r2*2.6,1.8,1);chair(P,c2*3-.45,-.3+r2*2.6,Math.PI);chair(P,c2*3+.45,-.3+r2*2.6,Math.PI)}}}
 function buildInterior(i){
   const r=ROOMS[i],kind=KIND[r.id]||'tables';const S=new THREE.Scene();S.background=new THREE.Color(lin('#20263f'));
@@ -1135,15 +1172,20 @@ function buildInterior(i){
   if(kind!=='lecture')furnish(S,kind,r);
   if(kind==='lecture')buildLecture(S,r);
   /* posters: back wall, then the side walls, two rows */
-  const style=kind==='library'?'book':kind==='fame'?'plaque':'poster';
-  const slots=[];const rows=[2.95,1.6];
+  const style=kind==='library'?'book':kind==='fame'?'plaque':kind==='research'?'evidence':'poster';
+  const slots=[];const rows=[3.05,1.45];
   rows.forEach(y=>{for(let k=0;k<8;k++)slots.push([-5.25+k*1.5,y,-ID/2+.06,0]);for(let k=0;k<6;k++)slots.push([-IW/2+.06,y,-3.75+k*1.5,Math.PI/2]);for(let k=0;k<6;k++)slots.push([IW/2-.06,y,-3.75+k*1.5,-Math.PI/2])});
-  if(kind==='lecture'){for(let k=slots.length-1;k>=0;k--)if(slots[k][3]===0||slots[k][1]<2)slots.splice(k,1)}
+  if(kind==='lecture'){for(let k=slots.length-1;k>=0;k--)if(slots[k][3]===0||slots[k][1]<2.5)slots.splice(k,1)}
+  if(kind==='research'){for(let k=slots.length-1;k>=0;k--)if(slots[k][3]===0&&Math.abs(slots[k][0])<2.4)slots.splice(k,1);
+    const R=R2M[(MOVE_W-1)%R2M.length][LANG.v];const bt=canvasTex(512,600,(x,w,h)=>{x.fillStyle='#2b4a3a';x.fillRect(0,0,w,h);x.fillStyle='#C9A227';x.font='800 30px "Source Sans 3", sans-serif';x.fillText(LANG.v==='es'?'DE LA INVESTIGACIÓN AL LUNES':'RESEARCH TO MONDAY',28,56);
+      x.fillStyle='#e9dcae';x.font='600 22px "Source Sans 3", sans-serif';x.fillText((LANG.v==='es'?'Semana ':'Week ')+MOVE_W,28,90);x.fillStyle='#fff';x.font='800 38px Fraunces, Georgia, serif';let y=wrap(x,R[0],450,44,150,3,28);
+      x.font='500 24px "Source Sans 3", sans-serif';x.fillStyle='#dfe9e3';y=wrap(x,R[1],455,31,y+46,5,28);x.fillStyle='#C9A227';x.font='800 22px "Source Sans 3", sans-serif';x.fillText(LANG.v==='es'?'PRUÉBALO EL LUNES':'TRY IT MONDAY',28,y+52);x.fillStyle='#fff';x.font='600 24px "Source Sans 3", sans-serif';wrap(x,R[2],455,31,y+88,4,28)});IN.texs.push(bt);
+    fb(3.3,3.4,.1,'#6b4a2e',0,2.4,-ID/2+.06,S);const bm=new THREE.Mesh(new THREE.PlaneGeometry(3,3.1),new THREE.MeshStandardMaterial({map:bt,roughness:.9}));bm.position.set(0,2.4,-ID/2+.12);S.add(bm)}
   if(kind==='creator'){for(let k=slots.length-1;k>=0;k--)if(slots[k][3]===0&&Math.abs(slots[k][0])<2.4)slots.splice(k,1);
     const fr=fb(2.1,2.6,.08,'#C9A227',0,2.35,-ID/2+.06,S);const pt=new THREE.TextureLoader().load(PORTRAIT,t=>{t.encoding=THREE.sRGBEncoding;t.needsUpdate=true});IN.texs.push(pt);
     const pm=new THREE.Mesh(new THREE.PlaneGeometry(1.84,2.3),new THREE.MeshStandardMaterial({map:pt,roughness:.7}));pm.position.set(0,2.35,-ID/2+.11);S.add(pm);
     isign(S,'Richard A. Daniel, M.Ed.','#1E2761',0,.88,-ID/2+.1,0,2.1)}
-  if(kind==='aud'||kind==='gym'||kind==='library'||kind==='fame'){for(let k=slots.length-1;k>=0;k--)if(slots[k][1]<2)slots.splice(k,1)}
+  if(kind==='aud'||kind==='gym'||kind==='library'||kind==='fame'){for(let k=slots.length-1;k>=0;k--)if(slots[k][1]<2.5)slots.splice(k,1)}
   IN.picks=[];
   r.items.forEach((it,k)=>{const sl=slots[k];if(!sl)return;const t=posterTex(r,it,k,style);IN.texs.push(t);
     const G=new THREE.Group();G.position.set(sl[0],sl[1],sl[2]);G.rotation.y=sl[3];S.add(G);
@@ -1234,7 +1276,8 @@ function drawSheet(){if(cur<0)return;const r=ROOMS[cur];
   $('shNum').textContent=r.num;$('shNum').style.background=r.c;$('shName').textContent=RN(r);
   $('shTag').textContent=RT(r)+' · '+r.items.length+' '+T('res')+(r.newCount?' · ★ '+r.newCount+' '+T('isnew'):'');
   const bio=r.id==='creator'?`<div class="bio"><img src="${PORTRAIT}" alt="Richard A. Daniel"><div><p><b>Richard A. Daniel, M.Ed.</b></p><p>${LANG.v==='es'?'Especialista ENL/EL en Laurel, Mississippi. Más de 31 años enseñando en Mississippi, Alabama y Georgia. Bilingüe en inglés y español. Candidato a la certificación National Board en inglés como nuevo idioma. Presentador en AMTESOL 2027. Creador de EL Publishing, del sitio everyteacher y de Many Voices Academy.':'ENL/EL Specialist in Laurel, Mississippi. 31+ years teaching in Mississippi, Alabama and Georgia. Bilingual in English and Spanish. National Board candidate in English as a New Language. AMTESOL 2027 presenter. Creator of EL Publishing, the everyteacher hub and Many Voices Academy.'}</p></div></div>`:'';
-  $('shBody').innerHTML=bio+'<ul>'+r.items.map(([a,b,h,k],i)=>`<li><div class="dot" style="background:${r.c}"></div><div><b><a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}</a></b><span>${esc(RS(r,i))}${isNew(h)?' <em class="tag" style="background:#C9A227;color:#1E2761">★ '+T('isnew')+'</em>':''}${k==='r'?' <em class="tag">'+T('related')+'</em>':''}</span></div></li>`).join('')+'</ul>';
+  const r2=r.id==='research'?(()=>{const R=R2M[(MOVE_W-1)%R2M.length][LANG.v];return `<div class="bio" style="display:block"><p style="color:#2E6F73;font-weight:800;margin:0 0 4px">${LANG.v==='es'?'De la investigación al lunes · Semana ':'Research to Monday · Week '}${MOVE_W}</p><p><b>${esc(R[0])}.</b> ${esc(R[1])}</p><p><b>${LANG.v==='es'?'Pruébalo el lunes:':'Try it Monday:'}</b> ${esc(R[2])}</p></div>`})():'';
+  $('shBody').innerHTML=bio+r2+'<ul>'+r.items.map(([a,b,h,k],i)=>`<li><div class="dot" style="background:${r.c}"></div><div><b><a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}</a></b><span>${esc(RS(r,i))}${isNew(h)?' <em class="tag" style="background:#C9A227;color:#1E2761">★ '+T('isnew')+'</em>':''}${k==='r'?' <em class="tag">'+T('related')+'</em>':''}</span></div></li>`).join('')+'</ul>';
   const ib=$('inBtn');ib.style.display=r.id==='yard'?'none':'';ib.textContent=IN.active?T('outside'):T('inside');}
 function syncSheet(){drawSheet();$('sheet').classList.toggle('mini',IN.active);resize();if(IN.active)$('shTag').textContent=T('tapIn')}
 function openRoom(i,fly=true){
