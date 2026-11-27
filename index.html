@@ -133,6 +133,10 @@ body.film header,body.film #dock,body.film #hint,body.film #sheet,body.film .cre
 .agenda{list-style:none;padding:0;margin:8px 0}.agenda li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.agenda .tm{font-weight:800;color:#8a6d10}
 .bio{display:flex;gap:14px;align-items:flex-start;padding:12px 0 6px;border-bottom:1px solid var(--line)}.bio img{width:96px;height:120px;object-fit:cover;border-radius:10px;border:3px solid #C9A227;flex:none}.bio p{margin:0 0 6px;font-size:15px}
 #pdt{background:#1E2761}#pdt .pdt{color:#fff;text-align:center;width:100%;max-width:900px}#pdStep{font:800 clamp(26px,5vw,52px)/1.1 Fraunces,serif;color:#C9A227}#pdClock{font:800 clamp(90px,22vw,220px)/1 "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;margin:10px 0}#pdNext{font-size:clamp(16px,2.4vw,24px);max-width:760px;margin:0 auto 20px;color:#e9dcae}.pdbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pdfoot{margin-top:24px;font-size:13px;color:#b9bfdc}
+#lecbar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;top:96px;display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(30,39,97,.94);border:1.5px solid #C9A227;border-radius:24px;padding:6px 8px;z-index:4;max-width:96vw;color:#fff}
+body.lec-on #lecbar{display:flex}#lecbar button{min-height:40px;padding:0 12px;font-size:14px}#lecbar select{font:600 14px "Source Sans 3",sans-serif;min-height:40px;border-radius:20px;border:1.5px solid #C9A227;background:#fff;color:#1E2761;padding:0 10px;max-width:min(320px,88vw)}#lecNum{font-weight:700;font-variant-numeric:tabular-nums;padding:0 4px}
+@media(max-width:600px){#lecbar{top:auto;bottom:150px}}
+body.lec-on #guidecap{top:auto;bottom:210px}
 @media(prefers-reduced-motion:reduce){#sheet{transition:none}#guidecap{transition:none}#toast{transition:none}}
 </style>
 </head>
@@ -167,6 +171,7 @@ body.film header,body.film #dock,body.film #hint,body.film #sheet,body.film .cre
 <div id="hint">Drag to spin · pinch or scroll to zoom · tap any building</div>
 <div id="pathbar" aria-live="polite"><span id="pathTxt"></span><button id="pathEnd">End path</button></div>
 <div id="toast" aria-live="polite"></div>
+<div id="lecbar" role="group" aria-label="Lecture controls"><select id="lecSel" aria-label="Choose a lecture"></select><button id="lecPrev" aria-label="Previous slide">◀</button><span id="lecNum">1 / 1</span><button id="lecNext" aria-label="Next slide">▶</button><button id="lecAuto">Pause</button><button class="gold" id="lecTalk">Hear the lecture</button></div>
 <div id="guidecap" aria-live="polite"><span class="av" aria-hidden="true">“”</span><div><b id="gcName">Campus guide</b><p></p><small id="gcNote">Synthesized voice</small></div></div>
 <div class="ov" id="pdt" role="dialog" aria-modal="true"><div class="pdt"><div id="pdStep">Welcome</div><div id="pdClock">5:00</div><div id="pdNext"></div><div class="pdbtns"><button class="gold" id="pdGo">Start</button><button id="pdSkip">Next step →</button><button id="pdX">Close</button></div><p class="pdfoot">Many Voices Academy · PD Day · created by Richard A. Daniel, M.Ed. · EL Publishing</p></div></div>
 
@@ -465,7 +470,20 @@ const ROOMS=[
 ['Every Teacher: the Podcast','Listen on the drive in',H+'podcast.html'],
 ['Request a Resource','Ask for what your students need',H+'request-a-resource.html'],
 ['Sign the guestbook','Tell us where you teach','https://form.jotform.com/263298146998074'],
-['Write to Richard','richard.spanishteacher@gmail.com','mailto:richard.spanishteacher@gmail.com']]}
+['Write to Richard','richard.spanishteacher@gmail.com','mailto:richard.spanishteacher@gmail.com']]},
+{id:'lecture',n:'ELPA21 Lecture Hall',tag:'Daily lectures on the ELP Standards and every ELPA21 task type',c:'#3A5BA0',x:27,z:-19,w:7,d:8,h:4.6,p:'cap',items:[
+['Teaching the ELPT','24-page special issue for teachers',H+'teaching-the-elpt.html'],
+['Teaching the ELPT series','Everything for the teacher on one shelf',H+'series-elpt-teacher.html'],
+['ELPA Question Types guide','Every item type, explained',H+'elpa-question-types-guide.html'],
+['Read Your Roster','ELPA21 level decoder',H+'read-your-roster.html'],
+['Storm Reading Sets','Five high-school reading sets',H+'storm-reading-sets.html'],
+['Storm Listening Sets','Seven listening task types',H+'storm-listening-sets.html'],
+['Storm Writing Sets','Five writing task types',H+'storm-writing-sets.html'],
+['Storm Speaking Sets','Four speaking tasks with recording',H+'storm-speaking-sets.html'],
+['ELPA21 Task Practice · Teacher','PDF',H+'elpa21-practice-teacher.pdf'],
+['ELPT Practice Center series','All practice on one shelf',H+'series-elpt-practice.html'],
+['My English Can-Do Checklist','Student voice, English and Spanish',H+'can-do-checklist.html'],
+['The English Test, Explained for Families','Send it home',H+'elpt-family-guide.html']]}
 ];
 
 
@@ -497,6 +515,7 @@ elem:{n:'Ala Little Storm',tag:'La edición de primaria',s:['','Páginas para K�
 yard:{n:'Patio Many Voices',tag:'Banderas, fuente y herencia',s:['Biografías','Recorrido por costumbres del mundo, 36 páginas','','Tradiciones de muchos hogares','El lema de la fuente']},
 students:{n:'Centro Estudiantil',tag:'El ala de estudiantes — práctica, juegos y a tu propio ritmo',s:['Cinco idiomas, funciona sin internet','Toca para escuchar, imprime como tarjetas','Práctica ELPA21 que haces solo, en seis idiomas','Apunta la cámara, aprende la palabra','Palabras con imágenes','Escucha, graba, inténtalo otra vez','Escribe con el Sr. Castillo','Ejercicios de gramática con la entrenadora Marisol','51 preguntas de práctica','Cinco series de lectura como el ELPA21','Grábate y revisa tu respuesta','Lo que puedo hacer en inglés','Créditos, exámenes y un plan de cuatro años','Storm Readers + Phonics Coach','El centro de lectura','La revista de los estudiantes','Palabras parecidas en español e inglés','Reto de lectura ELPA21','Tanda de penales']},
 creator:{n:'Oficina del Creador',tag:'Conoce al maestro que construyó Many Voices Academy',s:['Especialista ENL/EL en Laurel, Mississippi · más de 31 años en Mississippi, Alabama y Georgia','Un estudio de recursos gratuito: sin cuenta, sin licencia','Richard A. Daniel','“De su puño y letra”','Todos los recursos en un solo catálogo','La página de videos','Para escuchar camino a la escuela','Pide lo que tus estudiantes necesitan','Cuéntanos dónde enseñas','richard.spanishteacher@gmail.com']},
+lecture:{n:'Auditorio de Clases ELPA21',tag:'Clases diarias sobre los Estándares ELP y cada tipo de tarea del ELPA21',s:['Edición especial de 24 páginas para maestros','Todo para el maestro en un estante','Cada tipo de pregunta, explicado','Decodificador de niveles ELPA21','Cinco series de lectura de secundaria','Siete tipos de tareas auditivas','Cinco tipos de tareas de escritura','Cuatro tareas orales con grabación','PDF','Toda la práctica en un estante','La voz del estudiante, en inglés y español','Envíala a casa']},
 tech:{n:'Centro Tecnológico',tag:'La sala de máquinas que lo mantiene todo funcionando',s:['La aplicación instalable “EL Hub”','Búsqueda diaria de artículos a las 4:40 a. m.','Se agrega cada martes','Los sábados, en la página Watch','Portafolio y barra de Hoy','Funcionan tras bastidores — los resultados llegan a Lo Nuevo']}
 };
 const UI={
@@ -517,6 +536,90 @@ const PATHS=[
  {id:'counselor',en:'Counselor',es:'Consejero',rooms:['counsel','office','family','test']},
  {id:'leader',en:'Principal or district leader',es:'Director o líder del distrito',rooms:['district','fame','test','library','tech']},
  {id:'family',en:'Family or student',es:'Familia o estudiante',rooms:['office','family','lang','test','cafe','yard']}
+];
+
+/* ===== ELPA21 Lecture Hall content · © 2026 Richard A. Daniel, M.Ed. · EL Publishing =====
+   Standards: the 10 ELP Standards (CCSSO, 2014) used by ELPA21 states, including Mississippi.
+   Task types: ELPA21 grades 9–12 test specifications. Each slide: [title, bullet, bullet, bullet]. */
+const LECTURES=[
+{id:'stds',who:'Dr. Adeyemi',shirt:'#7A5C9E',en:'The 10 ELP Standards',es:'Los 10 Estándares ELP',slides:[
+ {en:['Ten standards, one goal','They describe what English learners do with language in every class.','Standards 1–7: language for the practices of ELA, math and science.','Standards 8–10: words, clear and coherent language, and accuracy.'],
+  es:['Diez estándares, una meta','Describen lo que los estudiantes de inglés hacen con el idioma en cada clase.','Estándares 1–7: el lenguaje de las prácticas de ELA, matemáticas y ciencias.','Estándares 8–10: vocabulario, claridad y coherencia, y precisión.']},
+ {en:['Standard 1 · Construct meaning','Get meaning from talks and texts by listening, reading and viewing.','Receptive: listening and reading.','In class: preview three key words before every reading.'],
+  es:['Estándar 1 · Construir significado','Entender charlas y textos al escuchar, leer y observar.','Receptivo: escuchar y leer.','En clase: presenta tres palabras clave antes de cada lectura.']},
+ {en:['Standard 2 · Participate in exchanges','Take part in spoken and written exchanges and answer others’ comments and questions.','Interactive: listening, speaking, reading and writing together.','In class: turn-and-talk with a sentence frame before anyone writes.'],
+  es:['Estándar 2 · Participar en intercambios','Participar en intercambios orales y escritos y responder a comentarios y preguntas.','Interactivo: escuchar, hablar, leer y escribir juntos.','En clase: habla con un compañero usando un marco de oración antes de escribir.']},
+ {en:['Standard 3 · Speak and write about texts','Speak and write about grade-level literary and informational texts and topics.','Productive: speaking and writing.','In class: retell a text in three sentences, then add one detail.'],
+  es:['Estándar 3 · Hablar y escribir sobre textos','Hablar y escribir sobre textos literarios e informativos del grado.','Productivo: hablar y escribir.','En clase: resume un texto en tres oraciones y luego agrega un detalle.']},
+ {en:['Standard 4 · Claims with evidence','Make spoken and written claims and support them with reasoning and evidence.','Productive: speaking and writing.','In class: Claim · Because · For example — on the board every day.'],
+  es:['Estándar 4 · Afirmaciones con evidencia','Hacer afirmaciones orales y escritas y apoyarlas con razones y evidencia.','Productivo: hablar y escribir.','En clase: Afirmo · Porque · Por ejemplo — en la pizarra cada día.']},
+ {en:['Standard 5 · Research and report','Do research, evaluate it, and share findings to answer a question or solve a problem.','Interactive: uses all four domains.','In class: a two-source mini research card with a findings sentence.'],
+  es:['Estándar 5 · Investigar y comunicar','Investigar, evaluar y compartir hallazgos para responder una pregunta o resolver un problema.','Interactivo: usa los cuatro dominios.','En clase: una tarjeta de investigación con dos fuentes y una oración de hallazgos.']},
+ {en:['Standard 6 · Analyze arguments','Analyze and critique other people’s arguments, out loud and in writing.','Interactive: listening, reading, speaking and writing.','In class: agree or disagree with a claim using “The evidence shows…”'],
+  es:['Estándar 6 · Analizar argumentos','Analizar y criticar los argumentos de otros, en voz alta y por escrito.','Interactivo: escuchar, leer, hablar y escribir.','En clase: acepta o rechaza una afirmación con “La evidencia muestra…”']},
+ {en:['Standard 7 · Fit the audience','Adapt language choices to purpose, task and audience when speaking and writing.','Productive: speaking and writing.','In class: say the same idea to a friend, then to the principal.'],
+  es:['Estándar 7 · Adaptarse a la audiencia','Adaptar el lenguaje al propósito, la tarea y la audiencia al hablar y escribir.','Productivo: hablar y escribir.','En clase: di la misma idea a un amigo y luego al director.']},
+ {en:['Standard 8 · Meaning of words','Figure out what words and phrases mean in talks and texts.','Receptive: listening and reading.','In class: teach one context clue strategy and practice it weekly.'],
+  es:['Estándar 8 · Significado de palabras','Descubrir lo que significan palabras y frases en charlas y textos.','Receptivo: escuchar y leer.','En clase: enseña una estrategia de pistas del contexto y practícala cada semana.']},
+ {en:['Standard 9 · Clear and coherent','Create clear and coherent speech and text for the grade.','Productive: speaking and writing.','In class: model transition words — first, next, however, as a result.'],
+  es:['Estándar 9 · Claro y coherente','Crear habla y textos claros y coherentes para el grado.','Productivo: hablar y escribir.','En clase: modela conectores — primero, luego, sin embargo, como resultado.']},
+ {en:['Standard 10 · Accurate English','Use standard English accurately in speech and writing.','Linguistic: the forms underneath every other standard.','In class: one grammar focus per week, practiced in real sentences.'],
+  es:['Estándar 10 · Inglés preciso','Usar el inglés estándar con precisión al hablar y escribir.','Lingüístico: las formas debajo de todos los demás estándares.','En clase: un enfoque gramatical por semana, practicado en oraciones reales.']}]},
+{id:'read',who:'Ms. Rivera',shirt:'#2F7D6D',en:'ELPA21 Reading · Grades 9–12',es:'Lectura ELPA21 · Grados 9–12',slides:[
+ {en:['Six reading task types','From short paragraphs to full argument essays.','Every item asks students to find proof in the text.','Teach the habit: read the question first, then hunt for evidence.'],
+  es:['Seis tipos de tareas de lectura','Desde párrafos cortos hasta ensayos argumentativos.','Cada pregunta pide encontrar pruebas en el texto.','Enseña el hábito: lee la pregunta primero y luego busca la evidencia.']},
+ {en:['Short Paragraphs','Three to ten sentences on a familiar topic.','A few multiple-choice items.','Practice: underline the one sentence that answers the question.'],
+  es:['Párrafos cortos','De tres a diez oraciones sobre un tema conocido.','Algunas preguntas de opción múltiple.','Práctica: subraya la oración que responde la pregunta.']},
+ {en:['Short Literary Set','A short story passage with a main character.','Questions on character, events and word meaning.','Practice: a character map — wants, does, feels.'],
+  es:['Serie literaria corta','Un pasaje narrativo con un personaje principal.','Preguntas sobre el personaje, los hechos y el vocabulario.','Práctica: un mapa del personaje — quiere, hace, siente.']},
+ {en:['Short Informational Set','A student-made chart or graph on a math, science or technology topic.','A student paragraph explains the data.','Practice: does the paragraph match the graph? Prove it.'],
+  es:['Serie informativa corta','Una tabla o gráfica hecha por un estudiante sobre matemáticas, ciencias o tecnología.','Un párrafo del estudiante explica los datos.','Práctica: ¿el párrafo coincide con la gráfica? Demuéstralo.']},
+ {en:['Extended Literary Set','A longer story about people unlike the students — another time, age or experience.','More items, deeper inference.','Practice: “How do you know?” after every answer.'],
+  es:['Serie literaria extendida','Una historia más larga sobre personas distintas a los estudiantes — otra época, edad o experiencia.','Más preguntas, inferencias más profundas.','Práctica: “¿Cómo lo sabes?” después de cada respuesta.']},
+ {en:['Extended Informational Set','Background, materials or procedure, a student report with a graph, then results.','Students judge whether conclusions fit the data.','Practice: find the flaw in a short lab report.'],
+  es:['Serie informativa extendida','Contexto, materiales o procedimiento, un informe con gráfica y luego resultados.','Los estudiantes juzgan si las conclusiones coinciden con los datos.','Práctica: encuentra el error en un informe de laboratorio corto.']},
+ {en:['Argument and Support Essay Set','Task directions, then a student’s argument essay.','Find the claim, the reasons and the weakest support.','Practice: color-code claim, reason and evidence.'],
+  es:['Serie de ensayo argumentativo','Instrucciones de la tarea y luego el ensayo de un estudiante.','Encuentra la afirmación, las razones y el apoyo más débil.','Práctica: marca con colores afirmación, razón y evidencia.']}]},
+{id:'listen',who:'Mr. Brooks',shirt:'#5B8DB8',en:'ELPA21 Listening · Grades 9–12',es:'Comprensión auditiva ELPA21 · Grados 9–12',slides:[
+ {en:['Listening on the ELPA21','Students hear recorded speakers through headphones.','Tasks build from single sentences to full lectures.','Teach note-taking early: key words, not sentences.'],
+  es:['La comprensión auditiva en el ELPA21','Los estudiantes escuchan grabaciones con audífonos.','Las tareas van de oraciones sueltas a clases completas.','Enseña a tomar notas desde temprano: palabras clave, no oraciones.']},
+ {en:['Listen and Match','Hear a word or sentence and choose the picture that matches.','The entry point for newcomers.','Practice: picture cards plus quick oral sentences.'],
+  es:['Escuchar y relacionar','Escuchar una palabra u oración y elegir la imagen que corresponde.','El punto de entrada para recién llegados.','Práctica: tarjetas con imágenes y oraciones orales rápidas.']},
+ {en:['Listen for Information','A short talk with details to catch.','Who, what, when, where, why.','Practice: a 5W grid while you read an announcement aloud.'],
+  es:['Escuchar para obtener información','Una charla corta con detalles que captar.','Quién, qué, cuándo, dónde, por qué.','Práctica: una tabla de 5 preguntas mientras lees un anuncio en voz alta.']},
+ {en:['Conversation and Debate','Students talk with each other, or argue two sides.','Track who said what, and why.','Practice: a two-column chart — Speaker A, Speaker B.'],
+  es:['Conversación y debate','Estudiantes que conversan o defienden dos posturas.','Sigue quién dijo qué y por qué.','Práctica: una tabla de dos columnas — Hablante A, Hablante B.']},
+ {en:['Lecture and Presentation','A teacher lecture or a student presentation on an academic topic.','Main idea, key details, the speaker’s purpose.','Practice: a three-minute mini-lecture with guided notes every week.'],
+  es:['Clase y presentación','Una clase de un maestro o una presentación de un estudiante sobre un tema académico.','Idea principal, detalles clave y el propósito del hablante.','Práctica: una mini clase de tres minutos con notas guiadas cada semana.']}]},
+{id:'write',who:'Mr. Nguyen',shirt:'#B5523B',en:'ELPA21 Writing · Grades 9–12',es:'Escritura ELPA21 · Grados 9–12',slides:[
+ {en:['Five writing task types','From fixing one sentence to building an argument.','Typed on a computer, so keyboarding matters.','Practice typing short answers on Chromebooks all year.'],
+  es:['Cinco tipos de tareas de escritura','Desde corregir una oración hasta construir un argumento.','Se escribe en la computadora, así que teclear importa.','Practica respuestas cortas en Chromebook todo el año.']},
+ {en:['Discrete Editing','Find and fix errors in short sentences.','Verb forms, word choice, punctuation.','Practice: a daily “fix-it” sentence as a warm-up.'],
+  es:['Edición puntual','Encontrar y corregir errores en oraciones cortas.','Formas verbales, elección de palabras, puntuación.','Práctica: una oración para corregir cada día como calentamiento.']},
+ {en:['Writing Questions','Write questions to get the information you need.','Question words and word order.','Practice: interview a partner with five written questions.'],
+  es:['Escribir preguntas','Escribir preguntas para obtener la información que necesitas.','Palabras interrogativas y orden de las palabras.','Práctica: entrevista a un compañero con cinco preguntas escritas.']},
+ {en:['Respond to a Peer Email','Read a classmate’s email and write a reply.','Answer every question; use a friendly but school-ready tone.','Practice: reply to a sample email with a checklist.'],
+  es:['Responder al correo de un compañero','Leer el correo de un compañero y escribir una respuesta.','Responde cada pregunta con un tono amable pero escolar.','Práctica: responde un correo de muestra con una lista de verificación.']},
+ {en:['Storyboard and Construct a Claim','Tell a story from a set of pictures, or state a claim with reasons and evidence.','Sequence words for stories; Claim · Because · For example for arguments.','Practice: one storyboard and one claim paragraph each week.'],
+  es:['Guion gráfico y construir una afirmación','Contar una historia a partir de imágenes, o escribir una afirmación con razones y evidencia.','Palabras de secuencia para historias; Afirmo · Porque · Por ejemplo para argumentos.','Práctica: un guion gráfico y un párrafo argumentativo cada semana.']}]},
+{id:'speak',who:'Ms. Patel',shirt:'#D9825B',en:'ELPA21 Speaking · Grades 9–12',es:'Expresión oral ELPA21 · Grados 9–12',slides:[
+ {en:['Four speaking tasks','Students record their answers into a microphone.','Scores grow with detail, organization and clear language.','Practice recording, not just talking: it feels different.'],
+  es:['Cuatro tareas orales','Los estudiantes graban sus respuestas con un micrófono.','La puntuación sube con detalles, organización y lenguaje claro.','Practica grabando, no solo hablando: se siente diferente.']},
+ {en:['Compare Pictures','Look at two pictures and tell how they are alike and different.','Both, but, while, on the other hand.','Practice: a 30-second compare with a sentence frame.'],
+  es:['Comparar imágenes','Mirar dos imágenes y decir en qué se parecen y en qué se diferencian.','Ambos, pero, mientras que, por otro lado.','Práctica: una comparación de 30 segundos con un marco de oración.']},
+ {en:['Language Arts Presentation','Present about a story: characters, events, your view.','Beginning, middle, end, then an opinion.','Practice: a one-minute book talk every Friday.'],
+  es:['Presentación de lengua y literatura','Presentar sobre una historia: personajes, hechos y tu opinión.','Inicio, desarrollo, final y luego una opinión.','Práctica: una charla de un minuto sobre un libro cada viernes.']},
+ {en:['Analyze a Visual and a Claim','Study a chart or graph and decide whether a claim about it is supported.','Use the numbers as evidence.','Practice: “The graph shows… so the claim is…”'],
+  es:['Analizar una imagen y una afirmación','Estudiar una tabla o gráfica y decidir si una afirmación está bien apoyada.','Usa los números como evidencia.','Práctica: “La gráfica muestra… así que la afirmación es…”']},
+ {en:['Observe and Report','Watch a short demonstration or scene, then report what happened, in order.','First, then, after that, finally.','Practice: narrate a science demo step by step.'],
+  es:['Observar e informar','Ver una demostración o escena corta e informar lo que pasó, en orden.','Primero, luego, después, finalmente.','Práctica: narra paso a paso una demostración de ciencias.']}]},
+{id:'levels',who:'Dr. Adeyemi',shirt:'#3A5BA0',en:'Proficiency Levels 1–5',es:'Niveles de dominio 1–5',slides:[
+ {en:['Five levels in each domain','Students get a level from 1 to 5 in reading, writing, listening and speaking.','Level 1: words and phrases with a lot of support.','Level 5: grade-level language with little support.'],
+  es:['Cinco niveles en cada dominio','Los estudiantes reciben un nivel del 1 al 5 en lectura, escritura, comprensión auditiva y expresión oral.','Nivel 1: palabras y frases con mucho apoyo.','Nivel 5: lenguaje del grado con poco apoyo.']},
+ {en:['Three overall profiles','Emerging, Progressing and Proficient.','The four domain levels together decide the profile.','Check Mississippi’s current exit criteria before you plan an exit.'],
+  es:['Tres perfiles generales','Emergente, En progreso y Competente.','Los cuatro niveles por dominio juntos deciden el perfil.','Revisa los criterios de salida vigentes de Mississippi antes de planificar una salida.']},
+ {en:['Plan by level, teach by standard','Same standard, different supports.','Levels 1–2: visuals, frames, word banks. Levels 3–4: longer turns, less scaffolding.','Decode any roster in Read Your Roster.'],
+  es:['Planifica por nivel, enseña por estándar','El mismo estándar, apoyos diferentes.','Niveles 1–2: imágenes, marcos y bancos de palabras. Niveles 3–4: turnos más largos, menos andamiaje.','Interpreta cualquier lista en Read Your Roster.']}]}
 ];
 
 const stage=document.getElementById('stage');
@@ -709,6 +812,7 @@ function prop(t,c,par,y){
   star:()=>{const s=new THREE.Mesh(new THREE.OctahedronGeometry(.8),M(gold));s.position.y=1;s.scale.z=.35;G.add(s)},
   bubble:()=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.75,20,14),M('#FBF7EC'));b.scale.set(1.3,.85,.45);b.position.y=1.2;G.add(b);const tl=new THREE.Mesh(new THREE.ConeGeometry(.22,.5,10),M('#FBF7EC'));tl.position.set(-.45,.55,0);tl.rotation.z=.6;G.add(tl);[-.4,0,.4].forEach(x=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),M('#E07B39'));d.position.set(x,1.2,.32);G.add(d)})},
   quote:()=>{[-1,1].forEach(s=>{const g2=new THREE.Group();g2.position.set(s*.45,1.1,0);g2.rotation.z=s>0?Math.PI:0;G.add(g2);const d=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),M(gold,{metalness:.8,roughness:.25}));d.position.y=.2;g2.add(d);const t2=new THREE.Mesh(new THREE.ConeGeometry(.16,.5,12),M(gold,{metalness:.8,roughness:.25}));t2.position.set(-.12,-.15,0);t2.rotation.z=-2.6;g2.add(t2)})},
+  cap:()=>{box(1.5,.08,1.5,navy,0,1.15,0,G).rotation.y=Math.PI/4;cyl(.45,.5,.4,navy,0,.92,0,G,16);cyl(.03,.03,.5,gold,.55,.9,0,G,6);ball(.08,gold,.55,.62,0,G)},
   tree:()=>{},
   server:()=>{for(let i=0;i<3;i++){box(1.2,.45,.8,'#2b2f45',0,.3+i*.5,0,G);box(.12,.08,.02,'#5cf08a',.4,.3+i*.5,.41,G)}}
   }[t]||(()=>{}))();
@@ -716,7 +820,7 @@ function prop(t,c,par,y){
 }
 
 /* build rooms — realistic facades */
-const STYLE={students:'brick',creator:'stone',office:'tan',counsel:'brick',family:'brick',fame:'stone',district:'tan',lounge:'brick',studio:'brick',reading:'brick',writing:'brick',lang:'brick',test:'tan',work:'brick',library:'stone',aud:'tan',gym:'tan',cafe:'brick',sci:'brick',elem:'brick',tech:'panel'};
+const STYLE={lecture:'stone',students:'brick',creator:'stone',office:'tan',counsel:'brick',family:'brick',fame:'stone',district:'tan',lounge:'brick',studio:'brick',reading:'brick',writing:'brick',lang:'brick',test:'tan',work:'brick',library:'stone',aud:'tan',gym:'tan',cafe:'brick',sci:'brick',elem:'brick',tech:'panel'};
 const FR={'+z':0,'-z':Math.PI,'+x':Math.PI/2,'-x':-Math.PI/2};
 function facesFor(r){if(r.id==='library')return{f:['-x','+x','+z','-z'],ent:'+z'};if(r.id==='aud')return{f:['+x','+z'],ent:'+z'};
   if(r.z>12)return{f:['+z','-z','+x','-x'],ent:'-z'};if(r.z<-12)return{f:['-z','+z','+x','-x'],ent:'+z'};
@@ -748,7 +852,7 @@ function building(r,i,G){
    const cw=2.6,cd=1.4,cv=box(alongX?cw:cd,.14,alongX?cd:cw,M(r.c,{roughness:.45,metalness:.3}),0,2.25,0,G);
    const lp=alongX?[0,sg*(half+cd/2)]:[sg*(half+cd/2),0];cv.position.set(lp[0],2.25,lp[1]);
    [-1,1].forEach(s=>{const q=alongX?[s*(cw/2-.12),sg*(half+cd-.12)]:[sg*(half+cd-.12),s*(cw/2-.12)];cyl(.05,.05,2.2,frameDark,q[0],1.12,q[1],G,8)});
-   if(r.id==='fame'||r.id==='library'){for(let k=-2;k<=2;k++){if(!k)continue;const q=alongX?[k*.9,sg*(half+.5)]:[sg*(half+.5),k*.9];cyl(.16,.18,h-.4,texMat(stoneTex,.5,1),q[0],.3+(h-.4)/2,q[1],G,14)}
+   if(r.id==='fame'||r.id==='library'||r.id==='lecture'){for(let k=-2;k<=2;k++){if(!k)continue;const q=alongX?[k*.9,sg*(half+.5)]:[sg*(half+.5),k*.9];cyl(.16,.18,h-.4,texMat(stoneTex,.5,1),q[0],.3+(h-.4)/2,q[1],G,14)}
      const tri=new THREE.Shape();tri.moveTo(-2.3,0);tri.lineTo(2.3,0);tri.lineTo(0,.85);tri.lineTo(-2.3,0);
      const pd=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:.7,bevelEnabled:false}),copeM);pd.castShadow=true;
      const beam=box(alongX?4.7:.8,.32,alongX?.8:4.7,copeM,alongX?0:sg*(half+.5),h+.06,alongX?sg*(half+.5):0,G);
@@ -952,9 +1056,9 @@ const GB={entries:[]};
 try{fetch('guestbook.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))GB.entries=d.filter(e=>e&&e.name&&e.place).slice(-200)}).catch(()=>{})}catch(e){}
 
 /* ===================== INSIDE THE ROOMS ===================== */
-const IN={scene:null,active:false,room:-1,picks:[],texs:[],th:0,ph:1.38,rad:3.6,gth:0,gph:1.38,grad:3.6,t:new THREE.Vector3(0,1.7,0)};
+const IN={scene:null,active:false,room:-1,picks:[],texs:[],anim:[],lec:null,th:0,ph:1.38,rad:3.6,gth:0,gph:1.38,grad:3.6,t:new THREE.Vector3(0,1.7,0)};
 const IW=14,ID=10,IH=4.4;
-const KIND={students:'commons',creator:'creator',office:'office',counsel:'counsel',family:'family',fame:'fame',district:'board',lounge:'lounge',studio:'studio',reading:'reading',writing:'tables',lang:'booths',test:'test',work:'work',library:'library',aud:'aud',gym:'gym',cafe:'cafe',sci:'lab',elem:'elem',tech:'tech'};
+const KIND={lecture:'lecture',students:'commons',creator:'creator',office:'office',counsel:'counsel',family:'family',fame:'fame',district:'board',lounge:'lounge',studio:'studio',reading:'reading',writing:'tables',lang:'booths',test:'test',work:'work',library:'library',aud:'aud',gym:'gym',cafe:'cafe',sci:'lab',elem:'elem',tech:'tech'};
 const woodT=canvasTex(256,256,(x,w,h)=>{for(let r=0;r<8;r++){for(let k=-1;k<3;k++){x.fillStyle=`hsl(30,${rnd(35,45)}%,${rnd(46,56)}%)`;x.fillRect(k*128+(r%2)*64,r*32,128,32);x.strokeStyle='rgba(60,35,15,.35)';x.strokeRect(k*128+(r%2)*64+.5,r*32+.5,128,32)}}noise(x,w,h,2500,.05)});
 const tileT=canvasTex(256,256,(x,w,h)=>{for(let r=0;r<4;r++)for(let k=0;k<4;k++){x.fillStyle=(r+k)%2?'#e9e4d8':'#d8d2c4';x.fillRect(k*64,r*64,64,64)}x.strokeStyle='rgba(0,0,0,.12)';for(let i=0;i<=256;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.moveTo(0,i);x.lineTo(w,i);x.stroke()}});
 const carpetT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#2b3566';x.fillRect(0,0,w,h);noise(x,w,h,3000,.08);x.fillStyle='rgba(201,162,39,.25)';for(let i=0;i<w;i+=32)for(let j=0;j<h;j+=32)x.fillRect(i+14,j+14,4,4)});
@@ -1028,11 +1132,13 @@ function buildInterior(i){
   /* windows + door on the front wall (behind the camera) */
   for(const x of[-4.6,-2.4,2.4,4.6]){fb(1.5,1.7,.06,'#33363d',x,2.2,ID/2-.04,S);fb(1.36,1.56,.02,M('#cfe3f3',{emissive:lin('#cfe3f3'),emissiveIntensity:.8}),x,2.2,ID/2-.08,S)}
   fb(1.3,2.3,.08,M(r.c,{roughness:.5}),0,1.15,ID/2-.05,S);
-  furnish(S,kind,r);
+  if(kind!=='lecture')furnish(S,kind,r);
+  if(kind==='lecture')buildLecture(S,r);
   /* posters: back wall, then the side walls, two rows */
   const style=kind==='library'?'book':kind==='fame'?'plaque':'poster';
   const slots=[];const rows=[2.95,1.6];
   rows.forEach(y=>{for(let k=0;k<8;k++)slots.push([-5.25+k*1.5,y,-ID/2+.06,0]);for(let k=0;k<6;k++)slots.push([-IW/2+.06,y,-3.75+k*1.5,Math.PI/2]);for(let k=0;k<6;k++)slots.push([IW/2-.06,y,-3.75+k*1.5,-Math.PI/2])});
+  if(kind==='lecture'){for(let k=slots.length-1;k>=0;k--)if(slots[k][3]===0||slots[k][1]<2)slots.splice(k,1)}
   if(kind==='creator'){for(let k=slots.length-1;k>=0;k--)if(slots[k][3]===0&&Math.abs(slots[k][0])<2.4)slots.splice(k,1);
     const fr=fb(2.1,2.6,.08,'#C9A227',0,2.35,-ID/2+.06,S);const pt=new THREE.TextureLoader().load(PORTRAIT,t=>{t.encoding=THREE.sRGBEncoding;t.needsUpdate=true});IN.texs.push(pt);
     const pm=new THREE.Mesh(new THREE.PlaneGeometry(1.84,2.3),new THREE.MeshStandardMaterial({map:pt,roughness:.7}));pm.position.set(0,2.35,-ID/2+.11);S.add(pm);
@@ -1045,8 +1151,51 @@ function buildInterior(i){
     const pm=new THREE.Mesh(new THREE.PlaneGeometry(1,1.33),new THREE.MeshStandardMaterial({map:t,roughness:.7}));pm.position.z=.04;G.add(pm);pm.userData.item=k;IN.picks.push(pm);
     if(style==='book')fb(1.2,.05,.3,'#6b4a2e',0,-.76,.12,G)});
   return S}
-function enterRoom(i){if(ROOMS[i].id==='yard')return;exitRoom(true);IN.scene=buildInterior(i);IN.room=i;IN.active=true;IN.th=IN.gth=0;IN.ph=IN.gph=1.42;IN.rad=IN.grad=3.4;document.body.classList.add('inside');syncSheet()}
-function exitRoom(silent){if(!IN.scene)return;IN.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>m.dispose())}});IN.texs.forEach(t=>t.dispose());IN.texs=[];IN.scene=null;IN.active=false;IN.picks=[];document.body.classList.remove('inside');if(!silent)syncSheet()}
+function enterRoom(i){if(ROOMS[i].id==='yard')return;exitRoom(true);IN.anim=[];IN.lec=null;IN.scene=buildInterior(i);IN.room=i;IN.active=true;IN.th=IN.gth=0;
+  if(IN.lec){IN.t.set(0,2.3,-1);IN.ph=IN.gph=1.47;IN.rad=IN.grad=5.1;document.body.classList.add('lec-on')}else{IN.t.set(0,1.7,0);IN.ph=IN.gph=1.42;IN.rad=IN.grad=3.4}
+  document.body.classList.add('inside');syncSheet();if(IN.lec)lecGo(LEC.s,LEC.k)}
+function exitRoom(silent){if(!IN.scene)return;if(IN.lec){hush();LEC.tex=null;LEC.teacher=null}IN.anim=[];IN.lec=null;document.body.classList.remove('lec-on');IN.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>m.dispose())}});IN.texs.forEach(t=>t.dispose());IN.texs=[];IN.scene=null;IN.active=false;IN.picks=[];document.body.classList.remove('inside');if(!silent)syncSheet()}
+
+/* ---- the lecture hall ---- */
+const LEC={s:0,k:0,t:0,auto:true,tex:null,cv:null,teacher:null};
+function slideDraw(){const L=LECTURES[LEC.s],sl=L.slides[LEC.k][LANG.v],x=LEC.cv.getContext('2d'),w=1024,h=576;
+  x.fillStyle='#1E2761';x.fillRect(0,0,w,h);x.fillStyle='#C9A227';x.fillRect(0,0,w,10);x.fillRect(0,h-10,w,10);
+  x.fillStyle='#e9dcae';x.font='700 26px "Source Sans 3", sans-serif';x.fillText((LANG.v==='es'?L.es:L.en)+'  ·  '+L.who,48,62);
+  x.fillStyle='#fff';x.font='800 60px Fraunces, Georgia, serif';const y0=wrap(x,sl[0],930,66,140,2,48);
+  x.font='500 35px "Source Sans 3", sans-serif';let y=y0+70;
+  sl.slice(1).forEach((b,j)=>{x.fillStyle=j===2?'#C9A227':'#fff';x.beginPath();x.arc(60,y-11,8,0,7);x.fill();x.fillStyle=j===2?'#f3e3a6':'#e8ebf7';y=wrap(x,b,880,42,y,3,84)+56});
+  x.fillStyle='#b9bfdc';x.font='600 18px "Source Sans 3", sans-serif';x.fillText((LEC.k+1)+' / '+L.slides.length+'   ·   ELPA21 Lecture Hall · Many Voices Academy · © Richard A. Daniel · EL Publishing',48,h-28);
+  LEC.tex.needsUpdate=true}
+function lecSay(){const L=LECTURES[LEC.s],sl=L.slides[LEC.k][LANG.v];if(GUIDE.on){document.getElementById('gcName').textContent=L.who;say(sl.join('. '),()=>{document.getElementById('gcName').textContent=LANG.v==='es'?'Guía del campus':'Campus guide';if(LEC.auto&&IN.active&&IN.lec){LEC.t=8.5}})}}
+function lecGo(s,k){LEC.s=s;LEC.k=k;LEC.t=0;if(!LEC.tex)return;slideDraw();const L=LECTURES[s];if(LEC.teacher){LEC.teacher.shirt.color.copy(lin(L.shirt))}LEC.podium&&LEC.podium();lecSay();updLecBar()}
+function buildLecture(S,r){IN.lec=true;
+  /* tiers with seats and students */
+  const tierM=texMat(carpetT,6,1),seatM=M('#8a1f22');
+  for(let k=0;k<5;k++){const z=-.2+k*1.05,top=.18+k*.3;fb(IW-.4,top,1.05,tierM,0,top/2,z,S);
+    for(let c=-5;c<=5;c++){if(c===0)continue;const x=c*.95;const G=new THREE.Group();G.position.set(x,top,z+.1);S.add(G);fb(.62,.32,.5,seatM,0,.16,0,G);fb(.62,.55,.08,seatM,0,.55,.24,G);
+      if((c*7+k*3)%5!==0){const p=player(CLOTH[(c+k*3+11)%CLOTH.length],PANTS[(c+k)%PANTS.length],c+k*11+40);p.P.parent&&p.P.parent.remove(p.P);p.P.traverse(o=>{if(o.isMesh)o.castShadow=false});
+        p.P.position.set(x,top-.02,z+.12);p.P.rotation.y=Math.PI;p.legs.forEach(l=>l.rotation.x=-1.45);S.add(p.P);
+        const hand=(c+k)%7===0;if(hand)p.arms[1].rotation.x=-2.9;const ph=Math.random()*6;
+        IN.anim.push((dt,t)=>{p.P.rotation.y=Math.PI+Math.sin(t*.4+ph)*.12;if(!hand)p.arms[0].rotation.x=-.5+Math.sin(t*1.3+ph)*.05})}}}
+  /* stage, screen, podium */
+  fb(IW-.4,.4,2.4,'#5a3a22',0,.2,-ID/2+1.2,S);
+  LEC.cv=document.createElement('canvas');LEC.cv.width=1024;LEC.cv.height=576;LEC.tex=new THREE.CanvasTexture(LEC.cv);LEC.tex.encoding=THREE.sRGBEncoding;LEC.tex.anisotropy=4;IN.texs.push(LEC.tex);
+  fb(7.4,3.9,.08,'#111',0,2.45,-ID/2+.06,S);const scr=new THREE.Mesh(new THREE.PlaneGeometry(7.1,4),new THREE.MeshBasicMaterial({map:LEC.tex,toneMapped:false}));scr.position.set(0,2.45,-ID/2+.11);S.add(scr);
+  const pod=new THREE.Group();pod.position.set(3.9,.4,-3.7);S.add(pod);fb(.9,1.1,.6,'#3a2414',0,.55,0,pod);fb(1,.06,.7,'#3a2414',0,1.12,-.04,pod).rotation.x=-.25;
+  const podT=canvasTex(512,192,()=>{});IN.texs.push(podT);const pm=new THREE.Mesh(new THREE.PlaneGeometry(.86,.32),new THREE.MeshBasicMaterial({map:podT,toneMapped:false}));pm.position.set(0,.82,.31);pod.add(pm);
+  LEC.podium=()=>{const g=podT.image.getContext('2d');g.fillStyle='#C9A227';g.fillRect(0,0,512,192);g.fillStyle='#1E2761';g.textAlign='center';g.font='800 64px "Source Sans 3", sans-serif';g.fillText(LECTURES[LEC.s].who,256,120);podT.needsUpdate=true};
+  /* the teacher */
+  const tp=player(LECTURES[LEC.s].shirt,'#2b3550',77);tp.P.parent&&tp.P.parent.remove(tp.P);tp.P.traverse(o=>{if(o.isMesh)o.castShadow=false});tp.P.scale.setScalar(1.45);S.add(tp.P);
+  let shirtMesh=null;tp.P.children.forEach(o=>{if(o.isMesh&&o.geometry.parameters&&Math.abs(o.geometry.parameters.height-.27)<.001)shirtMesh=o});
+  if(shirtMesh){shirtMesh.material=shirtMesh.material.clone();LEC.teacher={shirt:shirtMesh.material}}
+  let tx=1.5,dir=-1,pause=0;tp.P.position.set(tx,.4,-3.3);
+  IN.anim.push((dt,t)=>{if(pause>0){pause-=dt;tp.P.rotation.y+=((-.0)-tp.P.rotation.y)*Math.min(1,dt*4);tp.arms[1].rotation.x=-1.2+Math.sin(t*3)*.5;tp.arms[0].rotation.x=-.4+Math.sin(t*2.2)*.3;tp.legs.forEach(l=>l.rotation.x*=.8)}
+    else{tx+=dir*dt*.55;if(tx<-2.6||tx>2.6){dir*=-1;pause=rnd(2.5,5);if(Math.random()<.4){pause+=1;}}tp.P.rotation.y=dir>0?Math.PI/2:-Math.PI/2;tp.ph+=dt*7;const sw=Math.sin(tp.ph)*.5;tp.legs[0].rotation.x=sw;tp.legs[1].rotation.x=-sw;tp.arms[0].rotation.x=-sw*.6;tp.arms[1].rotation.x=-.9+Math.sin(t*2)*.3;
+      if(Math.random()<dt*.15)pause=rnd(2,4)}
+    tp.P.position.x=tx;
+    if(LEC.auto&&!(GUIDE.on&&GUIDE.speaking)){LEC.t+=dt;if(LEC.t>11){const L=LECTURES[LEC.s];if(LEC.k<L.slides.length-1)lecGo(LEC.s,LEC.k+1);else lecGo((LEC.s+1)%LECTURES.length,0)}}});
+  slideDraw();LEC.podium();
+}
 
 /* ===================== CAMERA, CONTROLS, PANELS ===================== */
 let th=.55,ph=.95,rad=78,tgt=new THREE.Vector3(0,0,1);
@@ -1058,7 +1207,7 @@ addEventListener('resize',resize);resize();
 
 const ptrs=new Map();let downAt=null,moved=0,pinch0=0,rad0=0,autoSpin=true;
 const clampG=()=>{goal.ph=Math.min(1.35,Math.max(.25,goal.ph));goal.rad=Math.min(130,Math.max(12,goal.rad))};
-const clampI=()=>{IN.gph=Math.min(1.75,Math.max(1.1,IN.gph));IN.grad=Math.min(4.2,Math.max(1.2,IN.grad))};
+const clampI=()=>{IN.gph=Math.min(1.75,Math.max(1.1,IN.gph));IN.grad=Math.min(IN.lec?5.6:4.2,Math.max(1.2,IN.grad))};
 stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt={x:e.clientX,y:e.clientY};moved=0;autoSpin=false;hideHint();
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);rad0=IN.active?IN.grad:goal.rad}});
 stage.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
@@ -1191,7 +1340,7 @@ $('pdSkip').onclick=()=>{PDT.i=(PDT.i+1)%PD.length;PDT.left=PD[PDT.i].m*60;PDT.r
 $('pdX').onclick=()=>{PDT.run=false;$('pdt').classList.remove('open');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
 function applyLang(){document.documentElement.lang=LANG.v;$('motto').textContent=T('motto');$('tourBtn').textContent=tour?T('stop'):T('tour');$('dirBtn').textContent=T('dir');$('hint').textContent=T('hint');
   $('dirH').textContent=T('campus');$('q').placeholder=T('find');$('dirClose').textContent=T('back');$('mapLink').textContent=LANG.v==='es'?'Póster del mapa (PDF)':'Map poster (PDF)';$('pathEnd').textContent=T('endPath');$('prevBtn').setAttribute('aria-label',T('prev'));$('nextBtn').setAttribute('aria-label',T('next'));
-  updDock();relabel();buildBoards();rotwLabel();if(cur>=0){drawSheet();if(IN.active)enterRoom(IN.room)}if($('dir').classList.contains('open'))drawDir()}
+  updDock();relabel();buildBoards();rotwLabel();updLecBar();if(cur>=0){drawSheet();if(IN.active)enterRoom(IN.room)}if($('dir').classList.contains('open'))drawDir()}
 $('langBtn').onclick=()=>{LANG.v=LANG.v==='en'?'es':'en';try{localStorage.setItem('mva-lang',LANG.v)}catch(e){}applyLang()};
 
 /* ---- directory + search ---- */
@@ -1227,6 +1376,7 @@ const clock=new THREE.Clock();let last=0;
 function frame(dt,t){
   if(autoSpin&&!reduce&&!FILM.on)goal.th+=dt*.08;
   const k=1-Math.pow(.02,dt);
+  if(IN.active&&!reduce)IN.anim.forEach(f=>f(dt,t));
   if(IN.active){IN.th+=(IN.gth-IN.th)*k;IN.ph+=(IN.gph-IN.ph)*k;IN.rad+=(IN.grad-IN.rad)*k}
   else{th+=(goal.th-th)*k;ph+=(goal.ph-ph)*k;rad+=(goal.rad-rad)*k;tgt.lerp(goal.t,k)}
   if(FILM.on&&window.__filmCam)window.__filmCam(t);
@@ -1243,6 +1393,16 @@ dnTarget();DN.f=DN.target;applyWeather();updHunt();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{applyLang()});
 applyLang();
 if(FILM.on){window.__frame=(dt,t)=>frame(dt,t)}else{loop();if(location.hash==='#students'){const si=ROOMS.findIndex(r=>r.id==='students');setTimeout(()=>openRoom(si),600)}}
+
+/* ---- lecture controls ---- */
+function updLecBar(){const sel=$('lecSel');if(!sel)return;sel.innerHTML=LECTURES.map((L,j)=>`<option value="${j}" ${j===LEC.s?'selected':''}>${esc(LANG.v==='es'?L.es:L.en)} · ${esc(L.who)}</option>`).join('');
+  $('lecNum').textContent=(LEC.k+1)+' / '+LECTURES[LEC.s].slides.length;$('lecAuto').textContent=LEC.auto?(LANG.v==='es'?'Pausa':'Pause'):(LANG.v==='es'?'Reproducir':'Play');
+  $('lecTalk').textContent=GUIDE.on?(LANG.v==='es'?'Voz: sí':'Voice on'):(LANG.v==='es'?'Escuchar la clase':'Hear the lecture')}
+$('lecSel').onchange=e=>lecGo(+e.target.value,0);
+$('lecPrev').onclick=()=>{const L=LECTURES[LEC.s];if(LEC.k>0)lecGo(LEC.s,LEC.k-1);else{const s=(LEC.s-1+LECTURES.length)%LECTURES.length;lecGo(s,LECTURES[s].slides.length-1)}};
+$('lecNext').onclick=()=>{const L=LECTURES[LEC.s];if(LEC.k<L.slides.length-1)lecGo(LEC.s,LEC.k+1);else lecGo((LEC.s+1)%LECTURES.length,0)};
+$('lecAuto').onclick=()=>{LEC.auto=!LEC.auto;LEC.t=0;updLecBar()};
+$('lecTalk').onclick=()=>{GUIDE.on=!GUIDE.on;loadVoices();updDock();if(GUIDE.on)lecSay();else hush();updLecBar()};
 
 }
 </script>
