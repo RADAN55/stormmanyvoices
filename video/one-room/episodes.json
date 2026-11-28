@@ -1,0 +1,303 @@
+[
+ {
+  "ep": 1,
+  "room": "lecture",
+  "title": "ELPA21 Lecture Hall",
+  "thumb": "The ELPA21 Lecture Hall",
+  "next": "the General Education Suite",
+  "beats": [
+   {
+    "kicker": "Take a seat",
+    "head": "Six lectures on the ELP Standards",
+    "body": "Teachers walk through the 10 ELP Standards, all four domains and the proficiency levels, slide by slide, in English or Spanish."
+   },
+   {
+    "kicker": "Listen in",
+    "head": "The teachers talk",
+    "body": "Press play and each lecturer reads the slide aloud in a synthesized voice. It works for a PLC or a quiet planning period."
+   },
+   {
+    "kicker": "Take it with you",
+    "head": "12 resources on the walls",
+    "body": "Teaching the ELPT, the ELPA Question Types guide, Read Your Roster and the Storm Reading, Listening, Writing and Speaking Sets."
+   }
+  ],
+  "cta": "Open the hall, pick a lecture and press play. Free, with no login.",
+  "published": "2026-11-27"
+ },
+ {
+  "ep": 2,
+  "room": "gened",
+  "title": "General Education Suite",
+  "thumb": "Every class is a language class",
+  "next": "the Research Center",
+  "beats": [
+   {
+    "kicker": "Four classrooms",
+    "head": "ELA, math, science, social studies",
+    "body": "Each subject has its own teacher, whiteboard and resources, all built around the English learners already in your room."
+   },
+   {
+    "kicker": "Three moves each",
+    "head": "Moves you can use Monday",
+    "body": "Each teacher shares three quick moves, like framing math reasoning with “I know ___ because ___.” Press the speaker to hear them."
+   },
+   {
+    "kicker": "26 resources",
+    "head": "Language packs for every subject",
+    "body": "The Math Language Pack, the Science Language Pack, Cognate Hunt, the Sentence-Frame Bank and state test prep."
+   }
+  ],
+  "cta": "Send this room to the content teachers on your hall."
+ },
+ {
+  "ep": 3,
+  "room": "research",
+  "title": "Research Center",
+  "thumb": "Research to Monday",
+  "next": "the Library",
+  "beats": [
+   {
+    "kicker": "The Evidence Wall",
+    "head": "What research says works",
+    "body": "Findings on academic vocabulary, English in content classes, structured writing and small-group support, each on its own poster."
+   },
+   {
+    "kicker": "Research to Monday",
+    "head": "One finding, one move",
+    "body": "The board turns seven research findings into one classroom move each, so you can try the evidence tomorrow."
+   },
+   {
+    "kicker": "Full reports",
+    "head": "The toolkits behind it",
+    "body": "The English Learner Tool Kit, the Newcomer Toolkit, Promising Futures and Improving Adolescent Literacy."
+   }
+  ],
+  "cta": "Bring the Research to Monday board to your next PLC."
+ },
+ {
+  "ep": 4,
+  "room": "library",
+  "title": "Library & PD Library",
+  "thumb": "A free PD library",
+  "next": "the Student Commons",
+  "beats": [
+   {
+    "kicker": "The bookshelf",
+    "head": "The EL PD Bookshelf",
+    "body": "Professional reading for teaching English learners, collected in one place, with the full PD Library series."
+   },
+   {
+    "kicker": "The magazine rack",
+    "head": "Magazines and field guides",
+    "body": "Every Teacher, The Field Atlas, The Language of Belonging, The Language Bridge, Field Notes and Tech Radar."
+   },
+   {
+    "kicker": "Every week",
+    "head": "The Today in EL newsstand",
+    "body": "A newsstand for current EL news, next to Fifty Strategies, One Semester and Bilingual Resources, K-12."
+   }
+  ],
+  "cta": "Choose one title for your next book study."
+ },
+ {
+  "ep": 5,
+  "room": "students",
+  "title": "Student Commons",
+  "thumb": "A room just for students",
+  "next": "Storm Arena",
+  "beats": [
+   {
+    "kicker": "For newcomers",
+    "head": "Start here",
+    "body": "Your Guide to School in the U.S., My First 100 Words at School, the Picture Dictionary and the Graduation Roadmap for Newcomers."
+   },
+   {
+    "kicker": "Practice at their pace",
+    "head": "All four domains",
+    "body": "The Storm Reading and Speaking Sets, ELPA21 Listening Practice, Storm Phonics Lab and the Listening & Speaking Studio."
+   },
+   {
+    "kicker": "Any device",
+    "head": "No login, no app",
+    "body": "Students open it on a Chromebook or a phone, and the My English Can-Do Checklist shows their own progress."
+   }
+  ],
+  "cta": "Share the link with your class or post it in your LMS."
+ },
+ {
+  "ep": 6,
+  "room": "gym",
+  "title": "Storm Arena",
+  "thumb": "Game day at Storm Arena",
+  "next": "the Creator's Office",
+  "beats": [
+   {
+    "kicker": "On the field",
+    "head": "The Storm plays here",
+    "body": "A soccer match, a marching band on the track and the stands, the busiest corner of the campus."
+   },
+   {
+    "kicker": "Inside the gym",
+    "head": "The Storm Arcade",
+    "body": "Language games for English learners, including the Onion Arcade and Bend It Like Science."
+   },
+   {
+    "kicker": "Test-style play",
+    "head": "ELPA21-mirror games",
+    "body": "Games shaped like the ELPA21 task types, so practice feels like play."
+   }
+  ],
+  "cta": "Put an arcade game on the board for the last ten minutes of class."
+ },
+ {
+  "ep": 7,
+  "room": "creator",
+  "title": "Creator's Office",
+  "thumb": "Who built this school?",
+  "next": "Room 101, the Storm Studio",
+  "beats": [
+   {
+    "kicker": "Meet the builder",
+    "head": "Richard A. Daniel, M.Ed.",
+    "body": "An ENL/EL specialist with 31+ years in the classroom, who built Many Voices Academy and EL Publishing."
+   },
+   {
+    "kicker": "Everything he makes",
+    "head": "The everyteacher hub",
+    "body": "The hub, the portfolio site, the podcast and the weekly video series, One Free Tool a Week."
+   },
+   {
+    "kicker": "Say hello",
+    "head": "Request a resource",
+    "body": "Ask for something you need, write to Richard, or sign the guestbook."
+   }
+  ],
+  "cta": "Stop by the office and sign the guestbook."
+ },
+ {
+  "ep": 8,
+  "room": "studio",
+  "title": "Room 101 · Storm Studio",
+  "thumb": "The 90-minute EL block",
+  "next": "the ELPT Practice Center",
+  "beats": [
+   {
+    "kicker": "The model",
+    "head": "Four lanes, one storm",
+    "body": "One Text. Four Lanes. A single lesson plan that reaches Newcomer, Emerging, Progressing and Challenge students."
+   },
+   {
+    "kicker": "The year",
+    "head": "A 36-week curriculum",
+    "body": "The 36-Week EL Curriculum and 36-Week Language Functions, with weekly lesson packages."
+   },
+   {
+    "kicker": "The room",
+    "head": "Stations and a timer",
+    "body": "Storm Studio Stations, a classroom timer and the Storm Lessons & Readers series."
+   }
+  ],
+  "cta": "Borrow one week of lessons and try the four lanes."
+ },
+ {
+  "ep": 9,
+  "room": "test",
+  "title": "ELPT Practice Center",
+  "thumb": "Ready for ELPA21",
+  "next": "the Faculty Lounge",
+  "beats": [
+   {
+    "kicker": "All four domains",
+    "head": "Reading, writing, listening, speaking",
+    "body": "Storm Reading, Writing, Listening and Speaking Sets, plus two ELPA21 Listening Practice sets."
+   },
+   {
+    "kicker": "Know the tasks",
+    "head": "Every question type",
+    "body": "The ELPA Question Types guide and ELPA21 Task Practice in student and teacher versions."
+   },
+   {
+    "kicker": "For teachers",
+    "head": "Teaching the ELPT",
+    "body": "The Teaching the ELPT series, Read Your Roster and Read the Question First."
+   }
+  ],
+  "cta": "Assign one practice set this week."
+ },
+ {
+  "ep": 10,
+  "room": "lounge",
+  "title": "Faculty Lounge",
+  "thumb": "Every teacher is a language teacher",
+  "next": "the Hall of Fame",
+  "beats": [
+   {
+    "kicker": "Every Monday",
+    "head": "Monday Moves",
+    "body": "One EL move a week for the whole staff, quick enough to read in the lounge."
+   },
+   {
+    "kicker": "Walk in their shoes",
+    "head": "Sheltered: 12 Minutes as an EL",
+    "body": "An experience that shows content teachers what a lesson feels like in a language you're still learning."
+   },
+   {
+    "kicker": "Spanish for teachers",
+    "head": "A workshop and a course",
+    "body": "The 90-Minute Workshop and the 6-Module Course: Spanish for the content classroom."
+   }
+  ],
+  "cta": "Share Monday Moves at your next staff meeting."
+ },
+ {
+  "ep": 11,
+  "room": "fame",
+  "title": "Hall of Fame",
+  "thumb": "The trophy case",
+  "next": "the Family Center",
+  "beats": [
+   {
+    "kicker": "The trophy case",
+    "head": "31+ years in the classroom",
+    "body": "A career teaching across Mississippi, Alabama and Georgia, in the trophy case in the main hall."
+   },
+   {
+    "kicker": "Honors",
+    "head": "Awards and recognition",
+    "body": "District Teacher of the Year, the Tireless Teacher award and Perfect Attendance."
+   },
+   {
+    "kicker": "Still learning",
+    "head": "National Board and AIM",
+    "body": "The National Board journey and the AIM Institute's secondary reading course."
+   }
+  ],
+  "cta": "Walk the main hall on your way in."
+ },
+ {
+  "ep": 12,
+  "room": "family",
+  "title": "Family Center",
+  "thumb": "A bilingual home base for families",
+  "next": "",
+  "beats": [
+   {
+    "kicker": "Conferences",
+    "head": "The Family Conference Kit",
+    "body": "Everything for a family meeting with an English learner's parents, plus Parent Notification Letters."
+   },
+   {
+    "kicker": "The test, explained",
+    "head": "For families",
+    "body": "The English Test, Explained for Families, in plain language for parents."
+   },
+   {
+    "kicker": "Stay in touch",
+    "head": "Messages that reach home",
+    "body": "The Family & Student Messenger Kit, WhatsApp outreach templates and the Elementary Newcomer Kit (K–5)."
+   }
+  ],
+  "cta": "Send one family a message this week."
+ }
+]

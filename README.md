@@ -41,3 +41,9 @@ The concept, design, content and code are the work of Richard A. Daniel. You're 
 Permission requests: richard.spanishteacher@gmail.com
 
 *Many Voices · One Storm*
+
+## Room links and videos
+
+- Open any room directly: `https://radan55.github.io/stormmanyvoices/#room-<room id>` (for example `#room-lecture`, `#room-research`).
+- `video/rooms/`: 14-second footage of 12 rooms.
+- `video/one-room/`: the YouTube series *One Room in 90 Seconds* (episode builder, episode plan and published episodes).

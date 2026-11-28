@@ -1488,8 +1488,15 @@ $('dirClose').onclick=()=>$('dir').classList.remove('open');
 let hinted=true;function hideHint(){if(hinted){hinted=false;$('hint').style.opacity=0}}
 
 /* ---- film mode for the fly-through video (#film) ---- */
-const FILM={on:location.hash==='#film',t:0};
-if(FILM.on){document.body.classList.add('film');autoSpin=false;
+const FILM={on:location.hash==='#film'||location.hash==='#clip',clip:location.hash==='#clip',t:0};
+if(FILM.clip){document.body.classList.add('film');autoSpin=false;
+  /* footage mode: window.__clip(id, seconds outside, seconds inside, start angle) */
+  window.__clip=(id,tout,tin,a0)=>{const ri=ROOMS.findIndex(r=>r.id===id),r=ROOMS[ri];let inside=false;if(IN.active){exitRoom(true);resize()}DN.mode='day';dnTarget();DN.f=0;
+    const far=Math.max(r.w,r.d)*2.4+10,focus=r.id==='gym'?{x:-4,z:-30}:{x:r.x,z:r.z};
+    window.__filmCam=t=>{if(t<tout){if(inside){exitRoom(true);resize();inside=false}const v=t/tout;th=a0+v*.9;ph=.98-v*.12;rad=far*(1.12-v*.22);tgt.set(focus.x,0,focus.z);goal={th,ph,rad,t:tgt.clone()}}
+      else if(tin>0){if(!inside){if(r.id==='lecture'){LEC.s=0;LEC.k=0;LEC.auto=false}if(r.id==='gened'){GSEL.i=1}enterRoom(ri);inside=true}const v=(t-tout)/tin;IN.th=IN.gth=-.4+v*.8;IN.ph=IN.gph=IN.lec?1.47:1.42}}};
+}
+else if(FILM.on){document.body.classList.add('film');autoSpin=false;
   const cap=document.createElement('div');cap.id='filmcap';document.body.appendChild(cap);
   const K=[[0,.15,1.2,105,0,0],[5,.55,.98,62,0,2],[10,1.15,.86,30,-24,2],[12.6,1.45,.86,28,-25,1],[14,2.5,.92,36,0,-34],[18.4,3.2,.9,40,10,-6],[30.8,3.6,.95,48,14,6],[35,4.6,.92,34,0,13],[38,5.1,1.0,70,4,4],[41,5.3,1.05,84,0,2]];
   const CAPS=[[0,4.6,'<b>Many Voices Academy</b><span>Home of the Storm</span>','big'],[5,9.6,'<b>25 rooms</b><span>290+ free resources for English learners and their teachers</span>'],[10,14,'<b>The Library &amp; PD Library</b><span>The professional library inside the school library</span>'],[14.2,18.2,'<b>Storm Arena</b><span>Game day on the field out back</span>'],
@@ -1527,7 +1534,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);frame(dt,clock.elapsedTi
 dnTarget();DN.f=DN.target;applyWeather();updHunt();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{applyLang()});
 applyLang();
-if(FILM.on){window.__frame=(dt,t)=>frame(dt,t)}else{loop();if(location.hash==='#students'){const si=ROOMS.findIndex(r=>r.id==='students');setTimeout(()=>openRoom(si),600)}}
+if(FILM.on){window.__frame=(dt,t)=>frame(dt,t)}else{loop();const hid=location.hash==='#students'?'students':(location.hash.startsWith('#room-')?location.hash.slice(6):'');const hi=ROOMS.findIndex(r=>r.id===hid);if(hi>=0)setTimeout(()=>openRoom(hi),600)}
 
 /* ---- lecture controls ---- */
 function updLecBar(){const sel=$('lecSel');if(!sel)return;sel.innerHTML=LECTURES.map((L,j)=>`<option value="${j}" ${j===LEC.s?'selected':''}>${esc(LANG.v==='es'?L.es:L.en)} · ${esc(L.who)}</option>`).join('');
