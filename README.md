@@ -11,6 +11,7 @@ An interactive 3D school campus from **EL Publishing**. Each building holds a se
 ## Watch and print
 - [41-second fly-through video](video/many-voices-academy-tour.mp4)
 - [EL in 40 Seconds: three short videos](shorts.html) (in the Auditorium, Faculty Lounge and Language Lab)
+- [5 Free Tools Already on Your EL Students’ Chromebooks](https://radan55.github.io/everyteacher/chromebook-tools.html), a 4-minute video (in the Auditorium and Tech Hub)
 - [Printable campus map poster (11×17, black and white)](many-voices-academy-campus-map.pdf)
 
 ## How to use it
